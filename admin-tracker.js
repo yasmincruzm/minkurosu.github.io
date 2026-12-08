@@ -1,7 +1,6 @@
 import { getFirestore, collection, query, orderBy, limit, onSnapshot, deleteDoc, doc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const CITY_STATS_COLLECTION = 'city_stats';
-pos
 const esc = v => String(v ?? '')
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -15,9 +14,9 @@ let myIp = null;
 
 async function getMyIp() {
     try {
-        const res  = await fetch('https://ip-api.com/json/?fields=query');
+        const res  = await fetch('https://api.ipify.org?format=json');
         const data = await res.json();
-        myIp = data.query || null;
+        myIp = data.ip || null;
     } catch { myIp = null; }
 }
 

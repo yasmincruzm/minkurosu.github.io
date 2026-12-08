@@ -4,9 +4,9 @@ let myIp = null;
 
 async function getMyIp() {
     try {
-        const res  = await fetch('https://ip-api.com/json/?fields=query');
+        const res  = await fetch('https://api.ipify.org?format=json');
         const data = await res.json();
-        myIp = data.query || null;
+        myIp = data.ip || null;
     } catch { myIp = null; }
 }
 

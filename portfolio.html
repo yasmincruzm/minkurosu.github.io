@@ -7,29 +7,44 @@
   <meta property="og:image" content="https://i.ibb.co/RC2v9zg/sitethumbnail.png">
   <title>@minkurosu</title>
   <link rel="icon" type="image/ico" href="imgs/site_imgs/favicon.ico">
+  <script>
+    (function () {
+      if (window.parent !== window || location.search.indexOf('embed') !== -1 || location.hash === '#embed') {
+        document.documentElement.classList.add('embedded');
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="emo.css">
 
   <style data-standalone>
    
+    html.embedded,
+    html.embedded body,
     html:has(#embed:target),
     html:has(#embed:target) body {
       background: #141414 !important;
       background-image: none !important;
       min-width: 0;
       width: 100%;
-      overflow-x: hidden;
+      height: auto;
+      min-height: 0;
+      overflow: hidden !important;
+      touch-action: pan-y pinch-zoom;
     }
 
+    html.embedded .crt,
     html:has(#embed:target) .crt {
       display: none;
     }
 
+    html.embedded #containerprincipal,
     html:has(#embed:target) #containerprincipal {
       display: flow-root;
       width: 100%;
       max-width: 100%;
     }
 
+    html.embedded #container,
     html:has(#embed:target) #container {
       max-width: 100% !important;
       padding: 0;
@@ -102,11 +117,13 @@
       outline-offset: 2px;
     }
 
+    html.embedded .tabControl .tabItemRigs,
     html:has(#embed:target) .tabControl .tabItemRigs {
       order: -1;
     }
 
-    html:not(:has(#embed:target)) #portfolioTabs:not(:has(.tabInput:checked)) .tabItemDrawings .tabLabel,
+    html:not(.embedded):not(:has(#embed:target)) #portfolioTabs:not(:has(.tabInput:checked)) .tabItemDrawings .tabLabel,
+    html.embedded #portfolioTabs:not(:has(.tabInput:checked)) .tabItemRigs .tabLabel,
     html:has(#embed:target) #portfolioTabs:not(:has(.tabInput:checked)) .tabItemRigs .tabLabel {
       color: var(--roseLift);
       border-color: var(--roseDeepLift);
@@ -118,7 +135,8 @@
 
     #portfolioTabs:has([aria-controls="drawingsPanel"]:checked) #drawingsPanel,
     #portfolioTabs:has([aria-controls="rigsPanel"]:checked) #rigsPanel,
-    html:not(:has(#embed:target)) #portfolioTabs:not(:has(.tabInput:checked)) #drawingsPanel,
+    html:not(.embedded):not(:has(#embed:target)) #portfolioTabs:not(:has(.tabInput:checked)) #drawingsPanel,
+    html.embedded #portfolioTabs:not(:has(.tabInput:checked)) #rigsPanel,
     html:has(#embed:target) #portfolioTabs:not(:has(.tabInput:checked)) #rigsPanel {
       display: block;
     }
@@ -329,12 +347,18 @@
 
   <script>
     (function () {
-      if (window.parent === window || location.hash !== '#embed') return;
+      if (window.parent === window) return;
       var target = document.getElementById('containerprincipal');
       function send() {
-        parent.postMessage({ embedHeight: Math.ceil(target.getBoundingClientRect().height) }, '*');
+        var h = Math.max(
+          target.getBoundingClientRect().height,
+          target.scrollHeight,
+          document.documentElement.scrollHeight
+        );
+        parent.postMessage({ embedHeight: Math.ceil(h) + 4 }, '*');
       }
       new ResizeObserver(send).observe(target);
+      document.addEventListener('change', send);
       window.addEventListener('load', send);
       send();
     })();

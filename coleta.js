@@ -44,33 +44,74 @@ function parseUA(ua) {
     return { browser, os, device };
 }
 
+function countryNameFromCode(cc) {
+    if (!cc || cc.length !== 2) return 'unknown';
+    try {
+        return new Intl.DisplayNames(['en'], { type: 'region' }).of(cc.toUpperCase()) || cc.toUpperCase();
+    } catch {
+        return cc.toUpperCase();
+    }
+}
+
 async function getGeo() {
-    const apiCalls = [
+    const geoCalls = [
         (async () => {
-            const r = await fetchWithTimeout('https://freeipapi.com/api/json');
+            const r = await fetchWithTimeout('https://get.geojs.io/v1/ip/geo.json');
+            if (!r.ok) throw new Error('geojs http ' + r.status);
             const d = await r.json();
-            if (!d.ipAddress) throw new Error('freeipapi fail');
-            return { ip: d.ipAddress, city: d.cityName, region: d.regionName, country: d.countryName, cc: d.countryCode };
+            if (!d.ip) throw new Error('geojs fail');
+            return {
+                ip: d.ip,
+                city: d.city || 'unknown',
+                region: d.region || 'unknown',
+                country: d.country || countryNameFromCode(d.country_code),
+                cc: d.country_code || ''
+            };
+        })(),
+        (async () => {
+            const r = await fetchWithTimeout('https://ipinfo.io/json');
+            if (!r.ok) throw new Error('ipinfo http ' + r.status);
+            const d = await r.json();
+            if (!d.ip) throw new Error('ipinfo fail');
+            const cc = d.country || '';
+            return {
+                ip: d.ip,
+                city: d.city || 'unknown',
+                region: d.region || 'unknown',
+                country: countryNameFromCode(cc),
+                cc
+            };
         })(),
         (async () => {
             const r = await fetchWithTimeout('https://ipwho.is/');
+            if (!r.ok) throw new Error('ipwho http ' + r.status);
             const d = await r.json();
             if (!d.success) throw new Error('ipwho fail');
-            return { ip: d.ip, city: d.city, region: d.region, country: d.country, cc: d.country_code };
-        })(),
-        (async () => {
-            const r = await fetchWithTimeout('https://api.ipify.org?format=json');
-            const d = await r.json();
-            if (!d.ip) throw new Error('ipify fail');
-            return { ip: d.ip, city: 'unknown', region: 'unknown', country: 'unknown', cc: '' };
+            return {
+                ip: d.ip,
+                city: d.city || 'unknown',
+                region: d.region || 'unknown',
+                country: d.country || 'unknown',
+                cc: d.country_code || ''
+            };
         })(),
     ];
 
     try {
-        const result = await Promise.any(apiCalls);
+        const result = await Promise.any(geoCalls);
         if (result.ip && result.ip !== 'unknown') return result;
     } catch {
     }
+
+    try {
+        const r = await fetchWithTimeout('https://api.ipify.org?format=json');
+        if (r.ok) {
+            const d = await r.json();
+            if (d.ip) return { ip: d.ip, city: 'unknown', region: 'unknown', country: 'unknown', cc: '' };
+        }
+    } catch {
+    }
+
     return { ip: 'unknown', city: 'unknown', region: 'unknown', country: 'unknown', cc: '' };
 }
 

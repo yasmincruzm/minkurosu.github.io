@@ -572,11 +572,23 @@ function renderContent(text) {
 let myIp = null;
 
 async function getMyIp() {
-  try {
-    const res  = await fetch('https://ip-api.com/json/?fields=query');
-    const data = await res.json();
-    myIp = data.query || null;
-  } catch { myIp = null; }
+  for (const [url, key] of [
+    ['https://api.ipify.org?format=json', 'ip'],
+    ['https://get.geojs.io/v1/ip.json', 'ip']
+  ]) {
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 2500);
+      const res = await fetch(url, { signal: ctrl.signal });
+      clearTimeout(t);
+      const data = await res.json();
+      if (data?.[key]) {
+        myIp = data[key];
+        return;
+      }
+    } catch { }
+  }
+  myIp = null;
 }
 
 function countryFlag(cc) {
@@ -634,9 +646,17 @@ function ipColor(ip) {
   return `hsl(${hue}, 30%, 35%)`;
 }
 
+function toDateSafe(ts) {
+  if (!ts) return null;
+  if (typeof ts.toDate === 'function') return ts.toDate();
+  if (typeof ts.seconds === 'number') return new Date(ts.seconds * 1000);
+  const d = new Date(ts);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
 function renderCard(d, exit, isMe) {
   const flag     = countryFlag(d.cc || '');
-  const ts       = d.timestamp?.toDate();
+  const ts       = toDateSafe(d.timestamp);
   const ago      = timeAgo(ts);
   const location = [d.city, d.region, d.country]
     .filter(v => v && v !== 'unknown' && v !== '')
@@ -744,8 +764,11 @@ function renderAnalytics(byIp) {
   </div>`;
 }
 
+let trackerUnsubs = [];
+
 async function loadVisitorTracker(appInstance) {
-  await getMyIp();
+  trackerUnsubs.forEach(fn => { try { fn(); } catch { } });
+  trackerUnsubs = [];
 
   const firestoreDb = getFirestore(appInstance);
   const container   = document.getElementById('visitor-tracker');
@@ -755,24 +778,17 @@ async function loadVisitorTracker(appInstance) {
   const qExit = query(collection(firestoreDb, 'visitors_exit'), orderBy('timestamp', 'desc'), limit(400));
 
   const exitMap = {};
-  onSnapshot(qExit, snap => {
-    snap.docs.forEach(docSnap => {
-      const d = docSnap.data();
-      const key = (d.sessionId || '') + (d.page || '');
-      if (key && !exitMap[key]) exitMap[key] = d;
-    });
-  }, err => {
-    console.warn('[tracker] visitors_exit error:', err.code, err.message);
-  });
+  let latestVisitors = null;
 
-  onSnapshot(q, snapshot => {
-    if (snapshot.empty) {
+  function drawVisitors() {
+    if (!latestVisitors) return;
+    if (latestVisitors.empty) {
       container.innerHTML = `<p class="tracker-empty">no visitors yet.</p>`;
       return;
     }
 
     const byIp = {};
-    snapshot.docs.forEach(docSnap => {
+    latestVisitors.docs.forEach(docSnap => {
       const d = docSnap.data();
       const hasIp = d.ip && d.ip !== 'unknown';
       const key = d.sessionId ? `sid:${d.sessionId}` : (hasIp ? d.ip : `doc:${docSnap.id}`);
@@ -787,8 +803,8 @@ async function loadVisitorTracker(appInstance) {
     renderAnalytics(byIp);
 
     const sorted = Object.values(byIp).sort((a, b) => {
-      const ta = a.timestamp?.toDate?.()?.getTime() || (a.timestamp?.seconds ? a.timestamp.seconds * 1000 : Date.now());
-      const tb = b.timestamp?.toDate?.()?.getTime() || (b.timestamp?.seconds ? b.timestamp.seconds * 1000 : Date.now());
+      const ta = toDateSafe(a.timestamp)?.getTime() || Date.now();
+      const tb = toDateSafe(b.timestamp)?.getTime() || Date.now();
       return tb - ta;
     });
 
@@ -797,10 +813,28 @@ async function loadVisitorTracker(appInstance) {
       const isMe = (myIp && d.ip === myIp) || d.isAdmin === true;
       return renderCard(d, exit, isMe);
     }).join('');
+  }
+
+  getMyIp().then(() => drawVisitors());
+
+  trackerUnsubs.push(onSnapshot(qExit, snap => {
+    snap.docs.forEach(docSnap => {
+      const d = docSnap.data();
+      const key = (d.sessionId || '') + (d.page || '');
+      if (key && !exitMap[key]) exitMap[key] = d;
+    });
+    drawVisitors();
+  }, err => {
+    console.warn('[tracker] visitors_exit error:', err.code, err.message);
+  }));
+
+  trackerUnsubs.push(onSnapshot(q, snapshot => {
+    latestVisitors = snapshot;
+    drawVisitors();
   }, err => {
     console.error('[tracker] visitors error:', err.code, err.message);
     container.innerHTML = `<p class="tracker-empty" style="color:#bf6a6a;">error loading visits: ${err.code || err.message}<br><small>check firestore rules in firebase console</small></p>`;
-  });
+  }));
 }
 
 setPersistence(auth, browserLocalPersistence).catch(err => {
@@ -1244,15 +1278,10 @@ function loadLiveTrafficFeed() {
 
   container.innerHTML = '';
 
-  const widgetUrl = 'https://cdn.livetrafficfeed.com/static/v5/live.js?bc=2d2d2d&tc=d5d5d5&brd1=813d3d&lnk=813d3d&hc=d5d5d5&hfc=2d2d2d&nc=813d3d&vv=409&tft=10&ro=0&tz=America%2FSao_Paulo&res=1&l=https%3A%2F%2Fminkurosu.site%2F';
-
   const frame = document.createElement('iframe');
   frame.title = 'live traffic feed - minkurosu.site';
+  frame.src = 'ltf.html';
   frame.style.cssText = 'display:block;width:100%;max-width:640px;height:420px;border:0;background:transparent;';
-  frame.srcdoc = '<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;background:transparent;}</style></head><body>'
-    + '<script type="text/javascript" src="https://livetrafficfeed.com/static/v5/livetrafficfeed.js"><\/script>'
-    + '<script type="text/javascript" src="' + widgetUrl + '"><\/script>'
-    + '</body></html>';
 
   frame.addEventListener('load', () => {
     let frameDoc;
