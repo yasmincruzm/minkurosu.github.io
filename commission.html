@@ -1,662 +1,617 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4K5KDKEJ2E"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'G-4K5KDKEJ2E');
-  </script>
   <meta charset="UTF-8">
-  <meta name="viewport"
-    content="width=device-width, initial-scale=0.4, minimum-scale=0.1, maximum-scale=2.0, user-scalable=yes">
-  <link rel="stylesheet" href="styles.css">
-  <title>prices & tos</title>
-  <meta name="description" content="min kurosu's live2d rigging prices and terms of service.">
+  <meta name="color-scheme" content="only light">
+  <meta name="darkreader-lock">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>commissions - min</title>
+  <meta name="description" content="min kurosu's live2d rigging commissions: prices, terms of service and portfolio.">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="min kurosu">
-  <meta property="og:title" content="prices & tos | min kurosu">
-  <meta property="og:description" content="live2d rigging prices and terms of service.">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="@minkurosu — commissions">
+  <meta property="og:description" content="live2d rigging commissions: prices, terms of service and portfolio.">
   <meta property="og:url" content="https://minkurosu.site/commission.html">
-  <meta property="og:image" content="https://minkurosu.site/imgs/thumbnail.png">
+  <meta property="og:image" content="https://minkurosu.site/imgs/site_imgs/thumbnail.png">
   <meta property="og:image:width" content="800">
   <meta property="og:image:height" content="418">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="prices & tos | min kurosu">
-  <meta name="twitter:description" content="live2d rigging prices and terms of service.">
-  <meta name="twitter:image" content="https://minkurosu.site/imgs/thumbnail.png">
-  <link rel="icon" type="image/ico" href="imgs/favicon.ico" />
-  <div class="crt"></div>
+  <meta name="twitter:title" content="@minkurosu — commissions">
+  <meta name="twitter:description" content="live2d rigging commissions: prices, terms of service and portfolio.">
+  <meta name="twitter:image" content="https://minkurosu.site/imgs/site_imgs/thumbnail.png">
+
+  <link rel="icon" type="image/ico" href="imgs/site_imgs/favicon.ico">
+  <script>
+    (function () {
+      var embedded = window.parent !== window;
+      document.documentElement.classList.add(embedded ? 'embedded' : 'standalone');
+    })();
+  </script>
+  <link rel="stylesheet" href="emo.css">
+
   <style>
-    @media (min-width: 400px) and (max-width: 1200px) {
-      body {
-        transform: scale(1.2);
-        transform-origin: top;
-      }
-
-      .caixamaisclara {
-        max-width: 50rem;
-      }
-    }
-
-
-
-    @font-face {
-      font-family: "MoreSugar";
-      src: url(fonts/MoreSugar-Regular.ttf) format('truetype');
-    }
-
-    html {
-      font-size: 16px;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-
-    body,
-    html {
-      height: 100%;
+    html,
+    body {
       margin: 0;
       padding: 0;
-      background-image: url(imgs/wood2.png);
-      background-attachment: fixed;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      font-family: "MoreSugar", sans-serif;
-      font-size: 16px;
     }
 
-    header {
-      background-color: #1B1917;
-      padding: 5px;
-      margin-bottom: 2%;
-      border-radius: 0 0 1.25rem 1.25rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 0 0.625rem rgba(0, 0, 0, 0.5);
-      width: 100%;
-      max-width: 50rem;
+    html.embedded {
+      background: none !important;
+    }
+
+    html.embedded,
+    html.embedded body {
+      min-width: 0;
+    }
+
+    html.standalone {
+      background-color: #0a0a0a !important;
+      background-image: none !important;
+    }
+
+    html.standalone,
+    html.standalone body {
+      min-width: 0;
+    }
+
+    html.standalone body {
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    html.standalone body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: #0a0a0a url('imgs/site_imgs/petcemetery.gif') center center / cover no-repeat;
+    }
+
+    html.standalone .caixamaisclara {
       box-sizing: border-box;
-      max-height: 5rem;
+      width: calc(100% - 24px);
+      max-width: 800px; 
+      margin: 24px auto;
+      padding: 20px;
     }
 
-    .navbar {
-      display: flex;
-      justify-content: center;
+    .caixaprices {
       width: 100%;
-      flex-wrap: nowrap;
-    }
-
-    .nav-item {
-      font-size: 1.5rem;
-    }
-
-    .navbar .divitems {
-      display: inline-flex;
-      justify-content: center;
-      flex-wrap: nowrap;
-    }
-
-    .navbar .divitems .nav-item {
-      white-space: nowrap;
-      padding: 0.0625rem;
-      padding-right: 0.625rem;
-    }
-
-    .navbar a {
-      text-decoration: none;
-      color: #534F4A;
-      background-color: #24211e;
-      padding: 3px 10px;
-      border-radius: 0.625rem;
-      transition: background-color 0.3s;
-      display: inline-block;
-      border: 0.3125rem solid #272525;
-      box-shadow: 0 0 0.625rem rgba(0, 0, 0, 0.5);
-      margin: 0.625rem;
-    }
-
-    .navbar a:hover {
-      background-color: #534f4a;
-      color: #1B1917;
-      transform: scale(1.15);
-      transition: 0.2s;
-    }
-
-
-
-
-    #container {
-      background-color: #1B1917;
-      padding: 1.25rem;
-      border-radius: 1.25rem;
-      box-shadow: 0 0 1.25rem rgba(0, 0, 0, 0.5);
+      box-sizing: border-box;
+      padding: 4px;
       text-align: center;
       margin: 0 auto;
-      width: 100%;
-      max-width: 50rem;
-      box-sizing: border-box;
-      color: #534F4A;
     }
 
-    #logopatinha {
-      height: 5rem;
-      transition: transform 0.3s ease-in-out;
+    .caixaprices h2 {
+      font-family: "MinFont", monospace;
+      font-size: 1.4rem;
+      color: #a39b91;
+      margin: 0 0 16px;
     }
 
-    #logopatinha:hover {
-      transform: scale(1.10) translateY(2px);
-      transition: 0.1s;
+    .caixaprices .pageTitle {
+      font-size: 30px;
     }
 
-    #logobig {
-      max-width: 100%;
-      max-height: 200px;
-      object-fit: contain;
-      animation: breathing 2.5s infinite ease-in-out;
-      transition: transform 0.3s ease-in-out;
+    .pricesSection {
+      margin-bottom: 2.5rem;
     }
 
-    #logobig:hover {
-      transform: scale(1.15) translateY(10px);
-      transition: 0.2s;
+    .pricesSection h3 {
+      font-family: "MinFont", monospace;
+      font-size: 0.95rem;
+      color: #a39b91;
+      margin-bottom: 1rem;
     }
 
-    @keyframes breathing {
-      0% {
-        transform: translateY(0) scale(1);
-      }
-
-      50% {
-        transform: translateY(-2px) scale(1);
-      }
-
-      100% {
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    .caixalogo {
-      background-color: rgba(68, 64, 60, 0.16);
-      border-radius: 0.625rem;
-      box-shadow: 0 0 1.25rem rgba(0, 0, 0, 0.5);
-    }
-
-    .caixamaisclara {
-      background-color: #24211e;
-      padding: 0.3125rem;
-      border-radius: 0.9375rem;
-      box-shadow: 0 0 1.25rem rgba(0, 0, 0, 0.5);
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
-      margin: 2px;
-      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
-    }
-
-    .caixamaisclara img {
-      border-radius: 0.3125rem;
-    }
-
-    .about-text {
-      max-width: 60%;
-    }
-
-    .caixamaisclara h2 {
-      margin-top: 0;
-    }
-
-    hr {
-      border: 0;
-      border-top: 0.0625rem solid #534f4a;
-      margin: 1.25rem 0;
-    }
-
-    .section-title {
-      font-size: 1.5rem;
-      margin: 1.25rem 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    #euvtuber,
-    #euirl {
-      height: 18.75rem;
-    }
-
-    .about-content {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .about-content img {
-      margin: 0 0.625rem;
-      border-radius: 1rem;
-    }
-
-    #euirl,
-    #euvtuber {
-      transition: transform 0.3s ease-in-out;
-    }
-
-    #euirl:hover,
-    #euvtuber:hover {
-      transform: scale(1.05);
-    }
-
-
-
-
-
-
-    .about-content .about-text {
-      flex-grow: 1;
-      text-align: center;
-    }
-
-    .boxfoto {
-      width: calc(25% - 2px);
-      display: flex;
-      gap: 2rem;
-      border-radius: 1rem;
-    }
-
-    h1 {
-      font-size: 2rem;
-    }
-
-    h2 {
-      font-size: 2rem;
-      margin: 0;
-      padding: 0;
-    }
-
-    h3 {
-      font-size: 1.5rem;
-      margin: 0;
-      padding: 0;
-      text-align: center;
-    }
-
-    h4 {
-      font-size: 1rem;
-    }
-
-    .h2text {
-      margin: 0;
-    }
-
-    .conjuntoblocos {
-      border-radius: 0rem;
-    }
-
-    .fotosworks {
-      height: 200px;
-      border-radius: 1rem;
-      transition: transform 0.1s ease-in-out;
-    }
-
-    .fotosworks:hover {
-      transform: scale(1.1) translateY(5px);
-    }
-
-
-    .caixaprices {}
-
-    #pricesimages {
-      max-width: 100%;
-    }
-
-    .pushable {
-      position: relative;
-      border: none;
-      background: transparent;
-      padding: 0;
-      cursor: pointer;
-      outline-offset: 4px;
-      transition: filter 250ms;
-      display: inline-block;
-      margin: auto;
-      text-decoration: none;
-      display: block;
-      width: 40%;
-    }
-
-    .shadow {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border-radius: 12px;
-      background: hsl(0deg 0% 0% / 0.25);
-      will-change: transform;
-      transform: translateY(2px);
-      transition: transform 600ms cubic-bezier(0.3, 0.7, 0.4, 1);
-    }
-
-    .edge {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border-radius: 12px;
-      background: linear-gradient(to left,
-          hsl(43, 9%, 15%) 92%,
-          hsl(30, 4%, 18%) 8%,
-          hsl(43, 9%, 15%) 92%,
-          hsl(60, 2%, 11%) 100%);
-    }
-
-    .front {
-      display: block;
-      position: relative;
-      padding: 12px 42px;
-      border-radius: 12px;
-      font-size: 1.25rem;
-      color: #7c756d;
-      background: hsl(30, 4%, 20%);
-      will-change: transform;
-      transform: translateY(-4px);
-      transition: transform 600ms cubic-bezier(0.3, 0.7, 0.4, 1);
-    }
-
-    .pushable:hover {
-      filter: brightness(110%);
-    }
-
-    .pushable:hover .front {
-      transform: translateY(-6px);
-      transition: transform 250ms cubic-bezier(0.3, 0.7, 0.4, 1.5);
-    }
-
-    .pushable:active .front {
-      transform: translateY(-2px);
-      transition: transform 34ms;
-    }
-
-    .pushable:hover .shadow {
-      transform: translateY(4px);
-      transition: transform 250ms cubic-bezier(0.3, 0.7, 0.4, 1.5);
-    }
-
-    .pushable:active .shadow {
-      transform: translateY(1px);
-      transition: transform 34ms;
-    }
-
-    .pushable:focus:not(:focus-visible) {
-      outline: none;
-    }
-
-    /* botão de tradução: maior, fonte maior e vermelha */
-    .pushable.btn-translate {
-      width: 70%;
-      max-width: 22rem;
-      margin: 0.75rem auto;
-    }
-
-    .pushable.btn-translate .front {
-      font-size: 1.75rem;
-      padding: 18px 42px;
-      color: #e03131;
-    }
-
-    .pushable.btn-translate:hover .front {
-      color: #ff4d4d;
-    }
-
-    .terms {
-      text-align: justify;
-      max-width: 600px;
-      margin: 0 auto;
-      line-height: 1.2;
-    }
-
-    th {
-      background-color: rgba(255, 255, 255, 0.1);
-    }
-
-    td {
-      background-color: rgba(255, 255, 255, 0.05);
-
-    }
-
-    table {
-      border: 3px solid black;
+    .caixaprices table {
       border-collapse: collapse;
-      border-spacing: 2;
-      border-radius: 10px;
+      width: 100%;
+      max-width: 34rem;
+      margin: 0 auto 2rem;
+      font-family: "MinFont", monospace;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .caixaprices table th {
+      border: 1px solid #222;
+      padding: 10px 16px;
+      color: #a39b91;
+      background: #111;
+    }
+
+    .caixaprices table td {
+      border: 1px solid #1e1e1e;
+      padding: 10px 16px;
+      color: #a39b91;
+      text-align: left;
+    }
+
+    .tablesGrid {
+      columns: 16rem 2;
+      column-gap: 1.5rem;
+      max-width: 52rem;
+      margin: 0 auto 1rem;
+    }
+
+    .tablesGrid table {
+      display: table;
+      max-width: none;
+      margin: 0 0 1.5rem;
+      break-inside: avoid;
+    }
+
+    .caixaprices table tr:nth-child(even) td {
+      background: #1b1b1b;
+    }
+
+    .embedFrame {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      height: 85vh;
+      border: 1px solid #1a1919;
+      border-radius: 2px;
+      background: transparent;
       overflow: hidden;
     }
 
-    th,
-    td {
-      border: 2px solid black;
+    .pricingColumns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+      gap: 1.25rem;
+      align-items: start;
+      max-width: 44rem;
+      margin: 0 auto 1rem;
     }
 
-    video {
-      max
+    .pricingHeading {
+      text-align: center;
+      color: #b32020;
+      font-family: "MinFont", monospace;
+      font-size: 0.9rem;
+      margin: 0 0 0.5rem;
+    }
+
+    #pricingsSection table.pricingTable {
+      width: 100% !important;
+      max-width: none;
+      table-layout: auto;
+      margin: 0;
+    }
+
+    #pricingsSection table.pricingTable th,
+    #pricingsSection table.pricingTable td {
+      padding: 2px 8px !important;
+      font-size: 0.76rem !important;
+      line-height: 1.25;
+      text-align: left !important;
+      color: #a39b91;
+      border-bottom: 1px solid #2a0000 !important;
+    }
+
+    #pricingsSection table.pricingTable th:first-child,
+    #pricingsSection table.pricingTable td:first-child {
+      width: auto !important;
+    }
+
+    #pricingsSection table.pricingTable th:last-child,
+    #pricingsSection table.pricingTable td:last-child {
+      width: 1% !important;
+      text-align: right !important;
+      white-space: nowrap;
+    }
+
+    #pricingsSection table.pricingTable th {
+      color: #b32020;
+    }
+
+    .siteBannerLink {
+      display: inline-block;
+      margin-top: 8px;
+    }
+
+    .siteBanner {
+      height: 80px;
+    }
+
+    .scrollHint {
+      font-family: "MinFont", monospace;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      color: #a39b91;
+      max-width: 30rem;
+      margin: 4px auto 10px;
+    }
+
+    /* botão de tradução: cópia do botão do index (.navSide .sideItem select do emo.css),
+       mesma fonte e tamanho, só a letra vermelha e piscando */
+    .langWrap {
+      max-width: 280px;
+      margin: 4px auto 18px;
+    }
+
+    .langWrap select {
+      color: #e03131;
+      animation: langBlink 1.4s ease-in-out infinite;
+    }
+
+    @keyframes langBlink {
+      0%, 100% { color: #e03131; }
+      50% { color: rgba(224, 49, 49, 0.15); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .langWrap select { animation: none; }
+    }
+
+    .srOnly {
+      position: absolute !important;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .goog-te-banner-frame,
+    .goog-te-balloon-frame,
+    .goog-te-menu-frame,
+    #goog-gt-tt,
+    div#goog-gt-,
+    .VIpgJd-ZVi9od-ORHb-OEVmcd,
+    .VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+    .VIpgJd-ZVi9od-aZ2wEe-OiiCO,
+    .VIpgJd-yAWNEb-L7lbkb,
+    body > .skiptranslate {
+      display: none !important;
+    }
+
+    .VIpgJd-yAWNEb-VIpgJd-fmcmS-sn54Q,
+    font {
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+
+    body {
+      top: 0 !important;
     }
   </style>
 </head>
 
 <body>
+  <div class="caixamaisclara">
+    <div class="caixaprices">
+      <br>
 
-  <div id="container">
-    <div class="caixamaisclara">
-      <div class="caixaprices">
-        <h2>pricings</h2>
-        <br>
-        <h3>terms of service:</h3>
-        <br>
-        <div class="terms">
+      <img id="logobig" src="imgs/site_imgs/logo.png" alt="minkurosu logo">
 
+      <h2 class="pageTitle">commissions</h2>
 
-          <div class="button-container">
-            <div class="contact-links">
-              <a href="pricings.html" class="pushable btn-translate" target="_self">
-                <span class="shadow"></span>
-                <span class="edge"></span>
-                <span class="front">portuguese version</span>
-              </a>
+      <p class="scrollHint">role até o final da página para ver mais informações, termos de serviço e preços &#8595;</p>
 
-              <div class="terms">
-                <p>- payment in usd only thru paypal.</p>
-                <p>- 50% of the payment upfront, 50% when ready.</p>
-                <p>- unlimited fixing revisions, but additional changes are charged.</p>
-                <p>- commercial use +60%.</p>
-                <p>- refund: 100% before starting, 40% during or proportional to progress.</p>
-                <p>- please credit me on social media.</p>
-                <p>- duration depends on complexity and my availability!! but i'll always update the client.</p>
-                <p>- NFT use prohibited unless previously agreed upon and I receive percentages >:3</p>
-                <p>- i do not create the model's artwork, I only do the rigging, that is, the animation, as I still find
-                  creating the model too laborous for me.</p>
-                <p>- the table prices are subject to change depending on the level of rigging complexity.
-                </p>
-                <p>- we can negotiate if you want to add complex rigging contents to the simple rig.
-                </p>
-              </div>
+      <nav class="navSide langWrap" aria-label="translator">
+        <div class="sideItem">
+          <select id="langSelect" class="notranslate" translate="no" aria-label="translator" disabled>
+            <option value="">click to translate!</option>
+          </select>
+        </div>
+      </nav>
+      <div id="google_translate_element" class="srOnly" aria-hidden="true"></div>
 
+      <hr>
 
+      <div class="pricesSection">
+        <h3>portfólio</h3>
+        <iframe id="portfolioFrame" class="embedFrame" src="portfolio.html#embed" title="portfolio" scrolling="no"></iframe>
+      </div>
 
+      <hr>
 
-              <br>
-              <h3>price table:</h3>
-              <table style="border-collapse: collapse; width: 100%; background-color: transparent;">
-                <tr>
-                  <th style="border: 1px solid black; padding: 8px;">description</th>
-                  <th style="border: 1px solid black; padding: 8px;">value</th>
-                </tr>
-                <tr>
-                  <td style="border: 1px solid black; padding: 8px;">rig lite (almost like a pngtuber)</td>
-                  <td style="border: 1px solid black; padding: 8px;">$15</td>
-                </tr>
+      <div class="pricesSection">
+        <table class="tosTable">
+          <tr><th>termos de serviço</th></tr>
+          <tr><td>pagamento em BRL (R$) por pix ou transferência</td></tr>
+          <tr><td>50% do pagamento no início, 50% no final</td></tr>
+          <tr><td>revisões ilimitadas, mas mudanças serão cobradas de acordo</td></tr>
+          <tr><td>uso comercial: +60% do valor</td></tr>
+          <tr><td>reembolso: 100% antes do início, 40% durante ou proporcional ao progresso</td></tr>
+          <tr><td>por favor, me dê os créditos nas redes sociais ou na apresentação do modelo :)</td></tr>
+          <tr><td>a duração do processo depende da complexidade e da minha disponibilidade</td></tr>
+          <tr><td>proibido uso como NFT, a menos que acordado previamente</td></tr>
+          <tr><td>eu não faço a arte do modelo, apenas o rig (animação)</td></tr>
+          <tr><td>os valores estão sujeitos a variações dependendo da complexidade</td></tr>
+          <tr><td>podemos negociar caso queira adicionar conteúdos</td></tr>
+        </table>
+      </div>
 
-                <tr>
-                  <td style="border: 1px solid black; padding: 8px;">rig halfbody simple</td>
-                  <td style="border: 1px solid black; padding: 8px;">$ 50</td>
-                </tr>
+      <div class="pricesSection">
+        <h3>o que cada rig inclui</h3>
+        <div class="tablesGrid">
+          <table>
+            <tr><th>todos os rigs incluem</th></tr>
+            <tr><td>movimento da íris</td></tr>
+            <tr><td>movimento de piscar</td></tr>
+            <tr><td>movimento da sobrancelha (ângulo y)</td></tr>
+            <tr><td>física do cabelo</td></tr>
+            <tr><td>ângulo x da cabeça simples</td></tr>
+            <tr><td>movimento de abrir/fechar/sorrir da boca</td></tr>
+          </table>
+          <table>
+            <tr><th>rig lite</th></tr>
+            <tr><td>os itens básicos citados acima</td></tr>
+          </table>
+          <table>
+            <tr><th>rig simples</th></tr>
+            <tr><td>tudo do rig lite +</td></tr>
+            <tr><td>ângulos x e y da cabeça (vira para os lados e olha para cima e para baixo)</td></tr>
+            <tr><td>ângulos x e y do corpo (tronco e ombros acompanham o movimento da cabeça)</td></tr>
+            <tr><td>olhos abrindo, fechando e sorrindo (piscada completa e olho feliz)</td></tr>
+            <tr><td>movimento da íris (o olhar acompanha para os lados, para cima e para baixo)</td></tr>
+            <tr><td>física básica do cabelo e busto (balanço suave ao mexer a cabeça e o corpo)</td></tr>
+            <tr><td>sobrancelha y + forma (sobe e desce, com mudança de curvatura)</td></tr>
+            <tr><td>movimento simples da boca (abre e fecha ao falar, sorriso e boca fechada)</td></tr>
+            <tr><td>máscaras de recorte nos olhos (a íris e o brilho não vazam ao piscar ou sorrir)</td></tr>
+            <tr><td>deformação do rosto ao virar a cabeça (nariz, queixo, orelhas e contorno acompanham)</td></tr>
+            <tr><td>cabelo em camadas (frente e trás) com balanço independente</td></tr>
+            <tr><td>1 toggle (um item que liga e desliga, como acessório ou peça de roupa)</td></tr>
+            <tr><td>arquivos prontos para o vtube studio (.moc3, .model3.json e texturas), com parâmetros mapeados para rastreamento por webcam</td></tr>
+          </table>
+          <table>
+            <tr><th>rig detalhado</th></tr>
+            <tr><td>tudo do rig simples +</td></tr>
+            <tr><td>ângulos x, y e z da cabeça (inclui o z: inclinar a cabeça de lado)</td></tr>
+            <tr><td>ângulos x, y e z do corpo (inclui o z: inclinar o corpo de lado, com mais volume 3d)</td></tr>
+            <tr><td>física da perna e braços (balanço natural ao mexer o corpo)</td></tr>
+            <tr><td>ângulo de inclinação da sobrancelha (permite expressões como brava, triste e confusa)</td></tr>
+            <tr><td>movimento detalhado da boca (mais formas para a fala, com transições mais suaves)</td></tr>
+            <tr><td>físicas mais complexas (mais camadas de balanço, como franja, mechas e acessórios, conforme o modelo)</td></tr>
+            <tr><td>física separada para franja, mechas laterais e cabelo de trás</td></tr>
+            <tr><td>física de acessórios e roupas (brincos, fitas, saia, capuz), conforme o modelo</td></tr>
+            <tr><td>olhos e sobrancelhas independentes (wink: cada lado separado)</td></tr>
+            <tr><td>movimento de ombros (subir e descer)</td></tr>
+            <tr><td>breathing (respiração: peito e ombros sobem e descem)</td></tr>
+            <tr><td>íris encolhendo (iris shrink) para expressões mais intensas</td></tr>
+            <tr><td>rosto com volume 3d (nariz, queixo e orelhas acompanham a rotação da cabeça)</td></tr>
+          </table>
+          <table>
+            <tr><th>adicional vbridger</th></tr>
+            <tr><td>tudo do rig detalhado +</td></tr>
+            <tr><td>modelo da boca detalhada (boca com mais parâmetros, feita para rastreamento vbridger)</td></tr>
+            <tr><td>boca x (a boca se move para os lados, como sorriso de canto)</td></tr>
+            <tr><td>encher bochechas (cheek puff)</td></tr>
+            <tr><td>língua para fora</td></tr>
+            <tr><td>eye squint (olhos apertados ou franzidos)</td></tr>
+            <tr><td>variação de movimento dos lábios (beicinho, sorriso largo, boca em "o")</td></tr>
+            <tr><td>sorriso e boca triste em parâmetros separados da abertura da boca</td></tr>
+            <tr><td>olhos e sobrancelhas independentes (esquerda e direita) para aproveitar o rastreamento facial completo</td></tr>
+            <tr><td>parâmetros mapeados para rastreamento facial por iphone (arkit) e vtube studio</td></tr>
+          </table>
+        </div>
+      </div>
 
-                <tr>
-                  <td style="border: 1px solid black; padding: 8px;">rig fullbody simple</td>
-                  <td style="border: 1px solid black; padding: 8px;">$ 60</td>
-                </tr>
+      <hr>
 
-                <tr>
-                  <td style="border: 1px solid black; padding: 8px;">rig halfbody complex</td>
-                  <td style="border: 1px solid black; padding: 8px;">$ 100</td>
-                </tr>
+      <div id="pricingsSection" class="pricesSection">
+        <h3>preços</h3>
 
-                <tr>
-                  <td style="border: 1px solid black; padding: 8px;">rig fullbody complex</td>
-                  <td style="border: 1px solid black; padding: 8px;">$ 110</td>
-                </tr>
+        <div class="pricingColumns">
+          <div lang="pt-BR">
+            <h3 class="pricingHeading">brasil (BRL)</h3>
+            <table class="pricingTable">
+              <tr><th>descrição</th><th>valor</th></tr>
+              <tr><td>rig lite (quase um pngtuber)</td><td>R$ 95</td></tr>
+              <tr><td>rig halfbody</td><td>R$ 380</td></tr>
+              <tr><td>rig fullbody</td><td>R$ 420</td></tr>
+              <tr><td>rig fullbody + vbridger + extra physics</td><td>R$ 450</td></tr>
+              <tr><td>rig vtuber pet/chibi</td><td>R$ 200 +-</td></tr>
+              <tr><td>adicional toggle (on/off)</td><td>R$ 5 +-</td></tr>
+              <tr><td>adicional com expressão / movimento / física</td><td>R$ 10</td></tr>
+              <tr><td>adicional com motion / animação (.can3)</td><td>R$ 15–20</td></tr>
+              <tr><td>adicional partes do corpo extra</td><td>R$ 15</td></tr>
+              <tr><td>adicional ângulos da cabeça wide-range</td><td>R$ 50</td></tr>
+              <tr><td>adicional boca vbridger</td><td>R$ 50</td></tr>
+              <tr><td>physics augmentation @ vtube studio</td><td>R$ 20</td></tr>
+            </table>
+          </div>
 
-                <tr>
-                  <td style="border: 1px solid black; padding: 8px;">rig fullbody + vbridger + extra physics</td>
-                  <td style="border: 1px solid black; padding: 8px;">$ 200</td>
-                </tr>
+          <div lang="en">
+            <h3 class="pricingHeading">international (USD)</h3>
+            <table class="pricingTable">
+              <tr><th>description</th><th>value</th></tr>
+              <tr><td>rig lite (almost like a pngtuber)</td><td>$15</td></tr>
+              <tr><td>rig halfbody</td><td>$100</td></tr>
+              <tr><td>rig fullbody</td><td>$110</td></tr>
+              <tr><td>rig fullbody + vbridger + extra physics</td><td>$200</td></tr>
+              <tr><td>rig vtuber pet/chibi complex</td><td>$60 +-</td></tr>
+              <tr><td>toggle (on/off)</td><td>$3 +-</td></tr>
+              <tr><td>expression with phys/loop</td><td>$5</td></tr>
+              <tr><td>additional with detailed animation (.can3)</td><td>$15–20</td></tr>
+              <tr><td>additional body parts (ears, tail, eyes)</td><td>$15</td></tr>
+              <tr><td>wide-range head angles</td><td>$14</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
 
-                <tr>
-                  <td style="border: 1px solid black; padding: 8px;">rig vtuber pet/chibi complex</td>
-                  <td style="border: 1px solid black; padding: 8px;">$ 60 +-</td>
-                </tr>
+      <hr>
 
-                <tr>
-                  <td style="border: 1px solid black; padding: 8px;">toggle (on/off)</td>
-                  <td style="border: 1px solid black; padding: 8px;">$ 3 +-</td>
-                </tr>
+      <h2>go to site</h2>
+      <a href="/" class="siteBannerLink">
+        <img src="/imgs/site_imgs/portal.gif" alt="minkurosu.site" class="siteBanner">
+      </a>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var frame = document.getElementById('portfolioFrame');
+      var root = document.querySelector('.caixamaisclara');
+      var embedded = window.parent !== window;
 
-                <tr>
-                  <td style="border: 1px solid black; padding: 8px;">expression with phys/loop</td>
-                  <td style="border: 1px solid black; padding: 8px;">R$ 5</td>
-                </tr>
+      function send() {
+        if (!embedded) return;
+        parent.postMessage({ embedHeight: Math.ceil(root.getBoundingClientRect().height) + 4 }, '*');
+      }
 
-                <tr>
-                  <td style="border: 1px solid black; padding: 8px;">additional with detailed animation (.can3)</td>
-                  <td style="border: 1px solid black; padding: 8px;">$ 15-20</td>
-                </tr>
+      window.addEventListener('message', function (e) {
+        if (e.source !== frame.contentWindow) return;
+        var h = e.data && e.data.embedHeight;
+        if (typeof h === 'number' && h > 0) {
+          frame.style.height = h + 'px';
+          send();
+        }
+      });
 
-                <tr>
-                  <td style="border: 1px solid black; padding: 8px;">additional body parts (ears, tail, eyes)</td>
-                  <td style="border: 1px solid black; padding: 8px;">$ 15</td>
-                </tr>
+      if (embedded) {
+        new ResizeObserver(send).observe(root);
+        window.addEventListener('load', send);
+        send();
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      var LANGS = [
+                  ['en', 'English'], ['zh-CN', '简体中文'], ['hi', 'हिन्दी'], ['es', 'Español'], ['fr', 'Français'],
+                  ['ar', 'العربية'], ['bn', 'বাংলা'], ['pt', 'Português'], ['ru', 'Русский'], ['ur', 'اردو'],
+                  ['id', 'Bahasa Indonesia'], ['de', 'Deutsch'], ['ja', '日本語'], ['sw', 'Kiswahili'], ['mr', 'मराठी'],
+                  ['te', 'తెలుగు'], ['tr', 'Türkçe'], ['ta', 'தமிழ்'], ['vi', 'Tiếng Việt'], ['ko', '한국어'],
+                  ['it', 'Italiano'], ['th', 'ไทย'], ['zh-TW', '繁體中文'], ['fa', 'فارسی'], ['pl', 'Polski'],
+                  ['uk', 'Українська'], ['gu', 'ગુજરાતી'], ['kn', 'ಕನ್ನಡ'], ['ml', 'മലയാളം'], ['pa', 'ਪੰਜਾਬੀ'],
+                  ['my', 'မြန်မာ'], ['tl', 'Filipino'], ['ms', 'Bahasa Melayu'], ['nl', 'Nederlands'], ['ro', 'Română'],
+                  ['ne', 'नेपाली'], ['hu', 'Magyar'], ['cs', 'Čeština'], ['el', 'Ελληνικά'], ['sv', 'Svenska'],
+                  ['da', 'Dansk'], ['fi', 'Suomi'], ['no', 'Norsk'], ['bg', 'Български'],
+                  ['sr', 'Српски'], ['hr', 'Hrvatski'], ['sk', 'Slovenčina'], ['ca', 'Català'], ['lt', 'Lietuvių'],
+                  ['lv', 'Latviešu'], ['et', 'Eesti'], ['sl', 'Slovenščina'], ['af', 'Afrikaans'], ['az', 'Azərbaycanca'],
+                  ['uz', 'Oʻzbekcha'], ['kk', 'Қазақша'], ['ka', 'ქართული'], ['hy', 'Հայերեն'], ['km', 'ភាសាខ្មែរ'],
+                  ['si', 'සිංහල'], ['am', 'አማርኛ'], ['ha', 'Hausa'], ['yo', 'Yorùbá'], ['ig', 'Igbo'],
+                  ['zu', 'isiZulu'], ['xh', 'isiXhosa'], ['so', 'Soomaali'], ['ku', 'Kurdî'], ['ps', 'پښتو'],
+                  ['sd', 'سنڌي'], ['mn', 'Монгол'], ['sq', 'Shqip'], ['is', 'Íslenska'], ['ga', 'Gaeilge'],
+                  ['cy', 'Cymraeg'], ['eu', 'Euskara'], ['gl', 'Galego'], ['la', 'Latina'], ['eo', 'Esperanto'],
+                  ['jw', 'Basa Jawa'], ['ceb', 'Cebuano'], ['mi', 'Māori'], ['haw', 'ʻŌlelo Hawaiʻi']
+              ];
 
-                <tr>
-                  <td style="border: 1px solid black; padding: 8px;">wide-range head angles</td>
-                  <td style="border: 1px solid black; padding: 8px;">$ 14</td>
-                </tr>
+      var sel = document.getElementById('langSelect');
+      if (!sel) return;
 
-                <tr>
-                  <td style="border: 1px solid black; padding: 8px;">vbridger parameters</td>
-                  <td style="border: 1px solid black; padding: 8px;">$ 30</td>
-                </tr>
+      var combo = null;
+      var current = '';
+      var embedded = window.parent !== window;
 
-                <tr>
-                  <td style="border: 1px solid black; padding: 8px;">physics augmentation @ vtube studio</td>
-                  <td style="border: 1px solid black; padding: 8px;">$ 5</td>
-                </tr>
+      LANGS.forEach(function (l) {
+        var o = document.createElement('option');
+        o.value = l[0];
+        o.textContent = l[1].toLowerCase();
+        sel.appendChild(o);
+      });
 
-                <tr>
-                  <td style="border: 1px solid black; padding: 8px;">rework any part</td>
-                  <td style="border: 1px solid black; padding: 8px;">debatable</td>
-                </tr>
+      function cookieLang() {
+        var m = document.cookie.match(/(?:^|;\s*)googtrans=\/[^\/;]*\/([^;]+)/);
+        return m ? decodeURIComponent(m[1]) : '';
+      }
 
-                <tr>
-                  <td style="border: 1px solid black; padding: 8px;">object/props animation</td>
-                  <td style="border: 1px solid black; padding: 8px;">debatable</td>
-                </tr>
+      function clearCookie() {
+        var past = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+        document.cookie = past;
+        document.cookie = past + '; domain=' + location.hostname;
+        document.cookie = past + '; domain=.' + location.hostname;
+      }
 
+      function hasOption(code) {
+        return Array.prototype.some.call(sel.options, function (o) { return o.value === code; });
+      }
 
-              </table>
-              <p> * prices can change bdepending on complexity and layer number.</p>
-              <br>
-              <div class="button-container">
-                <div class="button-container">
-                  <div class="contact-links">
-                    <a href="portfolio-rig.html" class="pushable" target="_self">
-                      <span class="shadow"></span>
-                      <span class="edge"></span>
-                      <span class="front">exemplos de rig!</span>
-                    </a>
-                  </div>
+      function apply(code) {
+        if (!combo) return;
+        combo.value = code;
+        combo.dispatchEvent(new Event('change'));
+      }
 
-                  <br>
-                  <div class="exp" <br>
-                    <hr>
-                    <br>
+      function detectLang() {
+        var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+        var alias = { 'zh': 'zh-CN', 'zh-cn': 'zh-CN', 'zh-hans': 'zh-CN', 'zh-sg': 'zh-CN',
+                      'zh-tw': 'zh-TW', 'zh-hk': 'zh-TW', 'zh-mo': 'zh-TW', 'zh-hant': 'zh-TW',
+                      'nb': 'no', 'nn': 'no', 'fil': 'tl', 'jv': 'jw' };
+        for (var i = 0; i < list.length; i++) {
+          var tag = String(list[i] || '').toLowerCase();
+          if (!tag) continue;
+          var base = tag.split('-')[0];
+          if (base === 'pt') return '';
+          var cands = [alias[tag], alias[base], base];
+          for (var j = 0; j < cands.length; j++) {
+            if (cands[j] && hasOption(cands[j])) return cands[j];
+          }
+        }
+        return '';
+      }
 
-                    <h3>todos os rigs incluem:</h3>
-                    <ul>
-                      <li>movimento da íris</li>
-                      <li>movimento de piscar</li>
-                      <li>movimento da sobrancelha cima-baixo (ângulo y)</li>
-                      <li>física do cabelo</li>
-                      <li>ângulo x da cabeça simples</li>
-                      <li>movimento de abrir, fechar e sorrir da boca</li>
-                    </ul>
+      function onReady() {
+        sel.disabled = false;
 
-                    <h3>rig lite:</h3>
-                    <ul>
-                      <li>os itens básicos citados acima</li>
-                    </ul>
+        var stored = null;
+        try { stored = localStorage.getItem('lang'); } catch (e) {}
+        var want = stored || cookieLang();
 
-                    <h3>rig simples:</h3>
-                    <ul>
-                      <li>itens do rig lite citados acima</li>
-                      <li>ângulos x e y da cabeça</li>
-                      <li>ângulos x e y do corpo</li>
-                      <li>movimento olho abrindo, fechando e sorrindo</li>
-                      <li>movimento da íris</li>
-                      <li>física básica do cabelo e busto (apenas ângulo x)</li>
-                      <li>sobrancelha y + forma</li>
-                      <li>movimento simples da boca</li>
-                      <li>1 toggle</li>
-                    </ul>
+        // primeira visita (nada salvo): usa o idioma do navegador. dentro do index quem decide é o index.
+        if (!want && stored === null && !embedded) {
+          want = detectLang();
+          if (want) { try { localStorage.setItem('lang', want); } catch (e) {} }
+        }
 
-                    <h3>rig detalhado inclui:</h3>
-                    <ul>
-                      <li>+ itens acima</li>
-                      <li>ângulos x, y e z da cabeça</li>
-                      <li>ângulos x, y e z do corpo</li>
-                      <li>física da perna e braços</li>
-                      <li>ângulo de inclinação da sobrancelha e mudança da forma</li>
-                      <li>movimento detalhado da boca</li>
-                      <li>físicas em ângulos x e y, mais complexas e mais detalhistas, no cabelo, corpo, roupas, olhos,
-                        etc.</li>
-                    </ul>
+        if (!want || !hasOption(want)) return;
+        sel.value = want;
+        current = want;
+        setTimeout(function () { apply(want); }, 700);
+      }
 
-                    <h3>adicional vbridger inclui:</h3>
-                    <ul>
-                      <li>+ itens acima</li>
-                      <li>modelo da boca detalhada</li>
-                      <li>boca x</li>
-                      <li>encher bochechas</li>
-                      <li>língua para fora</li>
-                      <li>eye squint</li>
-                      <li>mais variação de movimento dos lábios</li>
-                      <li> breathing</lis>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="exemplosrig" <br>
-              <br>
-            </div>
+      sel.addEventListener('change', function () {
+        current = sel.value;
+        try { localStorage.setItem('lang', current); } catch (e) {}
+        if (current) {
+          apply(current);
+        } else {
+          apply('');
+          clearCookie();
+          setTimeout(clearCookie, 500);
+        }
+      });
+
+      // keeps this page in sync when the language is changed on the main site
+      window.addEventListener('storage', function (e) {
+        if (e.key !== 'lang' || !combo) return;
+        var want = e.newValue || '';
+        if (want === current) return;
+        current = want;
+        sel.value = want;
+        apply(want);
+        if (!want) { clearCookie(); setTimeout(clearCookie, 500); }
+      });
+
+      window.googleTranslateElementInit = function () {
+        new google.translate.TranslateElement({
+          pageLanguage: 'auto',
+          includedLanguages: LANGS.map(function (l) { return l[0]; }).join(','),
+          autoDisplay: false
+        }, 'google_translate_element');
+
+        var tries = 0;
+        (function wait() {
+          combo = document.querySelector('#google_translate_element select.goog-te-combo');
+          if (combo) { onReady(); return; }
+          if (++tries < 80) setTimeout(wait, 150);
+        })();
+      };
+    })();
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 
 </html>
