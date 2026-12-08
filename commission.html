@@ -232,8 +232,6 @@
       margin: 4px auto 10px;
     }
 
-    /* botão de tradução: cópia do botão do index (.navSide .sideItem select do emo.css),
-       mesma fonte e tamanho, só a letra vermelha e piscando */
     .langWrap {
       max-width: 280px;
       margin: 4px auto 18px;
@@ -296,11 +294,11 @@
 
       <h2 class="pageTitle">commissions</h2>
 
-      <p class="scrollHint">role até o final da página para ver mais informações, termos de serviço e preços &#8595;</p>
+      <p class="scrollHint">role até o final da página para ver mais informações,<br> termos de serviço e preços &#8595;</p>
 
       <nav class="navSide langWrap" aria-label="translator">
         <div class="sideItem">
-          <select id="langSelect" class="notranslate" translate="no" aria-label="translator" disabled>
+          <select id="langSelect" style="font-size: 20px;" class="notranslate" translate="no" aria-label="translator" disabled>
             <option value="">click to translate!</option>
           </select>
         </div>
@@ -310,7 +308,7 @@
       <hr>
 
       <div class="pricesSection">
-        <h3>portfólio</h3>
+        <h3 style="font-size: 18px;" ;">portfolio</h3>
         <iframe id="portfolioFrame" class="embedFrame" src="portfolio.html#embed" title="portfolio" scrolling="no"></iframe>
       </div>
 
@@ -560,7 +558,6 @@
         try { stored = localStorage.getItem('lang'); } catch (e) {}
         var want = stored || cookieLang();
 
-        // primeira visita (nada salvo): usa o idioma do navegador. dentro do index quem decide é o index.
         if (!want && stored === null && !embedded) {
           want = detectLang();
           if (want) { try { localStorage.setItem('lang', want); } catch (e) {} }
@@ -584,7 +581,6 @@
         }
       });
 
-      // keeps this page in sync when the language is changed on the main site
       window.addEventListener('storage', function (e) {
         if (e.key !== 'lang' || !combo) return;
         var want = e.newValue || '';

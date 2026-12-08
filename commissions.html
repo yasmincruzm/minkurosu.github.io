@@ -310,7 +310,7 @@
       <hr>
 
       <div class="pricesSection">
-        <h3>portfólio</h3>
+        <h3 style="font-size: 14px;">portfolio</h3>
         <iframe id="portfolioFrame" class="embedFrame" src="portfolio.html#embed" title="portfolio" scrolling="no"></iframe>
       </div>
 
@@ -560,7 +560,6 @@
         try { stored = localStorage.getItem('lang'); } catch (e) {}
         var want = stored || cookieLang();
 
-        // primeira visita (nada salvo): usa o idioma do navegador. dentro do index quem decide é o index.
         if (!want && stored === null && !embedded) {
           want = detectLang();
           if (want) { try { localStorage.setItem('lang', want); } catch (e) {} }
@@ -584,7 +583,6 @@
         }
       });
 
-      // keeps this page in sync when the language is changed on the main site
       window.addEventListener('storage', function (e) {
         if (e.key !== 'lang' || !combo) return;
         var want = e.newValue || '';
