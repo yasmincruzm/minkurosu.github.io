@@ -6,14 +6,22 @@
   <meta name="color-scheme" content="only light">
   <meta name="darkreader-lock">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>@minkurosu — commissions</title>
+  <title>commissions - min</title>
+  <meta name="description" content="min kurosu's live2d rigging commissions: prices, terms of service and portfolio.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="min kurosu">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="@minkurosu — commissions">
+  <meta property="og:description" content="live2d rigging commissions: prices, terms of service and portfolio.">
+  <meta property="og:url" content="https://minkurosu.site/commissions.html">
   <meta property="og:image" content="https://minkurosu.site/imgs/thumbnail.png">
   <meta property="og:image:type" content="image/png">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="@minkurosu — commissions">
-  <meta property="og:url" content="https://minkurosu.site/">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="@minkurosu — commissions">
+  <meta name="twitter:description" content="live2d rigging commissions: prices, terms of service and portfolio.">
   <meta name="twitter:image" content="https://minkurosu.site/imgs/thumbnail.png">
+
   <link rel="icon" type="image/ico" href="imgs/site_imgs/favicon.ico">
   <script>
     (function () {
@@ -213,6 +221,80 @@
     .siteBanner {
       height: 80px;
     }
+
+    .scrollHint {
+      font-family: "MinFont", monospace;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      color: #a39b91;
+      max-width: 30rem;
+      margin: 4px auto 10px;
+    }
+
+    .langWrap {
+      width: 260px;
+      max-width: 100%;
+      margin: 4px auto 18px;
+    }
+
+    .langWrap .sideItem {
+      width: 100%;
+    }
+
+    .langWrap select {
+      display: block;
+      box-sizing: border-box;
+      width: 260px !important;
+      min-width: 260px !important;
+      max-width: 100% !important;
+      margin: 0 auto;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: #e03131;
+      animation: langBlink 1.4s ease-in-out infinite;
+    }
+
+    @keyframes langBlink {
+      0%, 100% { color: #e03131; }
+      50% { color: rgba(224, 49, 49, 0.15); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .langWrap select { animation: none; }
+    }
+
+    .srOnly {
+      position: absolute !important;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .goog-te-banner-frame,
+    .goog-te-balloon-frame,
+    .goog-te-menu-frame,
+    #goog-gt-tt,
+    div#goog-gt-,
+    .VIpgJd-ZVi9od-ORHb-OEVmcd,
+    .VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+    .VIpgJd-ZVi9od-aZ2wEe-OiiCO,
+    .VIpgJd-yAWNEb-L7lbkb,
+    body > .skiptranslate {
+      display: none !important;
+    }
+
+    .VIpgJd-yAWNEb-VIpgJd-fmcmS-sn54Q,
+    font {
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+
+    body {
+      top: 0 !important;
+    }
   </style>
 </head>
 
@@ -224,6 +306,24 @@
       <img id="logobig" src="imgs/site_imgs/logo.png" alt="minkurosu logo">
 
       <h2 class="pageTitle">commissions</h2>
+
+      <p class="scrollHint">role até o final da página para ver mais informações,<br> termos de serviço e preços &#8595;</p>
+
+      <nav class="navSide langWrap" aria-label="translator">
+        <div class="sideItem">
+          <select id="langSelect" style="font-size: 20px;" class="notranslate" translate="no" aria-label="translator" disabled>
+            <option value="">click to translate!</option>
+          </select>
+        </div>
+      </nav>
+      <div id="google_translate_element" class="srOnly" aria-hidden="true"></div>
+
+      <hr>
+
+      <div class="pricesSection">
+        <h3 style="font-size: 20px;">portfolio</h3>
+        <iframe id="portfolioFrame" class="embedFrame" src="portfolio.html#embed" title="portfolio" scrolling="no"></iframe>
+      </div>
 
       <hr>
 
@@ -263,44 +363,50 @@
           <table>
             <tr><th>rig simples</th></tr>
             <tr><td>tudo do rig lite +</td></tr>
-            <tr><td>ângulos x e y da cabeça</td></tr>
-            <tr><td>ângulos x e y do corpo</td></tr>
-            <tr><td>movimento olho abrindo, fechando e sorrindo</td></tr>
-            <tr><td>movimento da íris</td></tr>
-            <tr><td>física básica do cabelo e busto</td></tr>
-            <tr><td>sobrancelha y + forma</td></tr>
-            <tr><td>movimento simples da boca</td></tr>
-            <tr><td>1 toggle</td></tr>
+            <tr><td>ângulos x e y da cabeça (vira para os lados e olha para cima e para baixo)</td></tr>
+            <tr><td>ângulos x e y do corpo (tronco e ombros acompanham o movimento da cabeça)</td></tr>
+            <tr><td>olhos abrindo, fechando e sorrindo (piscada completa e olho feliz)</td></tr>
+            <tr><td>movimento da íris (o olhar acompanha para os lados, para cima e para baixo)</td></tr>
+            <tr><td>física básica do cabelo e busto (balanço suave ao mexer a cabeça e o corpo)</td></tr>
+            <tr><td>sobrancelha y + forma (sobe e desce, com mudança de curvatura)</td></tr>
+            <tr><td>movimento simples da boca (abre e fecha ao falar, sorriso e boca fechada)</td></tr>
+            <tr><td>máscaras de recorte nos olhos (a íris e o brilho não vazam ao piscar ou sorrir)</td></tr>
+            <tr><td>deformação do rosto ao virar a cabeça (nariz, queixo, orelhas e contorno acompanham)</td></tr>
+            <tr><td>cabelo em camadas (frente e trás) com balanço independente</td></tr>
+            <tr><td>1 toggle (um item que liga e desliga, como acessório ou peça de roupa)</td></tr>
+            <tr><td>arquivos prontos para o vtube studio (.moc3, .model3.json e texturas), com parâmetros mapeados para rastreamento por webcam</td></tr>
           </table>
           <table>
             <tr><th>rig detalhado</th></tr>
             <tr><td>tudo do rig simples +</td></tr>
-            <tr><td>ângulos x, y e z da cabeça</td></tr>
-            <tr><td>ângulos x, y e z do corpo</td></tr>
-            <tr><td>física da perna e braços</td></tr>
-            <tr><td>ângulo de inclinação da sobrancelha</td></tr>
-            <tr><td>movimento detalhado da boca</td></tr>
-            <tr><td>físicas mais complexas</td></tr>
+            <tr><td>ângulos x, y e z da cabeça (inclui o z: inclinar a cabeça de lado)</td></tr>
+            <tr><td>ângulos x, y e z do corpo (inclui o z: inclinar o corpo de lado, com mais volume 3d)</td></tr>
+            <tr><td>física da perna e braços (balanço natural ao mexer o corpo)</td></tr>
+            <tr><td>ângulo de inclinação da sobrancelha (permite expressões como brava, triste e confusa)</td></tr>
+            <tr><td>movimento detalhado da boca (mais formas para a fala, com transições mais suaves)</td></tr>
+            <tr><td>físicas mais complexas (mais camadas de balanço, como franja, mechas e acessórios, conforme o modelo)</td></tr>
+            <tr><td>física separada para franja, mechas laterais e cabelo de trás</td></tr>
+            <tr><td>física de acessórios e roupas (brincos, fitas, saia, capuz), conforme o modelo</td></tr>
+            <tr><td>olhos e sobrancelhas independentes (wink: cada lado separado)</td></tr>
+            <tr><td>movimento de ombros (subir e descer)</td></tr>
+            <tr><td>breathing (respiração: peito e ombros sobem e descem)</td></tr>
+            <tr><td>íris encolhendo (iris shrink) para expressões mais intensas</td></tr>
+            <tr><td>rosto com volume 3d (nariz, queixo e orelhas acompanham a rotação da cabeça)</td></tr>
           </table>
           <table>
             <tr><th>adicional vbridger</th></tr>
             <tr><td>tudo do rig detalhado +</td></tr>
-            <tr><td>modelo da boca detalhada</td></tr>
-            <tr><td>boca x</td></tr>
-            <tr><td>encher bochechas</td></tr>
+            <tr><td>modelo da boca detalhada (boca com mais parâmetros, feita para rastreamento vbridger)</td></tr>
+            <tr><td>boca x (a boca se move para os lados, como sorriso de canto)</td></tr>
+            <tr><td>encher bochechas (cheek puff)</td></tr>
             <tr><td>língua para fora</td></tr>
-            <tr><td>eye squint</td></tr>
-            <tr><td>variação de movimento dos lábios</td></tr>
-            <tr><td>breathing</td></tr>
+            <tr><td>eye squint (olhos apertados ou franzidos)</td></tr>
+            <tr><td>variação de movimento dos lábios (beicinho, sorriso largo, boca em "o")</td></tr>
+            <tr><td>sorriso e boca triste em parâmetros separados da abertura da boca</td></tr>
+            <tr><td>olhos e sobrancelhas independentes (esquerda e direita) para aproveitar o rastreamento facial completo</td></tr>
+            <tr><td>parâmetros mapeados para rastreamento facial por iphone (arkit) e vtube studio</td></tr>
           </table>
         </div>
-      </div>
-
-      <hr>
-
-      <div class="pricesSection">
-        <h3>portfólio</h3>
-        <iframe id="portfolioFrame" class="embedFrame" src="portfolio.html#embed" title="portfolio" scrolling="no"></iframe>
       </div>
 
       <hr>
@@ -382,6 +488,139 @@
       }
     })();
   </script>
+  <script>
+    (function () {
+      var LANGS = [
+                  ['en', 'English'], ['zh-CN', '简体中文'], ['hi', 'हिन्दी'], ['es', 'Español'], ['fr', 'Français'],
+                  ['ar', 'العربية'], ['bn', 'বাংলা'], ['pt', 'Português'], ['ru', 'Русский'], ['ur', 'اردو'],
+                  ['id', 'Bahasa Indonesia'], ['de', 'Deutsch'], ['ja', '日本語'], ['sw', 'Kiswahili'], ['mr', 'मराठी'],
+                  ['te', 'తెలుగు'], ['tr', 'Türkçe'], ['ta', 'தமிழ்'], ['vi', 'Tiếng Việt'], ['ko', '한국어'],
+                  ['it', 'Italiano'], ['th', 'ไทย'], ['zh-TW', '繁體中文'], ['fa', 'فارسی'], ['pl', 'Polski'],
+                  ['uk', 'Українська'], ['gu', 'ગુજરાતી'], ['kn', 'ಕನ್ನಡ'], ['ml', 'മലയാളം'], ['pa', 'ਪੰਜਾਬੀ'],
+                  ['my', 'မြန်မာ'], ['tl', 'Filipino'], ['ms', 'Bahasa Melayu'], ['nl', 'Nederlands'], ['ro', 'Română'],
+                  ['ne', 'नेपाली'], ['hu', 'Magyar'], ['cs', 'Čeština'], ['el', 'Ελληνικά'], ['sv', 'Svenska'],
+                  ['da', 'Dansk'], ['fi', 'Suomi'], ['no', 'Norsk'], ['bg', 'Български'],
+                  ['sr', 'Српски'], ['hr', 'Hrvatski'], ['sk', 'Slovenčina'], ['ca', 'Català'], ['lt', 'Lietuvių'],
+                  ['lv', 'Latviešu'], ['et', 'Eesti'], ['sl', 'Slovenščina'], ['af', 'Afrikaans'], ['az', 'Azərbaycanca'],
+                  ['uz', 'Oʻzbekcha'], ['kk', 'Қазақша'], ['ka', 'ქართული'], ['hy', 'Հայերեն'], ['km', 'ភាសាខ្មែរ'],
+                  ['si', 'සිංහල'], ['am', 'አማርኛ'], ['ha', 'Hausa'], ['yo', 'Yorùbá'], ['ig', 'Igbo'],
+                  ['zu', 'isiZulu'], ['xh', 'isiXhosa'], ['so', 'Soomaali'], ['ku', 'Kurdî'], ['ps', 'پښتو'],
+                  ['sd', 'سنڌي'], ['mn', 'Монгол'], ['sq', 'Shqip'], ['is', 'Íslenska'], ['ga', 'Gaeilge'],
+                  ['cy', 'Cymraeg'], ['eu', 'Euskara'], ['gl', 'Galego'], ['la', 'Latina'], ['eo', 'Esperanto'],
+                  ['jw', 'Basa Jawa'], ['ceb', 'Cebuano'], ['mi', 'Māori'], ['haw', 'ʻŌlelo Hawaiʻi']
+              ];
+
+      var sel = document.getElementById('langSelect');
+      if (!sel) return;
+
+      var combo = null;
+      var current = '';
+      var embedded = window.parent !== window;
+
+      LANGS.forEach(function (l) {
+        var o = document.createElement('option');
+        o.value = l[0];
+        o.textContent = l[1].toLowerCase();
+        sel.appendChild(o);
+      });
+
+      function cookieLang() {
+        var m = document.cookie.match(/(?:^|;\s*)googtrans=\/[^\/;]*\/([^;]+)/);
+        return m ? decodeURIComponent(m[1]) : '';
+      }
+
+      function clearCookie() {
+        var past = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+        document.cookie = past;
+        document.cookie = past + '; domain=' + location.hostname;
+        document.cookie = past + '; domain=.' + location.hostname;
+      }
+
+      function hasOption(code) {
+        return Array.prototype.some.call(sel.options, function (o) { return o.value === code; });
+      }
+
+      function apply(code) {
+        if (!combo) return;
+        combo.value = code;
+        combo.dispatchEvent(new Event('change'));
+      }
+
+      function detectLang() {
+        var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+        var alias = { 'zh': 'zh-CN', 'zh-cn': 'zh-CN', 'zh-hans': 'zh-CN', 'zh-sg': 'zh-CN',
+                      'zh-tw': 'zh-TW', 'zh-hk': 'zh-TW', 'zh-mo': 'zh-TW', 'zh-hant': 'zh-TW',
+                      'nb': 'no', 'nn': 'no', 'fil': 'tl', 'jv': 'jw' };
+        for (var i = 0; i < list.length; i++) {
+          var tag = String(list[i] || '').toLowerCase();
+          if (!tag) continue;
+          var base = tag.split('-')[0];
+          if (base === 'pt') return '';
+          var cands = [alias[tag], alias[base], base];
+          for (var j = 0; j < cands.length; j++) {
+            if (cands[j] && hasOption(cands[j])) return cands[j];
+          }
+        }
+        return '';
+      }
+
+      function onReady() {
+        sel.disabled = false;
+
+        var stored = null;
+        try { stored = localStorage.getItem('lang'); } catch (e) {}
+        var want = stored || cookieLang();
+
+        if (!want && stored === null && !embedded) {
+          want = detectLang();
+          if (want) { try { localStorage.setItem('lang', want); } catch (e) {} }
+        }
+
+        if (!want || !hasOption(want)) return;
+        sel.value = want;
+        current = want;
+        setTimeout(function () { apply(want); }, 700);
+      }
+
+      sel.addEventListener('change', function () {
+        current = sel.value;
+        try { localStorage.setItem('lang', current); } catch (e) {}
+        if (current) {
+          apply(current);
+        } else {
+          apply('');
+          clearCookie();
+          setTimeout(clearCookie, 500);
+        }
+      });
+
+      window.addEventListener('storage', function (e) {
+        if (e.key !== 'lang' || !combo) return;
+        var want = e.newValue || '';
+        if (want === current) return;
+        current = want;
+        sel.value = want;
+        apply(want);
+        if (!want) { clearCookie(); setTimeout(clearCookie, 500); }
+      });
+
+      window.googleTranslateElementInit = function () {
+        new google.translate.TranslateElement({
+          pageLanguage: 'auto',
+          includedLanguages: LANGS.map(function (l) { return l[0]; }).join(','),
+          autoDisplay: false
+        }, 'google_translate_element');
+
+        var tries = 0;
+        (function wait() {
+          combo = document.querySelector('#google_translate_element select.goog-te-combo');
+          if (combo) { onReady(); return; }
+          if (++tries < 80) setTimeout(wait, 150);
+        })();
+      };
+    })();
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 
 </html>

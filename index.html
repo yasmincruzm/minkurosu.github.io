@@ -12,10 +12,14 @@
     <meta property="og:image" content="https://minkurosu.site/imgs/thumbnail.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="min kurosu">
+    <meta property="og:locale" content="en_US">
     <meta property="og:title" content="min">
     <meta property="og:description" content="min's personal site">
     <meta property="og:url" content="https://minkurosu.site/">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="min">
+    <meta name="twitter:description" content="min's personal site">
     <meta name="twitter:image" content="https://minkurosu.site/imgs/thumbnail.png">
 
     <title>min</title>
@@ -1501,12 +1505,35 @@
             return !c || !c.textContent.trim() || !!c.querySelector('font');
         }
 
+        function detectLang() {
+            var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+            var alias = { 'zh': 'zh-CN', 'zh-cn': 'zh-CN', 'zh-hans': 'zh-CN', 'zh-sg': 'zh-CN',
+                          'zh-tw': 'zh-TW', 'zh-hk': 'zh-TW', 'zh-mo': 'zh-TW', 'zh-hant': 'zh-TW',
+                          'nb': 'no', 'nn': 'no', 'fil': 'tl', 'jv': 'jw' };
+            for (var i = 0; i < list.length; i++) {
+                var tag = String(list[i] || '').toLowerCase();
+                if (!tag) continue;
+                var base = tag.split('-')[0];
+                var cands = [alias[tag], alias[base], base];
+                for (var j = 0; j < cands.length; j++) {
+                    if (cands[j] && hasOption(cands[j])) return cands[j];
+                }
+            }
+            return '';
+        }
+
         function onReady() {
             sel.disabled = false;
 
-            var saved = '';
-            try { saved = localStorage.getItem('lang') || ''; } catch (e) {}
-            var want = saved || cookieLang();
+            var stored = null;
+            try { stored = localStorage.getItem('lang'); } catch (e) {}
+            var want = stored || cookieLang();
+
+            if (!want && stored === null) {
+                want = detectLang();
+                if (want) { try { localStorage.setItem('lang', want); } catch (e) {} }
+            }
+
             if (!want || !hasOption(want)) return;
 
             sel.value = want;
