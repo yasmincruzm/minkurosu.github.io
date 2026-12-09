@@ -1,6 +1,7 @@
 import { getFirestore, collection, query, orderBy, limit, onSnapshot, deleteDoc, doc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const CITY_STATS_COLLECTION = 'city_stats';
+
 const esc = v => String(v ?? '')
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -14,7 +15,10 @@ let myIp = null;
 
 async function getMyIp() {
     try {
-        const res  = await fetch('https://api.ipify.org?format=json');
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 2500);
+        const res  = await fetch('https://api.ipify.org?format=json', { signal: ctrl.signal });
+        clearTimeout(t);
         const data = await res.json();
         myIp = data.ip || null;
     } catch { myIp = null; }
@@ -46,6 +50,7 @@ function timeAgo(date) {
 
 function scrollBar(pct) {
     if (pct == null) return '—';
+    pct = Math.max(0, Math.min(100, Number(pct) || 0));
     const filled = Math.round(pct / 10);
     return '█'.repeat(filled) + '░'.repeat(10 - filled) + ` ${pct}%`;
 }
@@ -281,7 +286,7 @@ export async function loadDrawings(app) {
 }
 
 export async function loadVisitorTracker(app) {
-    await getMyIp();
+    getMyIp(); // sem await: não trava o carregamento
 
     const db        = getFirestore(app);
     const container = document.getElementById('visitor-tracker');
@@ -320,6 +325,7 @@ export async function loadVisitorTracker(app) {
             }
         });
 
+        try {
         renderAnalytics(byIp);
 
         const sorted = Object.values(byIp).sort((a, b) => {
@@ -335,6 +341,10 @@ export async function loadVisitorTracker(app) {
         }).join('');
 
         container.innerHTML = html;
+        } catch (e) {
+            console.error('[tracker] render error:', e);
+            container.innerHTML = `<p class="tracker-empty" style="color:#bf6a6a;">erro ao renderizar: ${esc(e.message)}</p>`;
+        }
     }, err => {
         console.error('[tracker] visitors error:', err.code, err.message);
         container.innerHTML = `<p class="tracker-empty" style="color:#bf6a6a;">erro ao carregar visitas: ${err.code || err.message}<br><small>verifique as regras do Firestore no Firebase Console</small></p>`;
