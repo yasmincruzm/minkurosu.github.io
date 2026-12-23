@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agenda // minkurosu</title><link rel="icon" href="imgs/site_imgs/favicon.ico">
+<link rel="stylesheet" href="agenda.css">
+</head><body>
+<main id="login"><h1>agenda</h1><form><input type="email" name="email" placeholder="E-mail" autocomplete="email" required><input type="password" name="senha" placeholder="Senha" autocomplete="current-password" required><button>Entrar</button></form><button id="google">Entrar com Google</button><p id="login-msg" role="alert"></p></main>
+<div id="app" class="hidden">
+<nav><button data-tab="agenda" class="active">Agenda</button><button data-tab="financas">Finanças</button><button data-tab="site">Admin site</button><button id="sair">Sair</button></nav>
+<section id="tab-agenda" class="tab-panel active"></section>
+<section id="tab-financas" class="tab-panel"></section>
+<section id="tab-site" class="tab-panel"><iframe title="Admin do site"></iframe></section>
+</div>
+<dialog id="ag-dialog"><form id="ag-form">
+<label>O que é<input name="title" required></label>
+<label>Dia<input type="date" name="date" required></label>
+<label>Hora (opcional)<input type="time" name="time"></label>
+<label>Duração em minutos<input type="number" name="dur" min="5" step="5"></label>
+<label class="c"><input type="checkbox" name="fixed">Horário fixo (não muda com o sono)</label>
+<label class="c"><input type="checkbox" name="key">Essencial</label>
+<label>Lugar<input name="place"></label>
+<label>Site ou link<input name="url"></label>
+<label>Área<select name="cat"><option value="casa">Casa</option><option value="trabalho">Trabalho</option><option value="saude">Saúde</option><option value="estudo">Estudo</option><option value="lazer">Lazer</option><option value="outro">Outro</option></select></label>
+<label>Repetir<select name="repeat"><option value="">Não</option><option value="dia">Todo dia</option><option value="semana">Toda semana</option><option value="mes">Todo mês</option><option value="apagar">Não, e apagar depois do dia</option></select></label>
+<label id="ag-scope">Aplicar mudança ou exclusão<select name="scope"><option value="dia">Só neste dia</option><option value="todas">Em todas as repetições</option></select></label>
+<label>Passos pequenos (um por linha)<textarea name="steps" rows="3"></textarea></label>
+<label class="c"><input type="checkbox" name="done">Feita neste dia</label>
+<div id="ag-links"></div>
+<button>Salvar</button><button type="button" id="ag-del">Excluir</button><button type="button" id="ag-close">Fechar</button>
+</form></dialog>
+<script type="module" src="agenda.js"></script>
+</body></html>

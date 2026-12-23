@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0e0e0e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="painel">
+  <title>painel // minkurosu</title>
+  <link rel="icon" type="image/ico" href="imgs/site_imgs/favicon.ico">
+  <link rel="manifest" href="painel-manifest.json">
+  <link rel="stylesheet" href="painel.css">
+</head>
+
+<body>
+  <!-- LOGIN GATE -->
+  <main id="login-form" class="login-shell">
+    <section class="login-card">
+      <div class="login-head">
+        <h1>painel</h1>
+        <p>vida pessoal + admin minkurosu.site</p>
+      </div>
+
+      <form id="login-email-form" class="form-stack">
+        <div class="field">
+          <label for="login-email">email</label>
+          <input type="email" id="login-email" autocomplete="email" required>
+        </div>
+
+        <div class="field">
+          <label for="login-password">senha</label>
+          <input type="password" id="login-password" autocomplete="current-password" required>
+        </div>
+
+        <button type="submit" id="login-btn" class="btn-primary">entrar</button>
+      </form>
+
+      <div class="divider"><span>ou</span></div>
+
+      <button type="button" id="google-login-btn" class="google-btn">
+        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        entrar com google
+      </button>
+
+      <div id="login-message" class="message"></div>
+    </section>
+  </main>
+
+  <!-- AUTHENTICATED HUB -->
+  <div id="app-shell" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark">M</div>
+          <div class="brand-text">
+            <span class="brand-title">painel // adulto funcional</span>
+            <span id="user-email-label" class="brand-sub">—</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" id="sync-pill" class="sync-pill" title="status da sincronização">
+            <span class="sync-dot"></span>
+            <span id="sync-text">sincronizando</span>
+          </button>
+          <button type="button" id="quick-add-btn" class="btn-primary btn-sm">+ rápido</button>
+          <button type="button" id="logout-btn" class="btn-ghost btn-sm">sair</button>
+        </div>
+      </div>
+
+      <nav class="desktop-tabs" aria-label="Navegação principal">
+        <button type="button" class="nav-tab active" data-tab="rotina">◐ rotina &amp; hoje</button>
+        <button type="button" class="nav-tab" data-tab="casa">⌂ casa</button>
+        <button type="button" class="nav-tab" data-tab="financas">◈ finanças</button>
+        <button type="button" class="nav-tab" data-tab="flex">⊞ flex</button>
+        <button type="button" class="nav-tab" data-tab="site">▣ site admin</button>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <div id="cloud-banner" class="cloud-banner hidden">
+        <span>Modo local ativo: as coleções pessoais ainda não têm permissão nas regras do Firestore.</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="show-rules-btn" class="btn-sm">ver regras do firestore</button>
+          <button type="button" id="dismiss-banner-btn" class="btn-ghost btn-sm">fechar</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: ROTINA & HOJE -->
+      <section id="tab-rotina" class="tab-panel active">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">rotina &amp; hoje</h2>
+            <p id="today-date-label" class="panel-sub">—</p>
+          </div>
+          <div class="chip-row" id="rotina-period-filter">
+            <button type="button" class="chip active" data-period="todos">todos</button>
+            <button type="button" class="chip" data-period="manhã">manhã</button>
+            <button type="button" class="chip" data-period="tarde">tarde</button>
+            <button type="button" class="chip" data-period="noite">noite</button>
+            <button type="button" class="chip" data-period="livre">livre</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="rotina-kpis"></div>
+
+        <div class="grid-2">
+          <!-- Hábitos e Blocos de Rotina -->
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">hábitos &amp; blocos do dia</h3>
+              <button type="button" id="add-habit-modal-btn" class="btn-sm">+ hábito</button>
+            </div>
+            <div id="habit-list" class="item-list"></div>
+          </div>
+
+          <!-- Checklist / Tarefas -->
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">tarefas &amp; pendências</h3>
+              <button type="button" id="clear-done-tasks-btn" class="btn-ghost btn-sm">limpar feitas</button>
+            </div>
+            <form id="quick-task-form" class="inline-add">
+              <input type="text" id="quick-task-title" placeholder="nova tarefa de hoje..." required>
+              <select id="quick-task-area" aria-label="Área"></select>
+              <button type="submit" class="btn-primary btn-sm">adicionar</button>
+            </form>
+            <div id="task-list" class="item-list"></div>
+          </div>
+        </div>
+
+        <!-- Planejamento em Camadas (Guia do Ano) -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">planejamento em camadas</h3>
+              <p class="panel-sub">ano → mês → semana: transforme metas em execução prática</p>
+            </div>
+            <button type="button" id="add-layer-goal-btn" class="btn-sm">+ meta</button>
+          </div>
+          <div class="layers-grid" id="layers-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: CASA -->
+      <section id="tab-casa" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">responsabilidades da casa</h2>
+            <p class="panel-sub">limpeza, manutenção e compras no seu ritmo</p>
+          </div>
+          <button type="button" id="add-chore-btn" class="btn-primary btn-sm">+ tarefa da casa</button>
+        </div>
+
+        <div class="kpi-grid" id="casa-kpis"></div>
+
+        <div class="chip-row" id="casa-room-filter"></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">rotina doméstica</h3>
+              <span id="casa-count-label" class="muted mono" style="font-size:0.8rem;">0 itens</span>
+            </div>
+            <div id="chore-list" class="item-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">lista de compras &amp; reposição</h3>
+              <button type="button" id="clear-bought-btn" class="btn-ghost btn-sm">limpar comprados</button>
+            </div>
+            <form id="quick-shop-form" class="inline-add">
+              <input type="text" id="quick-shop-title" placeholder="ex: detergente, café, papel..." required>
+              <input type="text" id="quick-shop-qty" placeholder="qtd" style="flex:0 1 78px;">
+              <button type="submit" class="btn-primary btn-sm">adicionar</button>
+            </form>
+            <div id="shop-list" class="item-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: FINANÇAS -->
+      <section id="tab-financas" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">organização financeira</h2>
+            <p class="panel-sub">entradas, saídas, contas fixas e caixinhas</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <div class="month-nav">
+              <button type="button" id="prev-month-btn" class="btn-ghost btn-sm" aria-label="Mês anterior">‹</button>
+              <span id="finance-month-label">—</span>
+              <button type="button" id="next-month-btn" class="btn-ghost btn-sm" aria-label="Próximo mês">›</button>
+            </div>
+            <button type="button" id="add-tx-btn" class="btn-primary btn-sm">+ lançamento</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="finance-kpis"></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">lançamentos do mês</h3>
+              <div class="chip-row" id="finance-type-filter">
+                <button type="button" class="chip active" data-txfilter="todos">todos</button>
+                <button type="button" class="chip" data-txfilter="despesa">saídas</button>
+                <button type="button" class="chip" data-txfilter="receita">entradas</button>
+                <button type="button" class="chip" data-txfilter="pendente">a pagar</button>
+              </div>
+            </div>
+            <div id="tx-list" class="item-list"></div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">gastos por categoria</h3>
+              </div>
+              <div id="finance-cat-bars" style="display:flex;flex-direction:column;gap:8px;"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">contas fixas &amp; recorrentes</h3>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" id="generate-fixed-btn" class="btn-sm">lançar no mês</button>
+                  <button type="button" id="add-fixed-btn" class="btn-sm">+</button>
+                </div>
+              </div>
+              <div id="fixed-list" class="item-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">caixinhas &amp; metas</h3>
+                <button type="button" id="add-savings-btn" class="btn-sm">+ meta</button>
+              </div>
+              <div id="savings-list" class="item-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: FLEX (PERSONALIZAÇÃO & LISTAS CUSTOM) -->
+      <section id="tab-flex" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">módulos flexíveis &amp; ajustes</h2>
+            <p class="panel-sub">adapte categorias, crie listas próprias e faça backup</p>
+          </div>
+          <button type="button" id="add-custom-module-btn" class="btn-primary btn-sm">+ novo módulo/lista</button>
+        </div>
+
+        <div id="custom-modules-grid" class="grid-2"></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">categorias &amp; cômodos personalizáveis</h3>
+            </div>
+            <div class="field">
+              <label for="cfg-house-rooms">cômodos / áreas da casa (separados por vírgula)</label>
+              <input type="text" id="cfg-house-rooms">
+            </div>
+            <div class="field">
+              <label for="cfg-finance-cats">categorias financeiras (separadas por vírgula)</label>
+              <input type="text" id="cfg-finance-cats">
+            </div>
+            <div class="field">
+              <label for="cfg-task-areas">áreas de rotina/tarefas (separadas por vírgula)</label>
+              <input type="text" id="cfg-task-areas">
+            </div>
+            <button type="button" id="save-categories-btn" class="btn-primary">salvar categorias</button>
+            <div id="cfg-save-msg" class="message"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">nuvem, backup &amp; dados</h3>
+            </div>
+            <p class="panel-sub">seus dados ficam sincronizados na sua conta e em cache local. exporte ou importe quando quiser.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="export-json-btn">exportar backup (.json)</button>
+              <button type="button" id="import-json-btn">importar backup</button>
+              <input type="file" id="import-json-file" accept="application/json" class="hidden">
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="push-local-cloud-btn" class="btn-sm">reenviar cache local p/ nuvem</button>
+              <button type="button" id="open-rules-modal-btn" class="btn-ghost btn-sm">ver regras do firestore</button>
+            </div>
+            <div id="backup-msg" class="message"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: SITE ADMIN (MINKUROSU.SITE) -->
+      <section id="tab-site" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">admin do site</h2>
+            <p class="panel-sub">posts, crosspost, sonhos, caixa de correio e estatísticas</p>
+          </div>
+          <a href="admin.html" target="_blank" rel="noopener" class="secondary" style="font-size:0.82rem;">abrir admin.html original ↗</a>
+        </div>
+
+        <div class="admin-subgrid">
+          <!-- Novo Post -->
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">novo post</h3>
+            </div>
+
+            <div class="field">
+              <label for="post-content">texto do post</label>
+              <textarea id="post-content" placeholder="o que você está pensando?"></textarea>
+              <span class="muted" style="font-size:0.78rem;">cole links para embed automático: imagens, youtube, vimeo, spotify, soundcloud, apple music.</span>
+            </div>
+
+            <div class="field">
+              <label for="post-image-url">URL da imagem (opcional)</label>
+              <input type="url" id="post-image-url" placeholder="https://seusite.com/imagem.jpg">
+            </div>
+
+            <div class="field">
+              <label for="post-image-file">ou upload de imagem (ImgBB)</label>
+              <input type="file" id="post-image-file" accept="image/*">
+            </div>
+
+            <div class="field">
+              <label>prévia</label>
+              <div id="post-preview" class="post-preview">
+                <p class="tracker-empty">a prévia com os embeds aparece aqui</p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>enviar também para</label>
+              <div class="xp-row">
+                <label class="xp-check"><input type="checkbox" id="post-crosspost-mastodon" autocomplete="off" checked> mastodon</label>
+                <label class="xp-check"><input type="checkbox" id="post-crosspost-bsky" autocomplete="off" checked> bluesky</label>
+                <label class="xp-check"><input type="checkbox" id="post-crosspost-x" autocomplete="off" checked> X (abre janela)</label>
+                <label class="xp-check"><input type="checkbox" id="post-crosspost-rss" autocomplete="off" checked> RSS (rss.xml)</label>
+              </div>
+            </div>
+
+            <button type="button" id="publish-post-btn" class="btn-primary">publicar post</button>
+            <div id="post-message" class="message"></div>
+
+            <details id="xp-accounts" class="xp-accounts">
+              <summary>contas do crosspost (@minkurosu)</summary>
+              <div class="xp-accounts-body">
+                <p class="muted" style="margin:0;font-size:0.78rem;">salvas localmente apenas neste navegador.</p>
+                <div class="field">
+                  <label for="bsky-app-password">bluesky app password (@minkurosu.bsky.social)</label>
+                  <input type="password" id="bsky-app-password" placeholder="xxxx-xxxx-xxxx-xxxx">
+                </div>
+                <button type="button" id="save-bsky-btn">salvar bluesky</button>
+                <div id="bsky-cred-message" class="message"></div>
+
+                <div class="field">
+                  <label for="masto-instance">mastodon instância</label>
+                  <input type="text" id="masto-instance" placeholder="mastodon.social">
+                </div>
+                <div class="field">
+                  <label for="masto-token">mastodon access token (@minkurosu)</label>
+                  <input type="password" id="masto-token" autocomplete="off">
+                </div>
+                <button type="button" id="save-masto-btn">salvar mastodon</button>
+                <div id="masto-cred-message" class="message"></div>
+              </div>
+            </details>
+          </div>
+
+          <!-- Sonhos & Caixa de Correio -->
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">sonhos</h3>
+              </div>
+              <div class="field">
+                <label for="dream-content">novo sonho</label>
+                <textarea id="dream-content" placeholder="o que você sonhou?"></textarea>
+              </div>
+              <button type="button" id="publish-dream-btn" class="btn-primary">enviar sonho</button>
+              <div id="dream-message" class="message"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3 class="card-title">caixa de correio</h3>
+              </div>
+              <div id="mailbox-list" class="item-list">
+                <p class="tracker-empty">carregando...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">estatísticas &amp; visitantes</h3>
+            <a href="https://livetrafficfeed.com/report/minkurosu.site" target="_blank" rel="noopener noreferrer" style="font-size:0.8rem;">relatório completo ↗</a>
+          </div>
+          <div id="ltf-widget-container" style="display:flex;justify-content:center;width:100%;min-height:40px;filter:grayscale(100%);"></div>
+          <div id="analytics-section">
+            <p class="tracker-empty">carregando estatísticas...</p>
+          </div>
+          <div id="visitor-tracker">
+            <p class="tracker-empty">carregando visitantes...</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- MOBILE BOTTOM NAV -->
+    <nav class="bottom-nav" aria-label="Navegação mobile">
+      <button type="button" class="bottom-tab active" data-tab="rotina">
+        <span class="tab-ico">◐</span>
+        <span>rotina</span>
+      </button>
+      <button type="button" class="bottom-tab" data-tab="casa">
+        <span class="tab-ico">⌂</span>
+        <span>casa</span>
+      </button>
+      <button type="button" class="bottom-tab" data-tab="financas">
+        <span class="tab-ico">◈</span>
+        <span>finanças</span>
+      </button>
+      <button type="button" class="bottom-tab" data-tab="flex">
+        <span class="tab-ico">⊞</span>
+        <span>flex</span>
+      </button>
+      <button type="button" class="bottom-tab" data-tab="site">
+        <span class="tab-ico">▣</span>
+        <span>site</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- GENERIC MODAL SHEET -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">—</h3>
+        <button type="button" id="modal-close-btn" class="btn-ghost btn-icon" aria-label="Fechar">✕</button>
+      </div>
+      <div id="modal-body" class="form-stack"></div>
+    </div>
+  </div>
+
+  <script type="module" src="painel-site-admin.js"></script>
+  <script type="module" src="painel-life.js"></script>
+</body>
+
+</html>

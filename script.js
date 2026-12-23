@@ -326,29 +326,112 @@ document.addEventListener('click', function (event) {
 (function () {
     'use strict';
     const lastFmUsername = 'minkurosu';
-    const lastFmApiKey = 'a2ef624a3dff8ec934580b0577d18cb5';
+    const lfmFeedUrl = `https://lfm.xiffy.nl/${encodeURIComponent(lastFmUsername)}`;
+
+    function sanitizeTrackUrl(url) {
+        return /^https?:\/\//i.test(url || '') ? url : `https://www.last.fm/user/${encodeURIComponent(lastFmUsername)}`;
+    }
+
+    function splitTitleAndArtist(rawTitle, knownArtist) {
+        const title = String(rawTitle || '').trim();
+        let artist = String(knownArtist || '').trim();
+        let song = title;
+
+        if (artist && title.startsWith(artist + ' - ')) {
+            song = title.slice(artist.length + 3).trim();
+        } else {
+            const sepIndex = title.indexOf(' - ');
+            if (sepIndex !== -1) {
+                artist = artist || title.slice(0, sepIndex).trim();
+                song = title.slice(sepIndex + 3).trim();
+            }
+        }
+        return { song, artist };
+    }
+
+    function parseRss2JsonTrack(data) {
+        const item = data && data.status === 'ok' && Array.isArray(data.items) ? data.items[0] : null;
+        if (!item || !item.title) return null;
+
+        const descDoc = new DOMParser().parseFromString(String(item.description || item.content || ''), 'text/html');
+        const artistFromDesc = (descDoc.body.textContent || '').trim();
+        const { song, artist } = splitTitleAndArtist(item.title, artistFromDesc);
+        if (!song) return null;
+
+        return { song, artist, url: sanitizeTrackUrl(item.link) };
+    }
+
+    function parseRssXmlTrack(xmlText) {
+        const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+        const item = doc.querySelector('item');
+        if (!item) return null;
+
+        const getTag = (localName) => {
+            const el = item.getElementsByTagNameNS('*', localName)[0] || item.getElementsByTagName(localName)[0];
+            return el ? (el.textContent || '').trim() : '';
+        };
+
+        const title = getTag('title');
+        let artist = getTag('artist');
+        let song = getTag('track');
+        const url = sanitizeTrackUrl(getTag('track_url') || getTag('link'));
+
+        if (!song && title) {
+            ({ song, artist } = splitTitleAndArtist(title, artist));
+        }
+        if (!song) return null;
+
+        return { song, artist, url };
+    }
+
+    async function fetchViaRss2Json() {
+        const url = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(lfmFeedUrl)}`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        return parseRss2JsonTrack(data);
+    }
+
+    async function fetchViaAllOrigins() {
+        const url = `https://api.allorigins.win/raw?url=${encodeURIComponent(lfmFeedUrl)}`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const xmlText = await res.text();
+        return parseRssXmlTrack(xmlText);
+    }
 
     async function fetchLastFmTrack() {
+        const cell = document.getElementById('lastfm-song-cell');
+        if (!cell) return;
+
         try {
-            const cell = document.getElementById('lastfm-song-cell');
-            if (!cell) return;
-            const url = `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${lastFmUsername}&api_key=${lastFmApiKey}&format=json&limit=1`;
-            const res = await fetch(url);
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            const data = await res.json();
-            if (data.recenttracks?.track?.length > 0) {
-                const track = data.recenttracks.track[0];
-                const song = track.name;
-                const artist = track.artist['#text'];
-                const link = track.url;
-                cell.innerHTML = `<a href="${link}" target="_blank" rel="noopener noreferrer">${song.toLowerCase()} - ${artist.toLowerCase()}</a>`;
+            let track = null;
+            try {
+                track = await fetchViaRss2Json();
+            } catch (primaryErr) {
+                console.warn('[last.fm] primary feed failed, trying fallback:', primaryErr);
+            }
+
+            if (!track) {
+                track = await fetchViaAllOrigins();
+            }
+
+            if (track && track.song) {
+                const label = track.artist
+                    ? `${track.song.toLowerCase()} - ${track.artist.toLowerCase()}`
+                    : track.song.toLowerCase();
+                const anchor = document.createElement('a');
+                anchor.href = track.url;
+                anchor.target = '_blank';
+                anchor.rel = 'noopener noreferrer';
+                anchor.textContent = label;
+                cell.replaceChildren(anchor);
             } else {
                 cell.textContent = 'no recent tracks.';
             }
         } catch (err) {
             console.error('[last.fm]', err);
-            const cell = document.getElementById('lastfm-song-cell');
-            if (cell) cell.textContent = 'error.';
+            cell.textContent = 'error.';
         }
     }
 

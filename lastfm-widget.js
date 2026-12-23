@@ -1,41 +1,109 @@
 (function() {
     'use strict';
-    
+
     const LASTFM_USERNAME = 'minkurosu';
-    const LASTFM_API_KEY = 'a2ef624a3dff8ec934580b0577d18cb5';
+    const LFM_FEED_URL = `https://lfm.xiffy.nl/${encodeURIComponent(LASTFM_USERNAME)}`;
+
+    function sanitizeTrackUrl(url) {
+        return /^https?:\/\//i.test(url || '') ? url : `https://www.last.fm/user/${encodeURIComponent(LASTFM_USERNAME)}`;
+    }
+
+    function splitTitleAndArtist(rawTitle, knownArtist) {
+        const title = String(rawTitle || '').trim();
+        let artist = String(knownArtist || '').trim();
+        let song = title;
+
+        if (artist && title.startsWith(artist + ' - ')) {
+            song = title.slice(artist.length + 3).trim();
+        } else {
+            const sepIndex = title.indexOf(' - ');
+            if (sepIndex !== -1) {
+                artist = artist || title.slice(0, sepIndex).trim();
+                song = title.slice(sepIndex + 3).trim();
+            }
+        }
+        return { song, artist };
+    }
+
+    function parseRss2JsonTrack(data) {
+        const item = data && data.status === 'ok' && Array.isArray(data.items) ? data.items[0] : null;
+        if (!item || !item.title) return null;
+
+        const descDoc = new DOMParser().parseFromString(String(item.description || item.content || ''), 'text/html');
+        const artistFromDesc = (descDoc.body.textContent || '').trim();
+        const { song, artist } = splitTitleAndArtist(item.title, artistFromDesc);
+        if (!song) return null;
+
+        return { song, artist, url: sanitizeTrackUrl(item.link) };
+    }
+
+    function parseRssXmlTrack(xmlText) {
+        const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+        const item = doc.querySelector('item');
+        if (!item) return null;
+
+        const getTag = (localName) => {
+            const el = item.getElementsByTagNameNS('*', localName)[0] || item.getElementsByTagName(localName)[0];
+            return el ? (el.textContent || '').trim() : '';
+        };
+
+        const title = getTag('title');
+        let artist = getTag('artist');
+        let song = getTag('track');
+        const url = sanitizeTrackUrl(getTag('track_url') || getTag('link'));
+
+        if (!song && title) {
+            ({ song, artist } = splitTitleAndArtist(title, artist));
+        }
+        if (!song) return null;
+
+        return { song, artist, url };
+    }
+
+    async function fetchViaRss2Json() {
+        const url = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(LFM_FEED_URL)}`;
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`http error! status: ${response.status}`);
+        const data = await response.json();
+        return parseRss2JsonTrack(data);
+    }
+
+    async function fetchViaAllOrigins() {
+        const url = `https://api.allorigins.win/raw?url=${encodeURIComponent(LFM_FEED_URL)}`;
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`http error! status: ${response.status}`);
+        const xmlText = await response.text();
+        return parseRssXmlTrack(xmlText);
+    }
 
     async function fetchLastFmTrack() {
-        console.log("[last.fm] searching...");
         const lastfmSongCell = document.getElementById('lastfm-song-cell');
-
-        if (!lastfmSongCell) {
-            console.error("[last.fm] error");
-            return;
-        }
-        console.log("[last.fm] element 'lastfm-song-cell' found successfully.");
-
-        const apiUrl = `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${LASTFM_USERNAME}&api_key=${LASTFM_API_KEY}&format=json&limit=1`;
+        if (!lastfmSongCell) return;
 
         try {
-            const response = await fetch(apiUrl);
-            if (!response.ok) {
-                throw new Error(`http error! status: ${response.status}`);
+            let track = null;
+            try {
+                track = await fetchViaRss2Json();
+            } catch (primaryErr) {
+                console.warn("[last.fm] primary feed failed, trying fallback:", primaryErr);
             }
-            const data = await response.json();
 
-            if (data.recenttracks && data.recenttracks.track && data.recenttracks.track.length > 0) {
-                const track = data.recenttracks.track[0];
-                const songName = track.name;
-                const artistName = track.artist['#text'];
-                const trackUrl = track.url;
+            if (!track) {
+                track = await fetchViaAllOrigins();
+            }
 
-                const newContent = `<a href="${trackUrl}" target="_blank">${songName.toLowerCase()} - ${artistName.toLowerCase()}</a>`;
-                lastfmSongCell.innerHTML = newContent;
-                console.log(`[last.fm] success!: ${songName} - ${artistName}`);
-
+            if (track && track.song) {
+                const label = track.artist
+                    ? `${track.song.toLowerCase()} - ${track.artist.toLowerCase()}`
+                    : track.song.toLowerCase();
+                const anchor = document.createElement('a');
+                anchor.href = track.url;
+                anchor.target = '_blank';
+                anchor.rel = 'noopener noreferrer';
+                anchor.textContent = label;
+                lastfmSongCell.replaceChildren(anchor);
             } else {
                 lastfmSongCell.textContent = 'no recent tracks.';
-                console.log("[last.fm] no recent tracks found.");
             }
         } catch (error) {
             console.error("[last.fm] failed to fetch api data:", error);
@@ -44,12 +112,12 @@
     }
 
     window.inicializarLastFmWidget = function() {
-        console.log("[last.fm] initializing widget...");
-        setTimeout(() => {
-            fetchLastFmTrack();
-        }, 100);
+        setTimeout(fetchLastFmTrack, 100);
     };
 
-    console.log("[last.fm] widget script loaded!");
-
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => window.inicializarLastFmWidget());
+    } else {
+        window.inicializarLastFmWidget();
+    }
 })();

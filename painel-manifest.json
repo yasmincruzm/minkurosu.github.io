@@ -1,0 +1,23 @@
+{
+  "name": "minkurosu // painel",
+  "short_name": "painel",
+  "description": "Painel pessoal (rotina, casa, finanças) e admin do site minkurosu",
+  "start_url": "/painel.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#121212",
+  "theme_color": "#121212",
+  "icons": [
+    {
+      "src": "imgs/site_imgs/logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "imgs/site_imgs/logo1.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+/* Página, login e abas */
+body{margin:0;padding:10px;background:#10121a;color:#eef0f7;font:16px Verdana,sans-serif}
+.hidden,.tab-panel:not(.active){display:none!important}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+nav button,#login :is(input,button),#tab-financas :is(input,select,button){font:inherit;color:#eef0f7;background:#222736;border:1px solid #353c50;border-radius:10px;padding:8px 12px;min-height:44px}
+nav button.active{background:#c9d4ff;color:#171a24}
+#login{max-width:320px;margin:10vh auto;display:grid;gap:8px}#login form{display:grid;gap:8px}
+#tab-site iframe{width:100%;height:85vh;border:0;border-radius:12px;background:#fff}
+
+/* Agenda e finanças */
+#tab-agenda,#ag-dialog{--bg:#171a24;--s:#222736;--t:#eef0f7;--l:#353c50;color:var(--t);background:var(--bg);font:16px/1.45 Verdana,sans-serif}
+#tab-agenda{padding:12px;border-radius:16px;min-width:0}
+#tab-agenda:not(.active){display:none}
+#tab-agenda button,#tab-agenda input,#ag-dialog :is(input,select,textarea,button){font:inherit;color:var(--t);background:var(--s);border:1px solid var(--l);border-radius:10px;padding:8px 12px;min-height:44px}
+#tab-agenda [aria-pressed=true]{background:#c9d4ff;color:#171a24}
+#tab-agenda :focus-visible{outline:3px solid #ffd479}
+.ag-card{background:var(--s);border-radius:14px;padding:12px;margin-bottom:10px}
+#ag-now{border-left:8px solid #ffd479}#ag-now h3{margin:4px 0;font-size:1.3rem}
+.ag-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}.ag-row p{width:100%;margin:0}.ag-row label{display:grid}
+#ag-quick input{flex:1;min-width:180px}
+#tab-agenda progress{width:140px}
+.ag-scroll{overflow:auto;max-height:70vh;border:1px solid var(--l);border-radius:12px;margin-top:8px}
+.ag-grid{display:grid;grid-template-columns:40px repeat(var(--n),minmax(0,1fr));min-width:calc(40px + var(--n)*100px)}
+.ag-hours span{display:block;height:48px;font-size:.75rem}
+.ag-col{position:relative;height:1152px;border-left:1px solid var(--l);background:repeating-linear-gradient(transparent 0 47px,var(--l) 47px 48px);cursor:pointer}
+.ag-pos{position:absolute;padding:1px}.ag-pos .ag-ev{height:100%}
+#tab-agenda .ag-ev{display:block;width:100%;min-height:0;padding:2px 6px;margin:2px 0;text-align:left;font-size:.8rem;overflow:hidden;background:var(--c);color:#14161d;border:0}
+#tab-agenda .ag-ev.ok{opacity:.45;text-decoration:line-through}
+#tab-agenda .ag-day{width:100%}#tab-agenda .ag-day.today{border:2px solid #ffd479}
+.ag-month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:8px;text-align:center}
+.ag-month>div{min-height:90px;background:var(--s);border-radius:8px}.ag-month .out{opacity:.4}
+#tab-agenda .ag-month .ag-day{padding:2px;min-height:32px}
+#tab-agenda.calm .ag-ev{background:var(--s);color:var(--t);border-left:4px solid var(--c)}
+#tab-agenda.calm :is(.ag-ev.ok,progress){display:none}
+#ag-dialog{width:min(480px,94vw);border:1px solid var(--l);border-radius:16px}
+#ag-form{display:grid;gap:8px}#ag-form label{display:grid;gap:2px}#ag-form label.c{display:flex;gap:8px;align-items:center}#ag-links a{color:#9db8ff;margin-right:14px}
+@media(max-width:600px){.ag-month>div{min-height:64px}.ag-month .ag-ev{height:6px;font-size:0!important}}
+.ag-work{display:grid;grid-template-columns:270px minmax(0,1fr);gap:10px;align-items:start}
+.ag-side{display:grid;gap:4px;max-height:70vh;overflow:auto;margin-top:8px}.ag-side h4{margin:8px 0 0}
+.ag-item{display:flex;gap:4px}#tab-agenda .ag-item [data-rid]{flex:1;text-align:left;cursor:grab;font-size:.85rem;user-select:none}
+.ag-item span{touch-action:none;padding:8px}#ag-new{display:grid;gap:4px}
+.ag-ghost{position:fixed;z-index:99;pointer-events:none;background:#ffd479;color:#171a24;padding:6px 10px;border-radius:8px}
+@media(max-width:800px){.ag-work{grid-template-columns:minmax(0,1fr)}.ag-side{max-height:230px}}
+#tab-agenda summary{cursor:pointer;font-weight:bold;padding:10px 0}
+.ag-add{display:flex;gap:4px;margin:4px 0}#tab-agenda .ag-add input{flex:1;min-width:0}
+.ag-side{display:block}
+@media(max-width:800px){.ag-side{max-height:300px}}
+#ag-form [hidden]{display:none!important}
