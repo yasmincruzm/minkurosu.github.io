@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -139,6 +139,7 @@
         }
 
         .transformiceProfile {
+            container-type: inline-size;
             position: absolute;
             inset: 0;
             background: url('imgs/games/transformice/profileclean.png') center / contain no-repeat;
@@ -220,6 +221,58 @@
         .charImg { height: 200px; width: auto; max-width: 100%; }
 
         .stardewFrame { width: 100%; height: 700px; border: none; border-radius: 8px; }
+
+        .transformicePage {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            width: 100%;
+            padding: 15px;
+            box-sizing: border-box;
+            color: #525252;
+            text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+        }
+
+        .transformiceProfile {
+            container-type: inline-size;
+            position: relative;
+            width: min(636px, 100%);
+            aspect-ratio: 636 / 569;
+            height: auto;
+            flex: none;
+            background: url('imgs/games/transformice/profileclean.png') center / contain no-repeat;
+            font-family: sans-serif;
+            text-shadow: none;
+        }
+
+        .transformiceProfile .profileLevel { top: 41.3%; left: 15.72%; font-size: clamp(10px, 2.52cqw, 16px); }
+        .transformiceProfile .profileAvatar { top: 26.36%; left: 70.75%; width: 22.01%; height: 24.6%; }
+        .transformiceProfile .profileDetails { top: 64.15%; left: 7.08%; width: 85.69%; height: 23.73%; padding-right: 5px; font-size: clamp(8px, 2.04cqw, 13px); }
+        .profileExtras { width: 100%; max-width: 636px; text-align: center; }
+        #p-transformice .gallery { display: flex; flex-direction: column; align-items: center; gap: 20px; width: 100%; max-width: 636px; margin: 0 auto; }
+        #p-transformice .gallery .gallery-item { position: relative; display: block; width: 100%; max-width: 100%; height: auto; min-height: 0; max-height: none; aspect-ratio: auto; margin: 0; padding: 0; }
+        #p-transformice .gallery .gallery-item input { position: absolute; opacity: 0; width: 0; height: 0; margin: 0; pointer-events: none; }
+        #p-transformice .gallery img { display: block; width: 100%; height: auto; object-fit: contain; }
+        #p-transformice .transformiceMasonry {
+            width: 100%;
+            columns: 3;
+            column-gap: 12px;
+            text-align: left;
+        }
+
+        #p-transformice .transformiceMasonry img {
+            width: 100%;
+            height: auto;
+            margin: 0 0 12px;
+            break-inside: avoid;
+            border-radius: 3px;
+        }
+
+        @media (max-width: 520px) {
+            #p-transformice .transformiceMasonry { columns: 2; }
+        }
+        #p-transformice .profileStats { white-space: pre-line; }
     </style>
 </head>
 
@@ -335,53 +388,114 @@
             </section>
 
             <section class="gamePanel" id="p-transformice">
-                <div class="gameText">
-                    <p>this is one of those games i've played since childhood, and have been playing sometimes over the years. i was 9 when i created this account, so its really precious to me hehe</p>
-                </div>
+<div class="transformicePage" style="color: #525252; text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;">
+        <p>this is one of those games i've played since childhood, and have been playing sometimes over the years. i was 9 when i created this account, so its really precious to me hehe</p>
+        <br>
+        <div class="transformiceProfile">
 
-                <div class="profileFit">
-                    <div class="transformiceProfile">
-                        <div class="profileLevel">75</div>
-                        <div class="profileAvatar"><img src="imgs/site_imgs/games/frerard2.jpg" alt="avatar"></div>
-                        <div class="profileDetails">
-                            <p class="profileSectionTitle">Shaman</p>
-                            <p class="profileStats">
-                        • Ratos salvos : 6721 / 2732 / 0<br>
-                        • Queijos coletados em primeiro : 70<br>
-                        • Queijos coletados : 19997<br>
-    <br>
-                    </p>
-                        </div>
-                    </div>
-                </div>
+            <div class="profileLevel">82</div>
 
-                <div class="tfImages">
+            <div class="profileAvatar">
+                <img src="imgs/games/transformice/punksaocaetano.jpg" alt="avatar">
+            </div>
+
+            <div class="profileDetails">
+
+                <p class="profileSectionTitle">Shaman</p>
+                <p class="profileStats">
+
+ - Ratos salvos : 15233 / 10720 / 492
+                    - Queijos coletados em primeiro : 125
+- Queijos coletados : 27156<br>
+<br>
+                </p>
+
+               
+                
+
+
+            </div>
+
+        </div>
+
+
+        <div class="profileExtras">
+
+          
+
+            <div class="gallery">
+                <label class="gallery-item">
+                    <input type="radio" name="galeria">
                     <img src="imgs/games/transformice/caras.gif" alt="" loading="lazy">
-                    <img src="imgs/games/transformice/OQROLOU.gif" alt="" loading="lazy">
-                    <img src="imgs/games/transformice/first70.gif" alt="" loading="lazy">
-                    <img src="imgs/games/transformice/firstportal.gif" alt="" loading="lazy">
+                </label>
+
+                <label class="gallery-item">
+                    <input type="radio" name="galeria">
+                    <img src="imgs/games/transformice/QCOISALINDA.gif" alt="" loading="lazy">
+                </label>
+
+                <label class="gallery-item">
+                    <input type="radio" name="galeria">
                     <img src="imgs/games/transformice/eventopesca.gif" alt="" loading="lazy">
-                    <img src="imgs/games/transformice/335240_489.jpg" alt="" loading="lazy">
+                </label>
 
+                <label class="gallery-item">
+                    <input type="radio" name="galeria">
                     <img src="imgs/games/transformice/faca.gif" alt="" loading="lazy">
+                </label>
+
+                <label class="gallery-item">
+                    <input type="radio" name="galeria">
                     <img src="imgs/games/transformice/castle.png" alt="" loading="lazy">
-                    <img src="imgs/games/transformice/guerra_de_vareta.gif" alt="" loading="lazy">
-                    <img src="imgs/games/transformice/fps.png" alt="" loading="lazy">
+                </label>
 
+            
+        
+                <label class="gallery-item">
+                    <input type="radio" name="galeria">
+                    <img src="imgs/games/transformice/brasil.png" alt="" loading="lazy">
+                </label>
+
+                <label class="gallery-item">
+                    <input type="radio" name="galeria">
+                    <img src="imgs/games/transformice/335240_489.jpg" alt="" loading="lazy">
+                </label>
+
+                <label class="gallery-item">
+                    <input type="radio" name="galeria">
                     <img src="imgs/games/transformice/citanao.png" alt="" loading="lazy">
+                </label>
+
+                <label class="gallery-item">
+                    <input type="radio" name="galeria">
                     <img src="imgs/games/transformice/cuscuz.png" alt="" loading="lazy">
+                </label>
+         
+
+                <div class="transformiceMasonry">
+                               <img src="imgs/games/transformice/euu.png">
+
+                <img src="imgs/games/transformice/CHRISTMAS.png" alt="" loading="lazy">
+              
+                              <img src="imgs/games/transformice/minconha.png">
+                              <img src="imgs/games/transformice/fantasma2.png">
+                         <img src="imgs/games/transformice/flutter.png">
+
+                <img src="imgs/games/transformice/selfieconha3.png">
+
+                <img src="imgs/games/transformice/nois.png">
+
+                <img src="imgs/games/transformice/lgbtgaleraanimada.png">
+                <img src="imgs/games/transformice/nois.png">
+                <img src="imgs/games/transformice/osmaismais.png">
+                <img src="imgs/games/transformice/fofin.png">                <img src="imgs/games/transformice/minlynn.png">
+
+                <img src="imgs/games/transformice/smoking.png">
                 </div>
+            </div>
+        </div>
 
-                <div class="stickerRow">
-                    <img src="imgs/games/transformice/fantasma.png" alt="" loading="lazy">
-
-                    <img src="imgs/games/transformice/selfie-current.png" alt="" loading="lazy">
-                    <img src="imgs/games/transformice/selfie-punk.png" alt="" loading="lazy">
-                    <img src="imgs/games/transformice/lgbtgaleraanimada.png" alt="" loading="lazy">
-
-
-                    <img src="imgs/games/transformice/smoking.png" alt="" loading="lazy">
-                </div>
+    </div>
             </section>
 
             <section class="gamePanel" id="p-tomodachi">
@@ -393,10 +507,10 @@
 
             <section class="gamePanel" id="p-growtopia">
                 <div class="gameText">
-                    <p>growtopia foi um dos jogos mais importantes da minha infância, e minha conta tem mais de 12 anos (criada em 14/07/2014).</p>
-                    <p>infelizmente, o jogo não é mais o mesmo daquela época; agora a ubisoft o comprou e ele está cheio de cassinos e bots.</p>
-                    <p>às vezes até sonho com o jogo: minha conta sendo hackeada ou meu mundo sendo destruído. em alguns desses sonhos, lembro de mandar /msg para os moderadores porque um hacker estava acabando com meu mundo...</p>
-                    <p>é muito doido pensar que o jogo que eu jogava aos 10 anos foi tão importante que ficou gravado no meu cérebro/nos meus sonhos.</p>
+                    <p>growtopia foi um dos jogos mais importantes da minha infÃƒÆ’Ã‚Â¢ncia, e minha conta tem mais de 12 anos (criada em 14/07/2014).</p>
+                    <p>infelizmente, o jogo nÃƒÆ’Ã‚Â£o ÃƒÆ’Ã‚Â© mais o mesmo daquela ÃƒÆ’Ã‚Â©poca; agora a ubisoft o comprou e ele estÃƒÆ’Ã‚Â¡ cheio de cassinos e bots.</p>
+                    <p>ÃƒÆ’Ã‚Â s vezes atÃƒÆ’Ã‚Â© sonho com o jogo: minha conta sendo hackeada ou meu mundo sendo destruÃƒÆ’Ã‚Â­do. em alguns desses sonhos, lembro de mandar /msg para os moderadores porque um hacker estava acabando com meu mundo...</p>
+                    <p>ÃƒÆ’Ã‚Â© muito doido pensar que o jogo que eu jogava aos 10 anos foi tÃƒÆ’Ã‚Â£o importante que ficou gravado no meu cÃƒÆ’Ã‚Â©rebro/nos meus sonhos.</p>
                 </div>
                 <img class="charImg" src="imgs/games/growtopiacharacter.png" alt="my character">
                 <img class="screenshots" src="imgs/games/minecraft/Screenshot_20250711_163217_Growtopia.jpg" alt="meu mundo" loading="lazy">
