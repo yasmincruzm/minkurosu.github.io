@@ -392,6 +392,26 @@ header {
   width: 100%;
 }
 
+.sidebarControls {
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.sidebarControlsRow {
+  display: flex;
+  gap: 4px;
+  width: 100%;
+}
+
+.navSide .sidebarControlsRow .sideItem {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.sidebarControlsRow .sideItem button {
+  white-space: normal;
+}
+
 .navSide .sideItem {
   margin: 0;
   flex: 1 1 auto;

@@ -490,19 +490,41 @@
                   ['jw', 'Basa Jawa'], ['ceb', 'Cebuano'], ['mi', 'Māori'], ['haw', 'ʻŌlelo Hawaiʻi']
               ];
 
-      var sel = document.getElementById('langSelect');
+      var sel = document.querySelector('#container #langSelect') || document.getElementById('langSelect');
       if (!sel) return;
 
       var combo = null;
       var current = '';
-      var embedded = window.parent !== window;
+      var embedded = !!sel.closest('#container');
 
       LANGS.forEach(function (l) {
         var o = document.createElement('option');
         o.value = l[0];
-        o.textContent = l[1].toLowerCase();
+        o.textContent = (new Intl.DisplayNames(['en'], { type: 'language' }).of(l[0]) || l[0]).toLowerCase();
         sel.appendChild(o);
       });
+
+      if (embedded) {
+        var hostSelect = document.querySelector('#sidebar-esquerda-container #langSelect');
+        if (!hostSelect) return;
+        hostSelect.__commissionMirror = sel;
+        if (!hostSelect.__commissionMirrorBound) {
+          hostSelect.__commissionMirrorBound = true;
+          hostSelect.addEventListener('change', function () {
+            var mirror = hostSelect.__commissionMirror;
+            if (!mirror) return;
+            mirror.value = hostSelect.value;
+            mirror.disabled = hostSelect.disabled;
+          });
+        }
+        sel.value = hostSelect.value;
+        sel.disabled = hostSelect.disabled;
+        sel.addEventListener('change', function () {
+          hostSelect.value = sel.value;
+          hostSelect.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+        return;
+      }
 
       function cookieLang() {
         var m = document.cookie.match(/(?:^|;\s*)googtrans=\/[^\/;]*\/([^;]+)/);

@@ -552,6 +552,11 @@ function initRouter() {
                     return;
                 }
 
+                if (old.src && /translate\.google\.com\/translate_a\/element\.js/.test(old.src)) {
+                    old.remove();
+                    return;
+                }
+
                 const novo = document.createElement('script');
                 for (let i = 0; i < old.attributes.length; i++) {
                     const attr = old.attributes[i];
