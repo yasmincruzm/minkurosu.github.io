@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drawbox - MS Paint</title>
+  <link rel="stylesheet" href="drawbox.css" />
+  <style>
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #0a0a0a;
+      color: #eaeaea;
+      font-family: "Courier New", Consolas, monospace;
+    }
+  </style>
+</head>
+<body>
+  <div id="drawboxContainer"></div>
+
+  <script type="module">
+    import { auth, db } from "./firebase-init.js";
+    import { createDrawbox } from "./drawbox.js";
+
+    createDrawbox({
+      container: "#drawboxContainer",
+      db,
+      auth,
+      collectionName: "drawbox_layers",
+      canvasWidth: 640,
+      canvasHeight: 420,
+      title: "drawbox.exe - Paint"
+    });
+  </script>
+</body>
+</html>
