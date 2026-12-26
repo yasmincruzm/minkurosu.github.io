@@ -199,6 +199,7 @@ export class DrawboxWidget {
           <span>${this.title}</span>
           <div class="drawboxTitleActions">
             <button type="button" class="drawboxBtn" data-action="toggleAdminPanel" data-role="adminToggle" title="hide layer panel" aria-label="toggle layer panel" aria-expanded="true" hidden>${ICONS.layers}</button>
+            <button type="button" class="drawboxBtn drawboxExpandBtn" data-action="toggleFullscreen" title="toggle fullscreen" aria-label="toggle fullscreen">⛶</button>
           </div>
         </div>
 
@@ -305,6 +306,7 @@ export class DrawboxWidget {
       </div>
     `;
 
+    this.root = this.container.querySelector('.drawboxRoot');
     this.displayCanvas = this.container.querySelector('[data-role="displayCanvas"]');
     this.displayCtx = this.displayCanvas.getContext("2d");
     this.displayCtx.imageSmoothingEnabled = true;
@@ -979,6 +981,18 @@ export class DrawboxWidget {
     localStorage.setItem("drawboard_canvas_bg", this.canvasBgMode);
     this.compositeLayers();
     this.setStatus(`canvas background: ${this.canvasBgMode === "dark" ? "dark" : "white"}`);
+  }
+
+  async toggleFullscreen() {
+    try {
+      if (document.fullscreenElement === this.root) {
+        await document.exitFullscreen();
+      } else if (!document.fullscreenElement) {
+        await this.root.requestFullscreen();
+      }
+    } catch (error) {
+      this.setStatus("fullscreen is unavailable in this browser");
+    }
   }
 
   togglePan() {
