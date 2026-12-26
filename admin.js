@@ -701,7 +701,9 @@ function renderCard(d, exit, isMe, drawing, cursor) {
           </div>
           ${visitLabel}
       </div>
-      <div class="vc-body">
+      <details class="vc-details">
+        <summary>visitor details</summary>
+        <div class="vc-body">
           <div class="vc-row"><span class="vc-key">device</span><span class="vc-val">${deviceIcon(d.device)} ${esc(d.device)} · ${browserIcon(d.browser)} ${esc(d.browser)} · ${esc(d.os)}</span></div>
           ${pagesHtml}
           <div class="vc-row"><span class="vc-key">referrer</span><span class="vc-val">${esc(referrerDisplay)}</span></div>
@@ -712,7 +714,8 @@ function renderCard(d, exit, isMe, drawing, cursor) {
           <div class="vc-row"><span class="vc-key">scroll</span><span class="vc-val vc-mono">${esc(scrollStr || '—')}</span></div>
           ${activeTimeStr ? `<div class="vc-row"><span class="vc-key">active time</span><span class="vc-val">${esc(activeTimeStr)}</span></div>` : ''}
           ${clickStr      ? `<div class="vc-row"><span class="vc-key">clicks</span><span class="vc-val">${esc(clickStr)}</span></div>` : ''}
-      </div>
+        </div>
+      </details>
   </div>`;
 }
 

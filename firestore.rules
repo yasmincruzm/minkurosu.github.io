@@ -1,0 +1,226 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && (
+          request.auth.token.email == 'mincruzm@gmail.com'
+          || request.auth.token.email == 'yasmincruzm@hotmail.com'
+        );
+    }
+
+    function validDrawboxLayer(sessionId) {
+      let data = request.resource.data;
+
+      return data.keys().hasAll([
+          'sessionId',
+          'authorName',
+          'x',
+          'y',
+          'w',
+          'h',
+          'canvasWidth',
+          'canvasHeight',
+          'imageData',
+          'updatedAt',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'sessionId',
+          'authorName',
+          'x',
+          'y',
+          'w',
+          'h',
+          'canvasWidth',
+          'canvasHeight',
+          'imageData',
+          'updatedAt',
+          'createdAt',
+          'hidden'
+        ])
+        && data.sessionId == sessionId
+        && data.authorName is string
+        && data.authorName.size() <= 24
+        && data.x is int
+        && data.y is int
+        && data.w is int
+        && data.h is int
+        && data.canvasWidth == 2048
+        && data.canvasHeight == 2048
+        && data.x >= 0
+        && data.y >= 0
+        && data.w > 0
+        && data.h > 0
+        && data.x + data.w <= data.canvasWidth
+        && data.y + data.h <= data.canvasHeight
+        && data.imageData is string
+        && data.imageData.size() <= 850000
+        && (
+          data.imageData == ''
+          || data.imageData.matches('^data:image/png;base64,.*$')
+        )
+        && data.updatedAt is timestamp
+        && data.createdAt is int
+        && (!('hidden' in data) || data.hidden is bool);
+    }
+
+    function validDrawboxCursor(sessionId) {
+      let data = request.resource.data;
+
+      return data.keys().hasAll([
+          'sessionId',
+          'authorName',
+          'color',
+          'x',
+          'y',
+          'updatedAtMs'
+        ])
+        && data.keys().hasOnly([
+          'sessionId',
+          'authorName',
+          'color',
+          'x',
+          'y',
+          'updatedAtMs'
+        ])
+        && data.sessionId == sessionId
+        && data.authorName is string
+        && data.authorName.size() <= 24
+        && data.color is string
+        && data.color.matches('^#[0-9a-fA-F]{6}$')
+        && data.x is int
+        && data.y is int
+        && data.x >= 0
+        && data.y >= 0
+        && data.x <= 2048
+        && data.y <= 2048
+        && data.updatedAtMs is int;
+    }
+
+    match /post/{postId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /posts/{postId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /deletedSync/{docId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /blog_posts/{postId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /dreams/{dreamId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /reactions/{targetId=**} {
+      allow read, write: if true;
+    }
+
+    match /comments/{commentId} {
+      allow read: if true;
+      allow create: if true;
+      allow update: if isAdmin()
+        || request.resource.data.diff(resource.data)
+          .affectedKeys()
+          .hasOnly(['likes']);
+      allow delete: if isAdmin();
+    }
+
+    match /mailbox/{msgId} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /private_entries/{entryId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /drawings/{id} {
+      allow read: if true;
+      allow create: if true;
+      allow update, delete: if isAdmin();
+    }
+
+    match /drawings_meta/{id} {
+      allow read: if isAdmin();
+      allow create: if true;
+      allow update, delete: if isAdmin();
+    }
+
+    match /visitors/{docId} {
+      allow create, update: if true;
+      allow read, delete: if isAdmin();
+    }
+
+    match /visitors_exit/{docId} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /subpage_clicks/{docId} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /city_stats/{cityId} {
+      allow create, update: if true;
+      allow read, delete: if isAdmin();
+    }
+
+    match /drawbox_layers/{sessionId} {
+      allow read: if true;
+
+      allow create: if validDrawboxLayer(sessionId)
+        && !('hidden' in request.resource.data);
+
+      allow update: if isAdmin()
+        || (
+          validDrawboxLayer(sessionId)
+          && resource.data.sessionId == sessionId
+          && request.resource.data.diff(resource.data)
+            .affectedKeys()
+            .hasOnly([
+              'authorName',
+              'x',
+              'y',
+              'w',
+              'h',
+              'canvasWidth',
+              'canvasHeight',
+              'imageData',
+              'updatedAt',
+              'createdAt'
+            ])
+        );
+
+      allow delete: if isAdmin() || resource.data.sessionId == sessionId;
+    }
+
+    match /drawbox_layers_cursors/{sessionId} {
+      allow read: if true;
+      allow create, update: if validDrawboxCursor(sessionId);
+      allow delete: if isAdmin();
+    }
+
+    match /drawbox_layers_config/{configId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

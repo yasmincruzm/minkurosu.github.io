@@ -10,7 +10,7 @@
   --dbBevelLight: #4a4a4a;
   --dbBevelDark: #0b0b0b;
   --dbBorder: #3a3a3a;
-  --dbBorderStrong: #dcdcdc;
+  --dbBorderStrong: #686868;
   --dbText: #eaeaea;
   --dbMuted: #9a9a9a;
   --dbFont: "MS Sans Serif", "Courier New", monospace;
@@ -319,7 +319,7 @@
   width: 10px;
   height: 10px;
   border: 1px solid #000000;
-  outline: 1px solid #ffffff;
+  outline: 1px solid #686868;
   border-radius: 50%;
   flex-shrink: 0;
 }
@@ -395,7 +395,7 @@
 }
 
 .drawboxSwatch.isSelected {
-  outline: 1px solid #ffffff;
+  outline: 1px solid #686868;
   outline-offset: 1px;
 }
 
@@ -406,7 +406,7 @@
   background: #141414;
   color: #eaeaea;
   border: 2px solid #000000;
-  outline: 1px solid #ffffff;
+  outline: 1px solid #686868;
   padding: 8px;
   width: 262px;
   display: none;
@@ -457,7 +457,7 @@
   width: 9px;
   height: 9px;
   border: 1px solid #000000;
-  outline: 1px solid #ffffff;
+  outline: 1px solid #686868;
   transform: translate(-50%, -50%);
   pointer-events: none;
 }

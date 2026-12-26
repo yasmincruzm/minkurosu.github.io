@@ -28,6 +28,7 @@ const ICONS = {
   refresh: `<svg class="drawboxIcon" viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.5-3.5"/><path d="M13 2v3h-3"/></svg>`,
   save: `<svg class="drawboxIcon" viewBox="0 0 16 16"><path d="M3 2h8l2 2v10H3V2z"/><rect x="5" y="2" width="5" height="4"/><rect x="5" y="9" width="6" height="5"/></svg>`,
   export: `<svg class="drawboxIcon" viewBox="0 0 16 16"><path d="M8 2v8"/><path d="M5 7l3 3 3-3"/><path d="M3 12v2h10v-2"/></svg>`,
+  open: `<svg class="drawboxIcon" viewBox="0 0 16 16"><path d="M9 2h5v5M14 2L7 9"/><path d="M12 9v4H3V4h4"/></svg>`,
   mirror: `<svg class="drawboxIcon" viewBox="0 0 16 16"><line x1="8" y1="2" x2="8" y2="14" stroke-dasharray="2 2"/><path d="M3 5l3 3-3 3V5z"/><path d="M13 5l-3 3 3 3V5z"/></svg>`,
   pan: `<svg class="drawboxIcon" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12M8 2L6 4M8 2l2 2M14 8l-2-2m2 2-2 2M8 14l-2-2m2 2 2-2M2 8l2-2M2 8l2 2"/></svg>`,
   layers: `<svg class="drawboxIcon" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="3"/><rect x="2" y="7" width="12" height="3"/><rect x="2" y="12" width="12" height="2"/></svg>`,
@@ -176,6 +177,7 @@ export class DrawboxWidget {
     this.autoSaveTimer = null;
     this.savePromise = null;
     this.saveQueued = false;
+    this.hasRemoteLayer = false;
     this.isDrawing = false;
     this.isAdmin = false;
     this.startPoint = null;
@@ -1251,8 +1253,17 @@ export class DrawboxWidget {
           this.saveQueued = false;
           this.setStatus("saving your layer...");
           const payload = this.getTrimmedLayerPayload();
-          const authorName = (this.authorInput.value || "").trim() || "anonymous";
           const ref = this.firebase.doc(this.db, this.collectionName, this.sessionId);
+          if (!payload.imageData) {
+            if (this.hasRemoteLayer) {
+              await this.firebase.deleteDoc(ref);
+              this.hasRemoteLayer = false;
+            }
+            this.setStatus("empty layer not saved");
+            continue;
+          }
+
+          const authorName = (this.authorInput.value || "").trim() || "anonymous";
           await this.firebase.setDoc(ref, {
             sessionId: this.sessionId,
             authorName,
@@ -1266,6 +1277,7 @@ export class DrawboxWidget {
             updatedAt: this.firebase.serverTimestamp(),
             createdAt: Date.now()
           }, { merge: true });
+          this.hasRemoteLayer = true;
           this.setStatus("layer saved automatically");
         }
       } catch (err) {
@@ -1287,6 +1299,9 @@ export class DrawboxWidget {
     );
     this.firebase.onSnapshot(q, async (snap) => {
       this.layers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      this.hasRemoteLayer = this.layers.some(layer =>
+        (layer.id === this.sessionId || layer.sessionId === this.sessionId) && Boolean(layer.imageData)
+      );
       await this.compositeLayers();
       if (this.isAdmin) this.renderAdminList();
       this.setStatus(`${this.layers.length} layer(s) live`);
@@ -1443,16 +1458,18 @@ export class DrawboxWidget {
 
   renderAdminList() {
     if (!this.isAdmin) return;
-    if (this.layers.length === 0) {
+    const drawableLayers = this.layers.filter(layer => typeof layer.imageData === "string" && layer.imageData.length > 0);
+    if (drawableLayers.length === 0) {
       this.adminList.innerHTML = '<div style="font-size:11px;">no saved layers yet</div>';
       return;
     }
-    this.adminList.innerHTML = this.layers.map(layer => `
+    this.adminList.innerHTML = drawableLayers.map(layer => `
       <div class="drawboxAdminCard">
         <img class="drawboxAdminThumb" src="${layer.imageData || ""}" alt="layer" />
         <div class="drawboxAdminMeta">
           <strong title="${layer.authorName || "anonymous"}">${layer.authorName || "anonymous"}</strong>
           <span>id: ${layer.sessionId}</span>
+          ${layer.imageData ? `<a class="drawboxBtn" href="${layer.imageData}" target="_blank" rel="noopener noreferrer" title="open this layer in a new tab" aria-label="open this layer in a new tab">${ICONS.open}</a>` : ""}
           <button type="button" class="drawboxBtn" data-toggle-hide="${layer.id}" title="${layer.hidden ? "show" : "hide"}">
             ${layer.hidden ? "🙈" : "👁️"}
           </button>
