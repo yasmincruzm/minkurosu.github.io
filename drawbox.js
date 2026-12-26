@@ -30,6 +30,7 @@ const ICONS = {
   export: `<svg class="drawboxIcon" viewBox="0 0 16 16"><path d="M8 2v8"/><path d="M5 7l3 3 3-3"/><path d="M3 12v2h10v-2"/></svg>`,
   mirror: `<svg class="drawboxIcon" viewBox="0 0 16 16"><line x1="8" y1="2" x2="8" y2="14" stroke-dasharray="2 2"/><path d="M3 5l3 3-3 3V5z"/><path d="M13 5l-3 3 3 3V5z"/></svg>`,
   pan: `<svg class="drawboxIcon" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12M8 2L6 4M8 2l2 2M14 8l-2-2m2 2-2 2M8 14l-2-2m2 2 2-2M2 8l2-2M2 8l2 2"/></svg>`,
+  layers: `<svg class="drawboxIcon" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="3"/><rect x="2" y="7" width="12" height="3"/><rect x="2" y="12" width="12" height="2"/></svg>`,
   zoomIn: `<svg class="drawboxIcon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><line x1="10.5" y1="10.5" x2="14" y2="14"/><line x1="5" y1="7" x2="9" y2="7"/><line x1="7" y1="5" x2="7" y2="9"/></svg>`,
   zoomOut: `<svg class="drawboxIcon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><line x1="10.5" y1="10.5" x2="14" y2="14"/><line x1="5" y1="7" x2="9" y2="7"/></svg>`,
   palette: `<svg class="drawboxIcon" viewBox="0 0 16 16"><path d="M8 2a6 6 0 1 0 0 12c1.1 0 1.6-.7 1.6-1.4 0-.4-.2-.8-.4-1.1-.2-.3-.3-.6-.1-.9.2-.4.7-.6 1.3-.6H12a2.5 2.5 0 0 0 2-4A6 6 0 0 0 8 2z"/><circle cx="5.2" cy="6.2" r="0.9" fill="currentColor"/><circle cx="8" cy="4.8" r="0.9" fill="currentColor"/><circle cx="10.8" cy="6.2" r="0.9" fill="currentColor"/><circle cx="4.8" cy="9.2" r="0.9" fill="currentColor"/></svg>`
@@ -166,6 +167,7 @@ export class DrawboxWidget {
     this.spacePressed = false;
     this.activeTouches = new Map();
     this.lastTwoFingerCenter = null;
+    this.lastPinchDistance = 0;
     this.remoteCursorNodes = new Map();
     this.canvasBgMode = localStorage.getItem("drawboard_canvas_bg") || "dark";
     this.undoStack = [];
@@ -191,6 +193,9 @@ export class DrawboxWidget {
       <div class="drawboxRoot">
         <div class="drawboxTitleBar">
           <span>${this.title}</span>
+          <div class="drawboxTitleActions">
+            <button type="button" class="drawboxBtn" data-action="toggleAdminPanel" data-role="adminToggle" title="hide layer panel" aria-label="toggle layer panel" aria-expanded="true" hidden>${ICONS.layers}</button>
+          </div>
         </div>
 
         <div class="drawboxMenuBar">
@@ -204,8 +209,8 @@ export class DrawboxWidget {
             <button type="button" class="drawboxBtn" data-action="toggleCanvasBg" title="toggle canvas background (dark / white)">◐</button>
             <button type="button" class="drawboxBtn" data-action="toggleMirror" data-role="mirrorBtn" title="mirror mode">${ICONS.mirror}</button>
             <button type="button" class="drawboxBtn" data-action="togglePan" data-role="panBtn" title="pan canvas">${ICONS.pan}</button>
-            <button type="button" class="drawboxBtn" data-action="zoomOut" title="zoom out">${ICONS.zoomOut}</button>
-            <button type="button" class="drawboxBtn" data-action="zoomIn" title="zoom in">${ICONS.zoomIn}</button>
+            <button type="button" class="drawboxBtn" data-action="zoomOut" title="zoom out" aria-label="zoom out">${ICONS.zoomOut}</button>
+            <button type="button" class="drawboxBtn" data-action="zoomIn" title="zoom in" aria-label="zoom in">${ICONS.zoomIn}</button>
             <button type="button" class="drawboxBtn" data-action="refreshLayers" title="refresh">${ICONS.refresh}</button>
             <button type="button" class="drawboxBtn" data-action="exportPng" title="export png">${ICONS.export}</button>
             <button type="button" class="drawboxBtn" data-action="saveMyLayer" title="save (ctrl+s)">${ICONS.save}</button>
@@ -311,6 +316,7 @@ export class DrawboxWidget {
     this.recentRow = this.container.querySelector('[data-role="recentRow"]');
     this.adminPanel = this.container.querySelector('[data-role="adminPanel"]');
     this.adminList = this.container.querySelector('[data-role="adminList"]');
+    this.adminToggleBtn = this.container.querySelector('[data-role="adminToggle"]');
     this.authorInput = this.container.querySelector('[data-role="authorInput"]');
 
     this.pickerModal = this.container.querySelector('[data-role="colorPickerModal"]');
@@ -390,6 +396,7 @@ export class DrawboxWidget {
     this.myCanvas.addEventListener("pointerdown", (e) => this.handlePointerDown(e));
     window.addEventListener("pointermove", (e) => this.handlePointerMove(e));
     window.addEventListener("pointerup", (e) => this.handlePointerUp(e));
+    window.addEventListener("pointercancel", (e) => this.handlePointerUp(e));
 
     // ctrl + wheel zooms around the pointer; regular wheel uses the wrapper's native scroll.
     this.canvasWrap.addEventListener("wheel", (e) => {
@@ -511,6 +518,10 @@ export class DrawboxWidget {
       const allowed = Boolean(email && this.adminEmails?.includes(email));
       this.isAdmin = allowed;
       this.adminPanel.classList.toggle("isVisible", allowed);
+      this.adminPanel.classList.remove("isCollapsed");
+      this.adminToggleBtn.hidden = !allowed;
+      this.adminToggleBtn.setAttribute("aria-expanded", String(allowed));
+      this.adminToggleBtn.title = allowed ? "hide layer panel" : "show layer panel";
       if (allowed) {
         this.renderAdminList();
       }
@@ -700,9 +711,11 @@ export class DrawboxWidget {
     if (e.pointerType === "touch") {
       this.activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (this.activeTouches.size === 2) {
+        if (this.isDrawing) this.scheduleAutoSave();
         this.isDrawing = false;
         const pts = Array.from(this.activeTouches.values());
         this.lastTwoFingerCenter = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+        this.lastPinchDistance = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
         return;
       }
     }
@@ -778,12 +791,25 @@ export class DrawboxWidget {
   handlePointerMove(e) {
     if (e.pointerType === "touch" && this.activeTouches.has(e.pointerId)) {
       this.activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (this.activeTouches.size === 2 && this.lastTwoFingerCenter) {
+      if (this.activeTouches.size === 2 && this.lastTwoFingerCenter && this.lastPinchDistance) {
         const pts = Array.from(this.activeTouches.values());
         const center = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+        const distance = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        const previousCenter = this.lastTwoFingerCenter;
+        const previousDistance = this.lastPinchDistance;
+        const zoomRatio = distance / previousDistance;
+        if (Math.abs(zoomRatio - 1) > 0.005) {
+          const rect = this.canvasWrap.getBoundingClientRect();
+          this.setZoom(
+            this.zoomLevel * zoomRatio,
+            previousCenter.x - rect.left - this.canvasWrap.clientLeft,
+            previousCenter.y - rect.top - this.canvasWrap.clientTop
+          );
+        }
         this.canvasWrap.scrollLeft -= center.x - this.lastTwoFingerCenter.x;
         this.canvasWrap.scrollTop -= center.y - this.lastTwoFingerCenter.y;
         this.lastTwoFingerCenter = center;
+        this.lastPinchDistance = distance;
         return;
       }
     }
@@ -844,6 +870,7 @@ export class DrawboxWidget {
       this.activeTouches.delete(e.pointerId);
       if (this.activeTouches.size < 2) {
         this.lastTwoFingerCenter = null;
+        this.lastPinchDistance = 0;
       }
     }
     if (this.isPanning) {
@@ -955,6 +982,14 @@ export class DrawboxWidget {
     this.panBtn?.classList.toggle("isActive", this.panMode);
     this.myCanvas.style.cursor = this.panMode ? "grab" : "crosshair";
     this.setStatus(this.panMode ? "pan mode on: drag the canvas" : "pan mode off");
+  }
+
+  toggleAdminPanel() {
+    if (!this.isAdmin) return;
+    const isOpen = !this.adminPanel.classList.contains("isCollapsed");
+    this.adminPanel.classList.toggle("isCollapsed", isOpen);
+    this.adminToggleBtn.setAttribute("aria-expanded", String(!isOpen));
+    this.adminToggleBtn.title = isOpen ? "show layer panel" : "hide layer panel";
   }
 
   toggleMirror() {

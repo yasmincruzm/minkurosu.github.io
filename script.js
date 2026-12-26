@@ -463,6 +463,15 @@ function initRouter() {
     const cache = new Map();
     let controller = null;
 
+    window.addEventListener('message', event => {
+        if (event.origin !== window.location.origin || event.data?.type !== 'drawbox:resize') return;
+        const frame = container.querySelector('iframe.drawboxHomeFrame');
+        if (!frame || event.source !== frame.contentWindow) return;
+        const height = Number(event.data.height);
+        if (!Number.isFinite(height) || height < 240) return;
+        frame.style.height = Math.ceil(Math.min(height, 1600)) + 'px';
+    });
+
     const resolve = name => pageAliases[name] || name;
 
     const urlFor = (name, anchorId) => {

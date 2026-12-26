@@ -88,6 +88,10 @@
   min-height: 26px;
 }
 
+.drawboxBtn[hidden] {
+  display: none;
+}
+
 .drawboxBtn:hover {
   background: var(--dbSurfaceHover);
 }
@@ -265,6 +269,7 @@
   justify-content: flex-start;
   align-items: flex-start;
   overscroll-behavior: contain;
+  touch-action: none;
 }
 
 .drawboxCanvasStack {
@@ -546,6 +551,10 @@
   display: block;
 }
 
+.drawboxAdminPanel.isCollapsed {
+  display: none;
+}
+
 .drawboxAdminHeader {
   display: flex;
   justify-content: space-between;
@@ -599,6 +608,26 @@
 
 
 @media (max-width: 680px) {
+  .drawboxMenuBar {
+    justify-content: flex-start;
+    padding: 6px;
+    gap: 6px;
+  }
+
+  .drawboxMenuGroup {
+    gap: 5px;
+  }
+
+  .drawboxMenuGroup .drawboxBtn {
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  .drawboxCanvasWrap {
+    max-height: 60vh;
+    padding: 6px;
+  }
+
   .drawboxWorkspace {
     flex-direction: column;
   }

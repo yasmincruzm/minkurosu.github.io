@@ -50,6 +50,20 @@
       defaultBackgroundUrl: "./imgs/minboardwebp.webp",
       title: "drawboard"
     });
+
+    const sendFrameHeight = () => {
+      const board = document.getElementById("drawboard");
+      const bottomPadding = parseFloat(getComputedStyle(document.body).paddingBottom) || 0;
+      const height = Math.ceil(board.offsetTop + board.offsetHeight + bottomPadding);
+      window.parent.postMessage({ type: "drawbox:resize", height }, location.origin);
+    };
+    const frameResizeObserver = new ResizeObserver(() => requestAnimationFrame(sendFrameHeight));
+    frameResizeObserver.observe(document.documentElement);
+    frameResizeObserver.observe(document.body);
+    frameResizeObserver.observe(document.getElementById("drawboard"));
+    window.addEventListener("load", sendFrameHeight);
+    window.addEventListener("resize", sendFrameHeight);
+    requestAnimationFrame(sendFrameHeight);
   </script>
 </body>
 </html>
