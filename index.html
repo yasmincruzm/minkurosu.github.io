@@ -1492,16 +1492,6 @@
             timers = [];
         }
 
-        function isTranslated() {
-            var c = document.documentElement.classList;
-            return c.contains('translated-ltr') || c.contains('translated-rtl');
-        }
-
-        function cookieLang() {
-            var m = document.cookie.match(/(?:^|;\s*)googtrans=\/[^\/;]*\/([^;]+)/);
-            return m ? decodeURIComponent(m[1]) : '';
-        }
-
         function clearCookie() {
             var past = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
             document.cookie = past;
@@ -1509,9 +1499,7 @@
             document.cookie = past + '; domain=.' + location.hostname;
         }
 
-        function hasOption(code) {
-            return Array.prototype.some.call(sel.options, function (o) { return o.value === code; });
-        }
+        clearCookie();
 
         function apply(code) {
             if (!combo) return;
@@ -1524,48 +1512,14 @@
             return !c || !c.textContent.trim() || !!c.querySelector('font');
         }
 
-        function detectLang() {
-            var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
-            var alias = { 'zh': 'zh-CN', 'zh-cn': 'zh-CN', 'zh-hans': 'zh-CN', 'zh-sg': 'zh-CN',
-                          'zh-tw': 'zh-TW', 'zh-hk': 'zh-TW', 'zh-mo': 'zh-TW', 'zh-hant': 'zh-TW',
-                          'nb': 'no', 'nn': 'no', 'fil': 'tl', 'jv': 'jw' };
-            for (var i = 0; i < list.length; i++) {
-                var tag = String(list[i] || '').toLowerCase();
-                if (!tag) continue;
-                var base = tag.split('-')[0];
-                var cands = [alias[tag], alias[base], base];
-                for (var j = 0; j < cands.length; j++) {
-                    if (cands[j] && hasOption(cands[j])) return cands[j];
-                }
-            }
-            return '';
-        }
-
-
-
-
         function onReady() {
             sel.disabled = false;
-
-            var stored = null;
-            try { stored = localStorage.getItem('lang'); } catch (e) {}
-            var want = stored || cookieLang();
-
-            if (!want && stored === null) {
-                want = detectLang();
-                if (want) { try { localStorage.setItem('lang', want); } catch (e) {} }
-            }
-
-            if (!want || !hasOption(want)) return;
-
-            sel.value = want;
-            current = want;
-            setTimeout(function () { if (!isTranslated()) apply(want); }, 700);
+            sel.value = '';
+            current = '';
         }
 
         sel.addEventListener('change', function () {
             current = sel.value;
-            try { localStorage.setItem('lang', current); } catch (e) {}
             clearTimers();
 
             if (current) {
@@ -1595,7 +1549,7 @@
 
         window.googleTranslateElementInit = function () {
             new google.translate.TranslateElement({
-                pageLanguage: 'auto',
+                pageLanguage: 'en',
                 includedLanguages: LANGS.map(function (l) { return l[0]; }).join(','),
                 autoDisplay: false
             }, 'google_translate_element');
