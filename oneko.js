@@ -127,5 +127,9 @@
     nekoEl.style.top = `${nekoPosY - 16}px`;
   }
 
-  create();
+  if (document.body) {
+    create();
+  } else {
+    document.addEventListener("DOMContentLoaded", create, { once: true });
+  }
 })();
