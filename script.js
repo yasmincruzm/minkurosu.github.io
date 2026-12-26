@@ -327,6 +327,7 @@ document.addEventListener('click', function (event) {
     'use strict';
     const lastFmUsername = 'minkurosu';
     const lfmFeedUrl = `https://lfm.xiffy.nl/${encodeURIComponent(lastFmUsername)}`;
+    const LAST_FM_REFRESH_INTERVAL_MS = 60 * 1000;
 
     function sanitizeTrackUrl(url) {
         return /^https?:\/\//i.test(url || '') ? url : `https://www.last.fm/user/${encodeURIComponent(lastFmUsername)}`;
@@ -385,16 +386,18 @@ document.addEventListener('click', function (event) {
     }
 
     async function fetchViaRss2Json() {
-        const url = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(lfmFeedUrl)}`;
-        const res = await fetch(url);
+        const feedUrl = `${lfmFeedUrl}?_=${Date.now()}`;
+        const url = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}&_=${Date.now()}`;
+        const res = await fetch(url, { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         return parseRss2JsonTrack(data);
     }
 
     async function fetchViaAllOrigins() {
-        const url = `https://api.allorigins.win/raw?url=${encodeURIComponent(lfmFeedUrl)}`;
-        const res = await fetch(url);
+        const feedUrl = `${lfmFeedUrl}?_=${Date.now()}`;
+        const url = `https://api.allorigins.win/raw?url=${encodeURIComponent(feedUrl)}&_=${Date.now()}`;
+        const res = await fetch(url, { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const xmlText = await res.text();
         return parseRssXmlTrack(xmlText);
@@ -437,6 +440,9 @@ document.addEventListener('click', function (event) {
 
     window.inicializarLastFmWidget = function () {
         setTimeout(fetchLastFmTrack, 100);
+        if (!window.lastFmWidgetRefresh) {
+            window.lastFmWidgetRefresh = window.setInterval(fetchLastFmTrack, LAST_FM_REFRESH_INTERVAL_MS);
+        }
     };
 
     if (document.readyState === 'loading') {
