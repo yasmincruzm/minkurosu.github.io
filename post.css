@@ -1,4 +1,4 @@
-/* ===== reset isolado: impede que o css global do index.html estrague o #postRoot ===== */
+
 #postRoot,
 #postRoot * {
   text-shadow: none;
@@ -227,7 +227,7 @@
 }
   
 
-/* ===== feed / posts ===== */
+
 :root {
   --postBg: #1a1a1a;
   --postBgHover: #202020;

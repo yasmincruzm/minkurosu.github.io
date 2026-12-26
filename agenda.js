@@ -1,8 +1,8 @@
-import { getApp, getApps, initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+﻿import { getApp, getApps, initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { GoogleAuthProvider, getAuth, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import { doc, getFirestore, onSnapshot, setDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
-/* ===== 1. Infraestrutura: Firebase ===== */
+
 const firebaseConfig = {
   apiKey: "AIzaSyA8-Ab2dE48sVOhmT-HfxIL5_rzDMRdcCc",
   authDomain: "minkurosu.firebaseapp.com",
@@ -16,14 +16,11 @@ const ALLOWED=['mincruzm@gmail.com','yasmincruzm@hotmail.com'];
 const app=getApps().length?getApp():initializeApp(firebaseConfig);
 const auth=getAuth(app), db=getFirestore(app);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
-
-/* ===== 2. Agenda: regras, dados e tela ===== */
-
 const KEY='agenda_v1', H=48, $=s=>document.querySelector(s);
 let data={tasks:[],sleep:{},updated:0};
 try{data={...data,...JSON.parse(localStorage.getItem(KEY))}}catch{}
 let view='semana', cur=new Date(), ref=null, unsub=null, sync='salvo neste aparelho', timer=null;
-const CAT={casa:['🏠','#8fd3b6'],trabalho:['💻','#9db8ff'],saude:['💊','#ffa8b5'],estudo:['📚','#e3c27a'],lazer:['🎮','#c9a8ff'],outro:['✨','#b8c4d6']};
+const CAT={casa:['ðŸ ','#8fd3b6'],trabalho:['ðŸ’»','#9db8ff'],saude:['ðŸ’Š','#ffa8b5'],estudo:['ðŸ“š','#e3c27a'],lazer:['ðŸŽ®','#c9a8ff'],outro:['âœ¨','#b8c4d6']};
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const min=t=>{const[a,b]=t.split(':');return +a*60+ +b};
@@ -34,7 +31,7 @@ function save(){
   data.tasks=data.tasks.filter(t=>!(t.repeat==='apagar'&&t.date<iso(new Date())));
   data.updated=Date.now();
   try{localStorage.setItem(KEY,JSON.stringify(data))}catch{}
-  if(ref)setDoc(ref,JSON.parse(JSON.stringify(data))).then(()=>status('sincronizado'),()=>status('só neste aparelho'));
+  if(ref)setDoc(ref,JSON.parse(JSON.stringify(data))).then(()=>status('sincronizado'),()=>status('sÃ³ neste aparelho'));
   render();
 }
 function status(s){sync=s;const e=$('#ag-sync');if(e)e.textContent=s}
@@ -47,7 +44,7 @@ onAuthStateChanged(auth,u=>{
     if(r&&r.updated>data.updated){data=r;try{localStorage.setItem(KEY,JSON.stringify(r))}catch{}render()}
     else if(data.updated&&(!r||r.updated<data.updated))setDoc(ref,JSON.parse(JSON.stringify(data))).catch(()=>{});
     status('sincronizado');
-  },()=>{ref=null;status('só neste aparelho (falta regra no Firestore)')});
+  },()=>{ref=null;status('sÃ³ neste aparelho (falta regra no Firestore)')});
 });
 
 const repeats=t=>['dia','semana','mes'].includes(t?.repeat);
@@ -63,8 +60,6 @@ const occurs=(t,d)=>{
   const a=new Date(t.date+'T00:00');
   return t.repeat==='dia'||(t.repeat==='semana'&&a.getDay()===d.getDay())||(t.repeat==='mes'&&a.getDate()===d.getDate())||k===t.date;
 };
-
-/* Monta o dia: fixos ficam, flexíveis se ajustam ao sono */
 function plan(d){
   const k=iso(d), s=data.sleep[k];
   const list=data.tasks.filter(t=>occurs(t,d)).map(t=>({...t,at:t.time?min(t.time):null,ok:!!t.done?.[k]}));
@@ -88,28 +83,28 @@ function plan(d){
 }
 
 const DEF=[
- ['dia','saude',5,'Escovar os dentes (manhã)'],['dia','saude',10,'Escovar e passar fio dental (noite)'],['dia','saude',20,'Banho'],['dia','saude',5,'Tomar remédios'],['dia','saude',20,'Café da manhã'],['dia','saude',40,'Almoçar'],['dia','saude',30,'Jantar'],['dia','casa',5,'Arrumar a cama'],['dia','casa',15,'Lavar a louça'],['dia','outro',15,'Separar coisas de amanhã'],
+ ['dia','saude',5,'Escovar os dentes (manhÃ£)'],['dia','saude',10,'Escovar e passar fio dental (noite)'],['dia','saude',20,'Banho'],['dia','saude',5,'Tomar remÃ©dios'],['dia','saude',20,'CafÃ© da manhÃ£'],['dia','saude',40,'AlmoÃ§ar'],['dia','saude',30,'Jantar'],['dia','casa',5,'Arrumar a cama'],['dia','casa',15,'Lavar a louÃ§a'],['dia','outro',15,'Separar coisas de amanhÃ£'],
  ['semana','casa',30,'Lavar roupa'],['semana','casa',20,'Trocar roupa de cama e toalhas'],['semana','casa',30,'Limpar o banheiro'],['semana','casa',30,'Varrer e passar pano'],['semana','casa',10,'Tirar o lixo'],['semana','casa',60,'Fazer mercado'],['semana','saude',15,'Cortar e limpar unhas'],['semana','outro',20,'Planejar a semana'],
- ['mes','casa',30,'Limpar a geladeira'],['mes','outro',30,'Pagar e conferir contas'],['mes','saude',10,'Conferir remédios e consultas'],['mes','saude',5,'Ver se precisa trocar a escova de dentes'],['mes','casa',20,'Limpar a máquina de lavar'],['mes','outro',30,'Organizar papéis e arquivos']
+ ['mes','casa',30,'Limpar a geladeira'],['mes','outro',30,'Pagar e conferir contas'],['mes','saude',10,'Conferir remÃ©dios e consultas'],['mes','saude',5,'Ver se precisa trocar a escova de dentes'],['mes','casa',20,'Limpar a mÃ¡quina de lavar'],['mes','outro',30,'Organizar papÃ©is e arquivos']
 ].map(([freq,cat,dur,title],i)=>({id:'r'+i,freq,cat,dur,title}));
 const lib=()=>data.rotina||DEF;
 let sel=null, drag=null, mute=false;
 
-const BASE=[['casa','Afazeres domésticos','casa',['Organizar o quarto','Guardar as roupas']],['estudo','Assuntos a estudar','estudo',[]],['hobby','Hobbies e exercícios','lazer',['Caminhada','Tempo de hobby']]]
+const BASE=[['casa','Afazeres domÃ©sticos','casa',['Organizar o quarto','Guardar as roupas']],['estudo','Assuntos a estudar','estudo',[]],['hobby','Hobbies e exercÃ­cios','lazer',['Caminhada','Tempo de hobby']]]
   .map(([id,name,cat,it])=>({id,name,items:it.map((title,i)=>({id:id+i,title,cat,dur:60}))}));
 const listas=()=>data.listas||structuredClone(BASE);
 const all=()=>[...lib(),...listas().flatMap(l=>l.items)];
 const opened=new Set(['casa','estudo','hobby']);
-const item=(r,on,rm)=>`<div class="ag-item"><button data-rid="${esc(r.id)}" aria-pressed="${sel===r.id}"><span>⠿</span> ${CAT[r.cat][0]} ${esc(r.title)}${on?' ✓':''}</button><button data-${rm}="${esc(r.id)}" aria-label="Tirar da lista">×</button></div>`;
+const item=(r,on,rm)=>`<div class="ag-item"><button data-rid="${esc(r.id)}" aria-pressed="${sel===r.id}"><span>â ¿</span> ${CAT[r.cat][0]} ${esc(r.title)}${on?' âœ“':''}</button><button data-${rm}="${esc(r.id)}" aria-label="Tirar da lista">Ã—</button></div>`;
 const box=(id,name,body)=>`<details data-box="${esc(id)}"${opened.has(id)?' open':''}><summary>${esc(name)}</summary>${body}</details>`;
 function side(){
   const d0=add(cur,-cur.getDay()), week=[...Array(7)].map((_,i)=>add(d0,i));
   const inWeek=id=>data.tasks.some(t=>t.rid===id&&week.some(d=>occurs(t,d)));
-  return `<aside class="ag-side ag-card"><label>Ao arrastar<select id="ag-mode">${[['semana','Repetir toda semana'],['','Só essa vez (fica salvo)'],['apagar','Só essa vez e apagar depois do dia']].map(([v,n])=>`<option value="${v}"${(data.mode??'semana')===v?' selected':''}>${n}</option>`).join('')}</select></label><small>Arraste pelo ⠿ até um horário, ou toque no item e depois no horário. O ✓ vale só para a semana que está na tela.</small>
+  return `<aside class="ag-side ag-card"><label>Ao arrastar<select id="ag-mode">${[['semana','Repetir toda semana'],['','SÃ³ essa vez (fica salvo)'],['apagar','SÃ³ essa vez e apagar depois do dia']].map(([v,n])=>`<option value="${v}"${(data.mode??'semana')===v?' selected':''}>${n}</option>`).join('')}</select></label><small>Arraste pelo â ¿ atÃ© um horÃ¡rio, ou toque no item e depois no horÃ¡rio. O âœ“ vale sÃ³ para a semana que estÃ¡ na tela.</small>
   ${listas().map(l=>box(l.id,`${l.name} (${l.items.filter(r=>inWeek(r.id)).length}/${l.items.length})`,
     l.items.map(r=>item(r,inWeek(r.id),'rmi')).join('')+`<form class="ag-add" data-list="${esc(l.id)}"><input name="n" placeholder="Novo item" aria-label="Novo item" required><button>+</button></form><button data-rml="${esc(l.id)}">Excluir categoria</button>`)).join('')}
   <form class="ag-add" data-cat><input name="n" placeholder="Nova categoria" aria-label="Nova categoria" required><button>+</button></form>
-  ${box('rotina','Rotina de higiene e casa',[['dia','Todo dia'],['semana','Toda semana'],['mes','Todo mês']].map(([f,n])=>`<h4>${n}</h4>${lib().filter(r=>r.freq===f).map(r=>item(r,data.tasks.some(t=>t.rid===r.id),'rm')).join('')}`).join('')+`<form id="ag-new"><input name="n" placeholder="Nova obrigação" required><select name="f"><option value="dia">Todo dia</option><option value="semana">Toda semana</option><option value="mes">Todo mês</option></select><button>Adicionar à rotina</button></form>`)}</aside>`;
+  ${box('rotina','Rotina de higiene e casa',[['dia','Todo dia'],['semana','Toda semana'],['mes','Todo mÃªs']].map(([f,n])=>`<h4>${n}</h4>${lib().filter(r=>r.freq===f).map(r=>item(r,data.tasks.some(t=>t.rid===r.id),'rm')).join('')}`).join('')+`<form id="ag-new"><input name="n" placeholder="Nova obrigaÃ§Ã£o" required><select name="f"><option value="dia">Todo dia</option><option value="semana">Toda semana</option><option value="mes">Todo mÃªs</option></select><button>Adicionar Ã  rotina</button></form>`)}</aside>`;
 }
 function place(id,el){
   const slot=el?.closest('[data-slot]'), head=el?.closest('.ag-month>div, .ag-grid>div'), r=all().find(x=>x.id===id);
@@ -153,7 +148,7 @@ const stop=e=>{
 document.addEventListener('pointerup',stop);
 document.addEventListener('pointercancel',stop);
 
-const chip=t=>`<button class="ag-ev${t.ok?' ok':''}" style="--c:${CAT[t.cat][1]}" data-edit="${esc(t.id)}">${CAT[t.cat][0]} ${t.at!=null?hm(t.at)+' ':''}${esc(t.title)}${t.fixed?' 📌':''}</button>`;
+const chip=t=>`<button class="ag-ev${t.ok?' ok':''}" style="--c:${CAT[t.cat][1]}" data-edit="${esc(t.id)}">${CAT[t.cat][0]} ${t.at!=null?hm(t.at)+' ':''}${esc(t.title)}${t.fixed?' ðŸ“Œ':''}</button>`;
 
 function grid(days){
   const plans=days.map(plan);
@@ -169,7 +164,7 @@ function grid(days){
 
 function month(){
   const first=new Date(cur.getFullYear(),cur.getMonth(),1), start=add(first,-first.getDay());
-  return `<div class="ag-month">${['dom','seg','ter','qua','qui','sex','sáb'].map(x=>`<b>${x}</b>`).join('')}${[...Array(42)].map((_,i)=>{
+  return `<div class="ag-month">${['dom','seg','ter','qua','qui','sex','sÃ¡b'].map(x=>`<b>${x}</b>`).join('')}${[...Array(42)].map((_,i)=>{
     const d=add(start,i), l=plan(d).list;
     return `<div class="${d.getMonth()!==cur.getMonth()?'out':''}"><button class="ag-day${iso(d)===iso(new Date())?' today':''}" data-day="${iso(d)}">${d.getDate()}</button>${l.slice(0,3).map(chip).join('')}${l.length>3?`<small>+${l.length-3}</small>`:''}</div>`}).join('')}</div>`;
 }
@@ -179,11 +174,11 @@ function nowBox(){
   const p=plan(new Date()), m=now();
   const todo=p.list.filter(t=>!t.ok&&t.at!=null).sort((a,b)=>a.at-b.at);
   const a=todo.find(t=>t.at<=m&&m<t.at+t.dur), n=todo.find(t=>t.at>m), t=a||n;
-  if(!t){e.innerHTML='<h3>Nada com horário agora. Pode respirar.</h3>';return}
+  if(!t){e.innerHTML='<h3>Nada com horÃ¡rio agora. Pode respirar.</h3>';return}
   const left=timer?Math.max(0,Math.ceil((timer-Date.now())/1000)):0;
   e.innerHTML=`<small>${a?'agora':`a seguir, em ${t.at-m} min`}</small><h3>${CAT[t.cat][0]} ${esc(t.title)}</h3>
   ${t.steps?.[0]?`<p>Primeiro passo: ${esc(t.steps[0])}</p>`:''}
-  <button data-done="${esc(t.id)}">✓ Feito</button> <button data-timer>${left?`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')} · parar`:'Começar só 15 min'}</button>`;
+  <button data-done="${esc(t.id)}">âœ“ Feito</button> <button data-timer>${left?`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')} Â· parar`:'ComeÃ§ar sÃ³ 15 min'}</button>`;
 }
 
 function render(){
@@ -191,13 +186,13 @@ function render(){
   const week=[...Array(7)].map((_,i)=>add(cur,i-cur.getDay()));
   const total=p.list.length, done=p.list.filter(t=>t.ok).length;
   root.innerHTML=`<div id="ag-now" class="ag-card"></div>
-  <div class="ag-card ag-row"><label>Dormi às<input type="time" data-sleep="dormi" value="${s.dormi||''}"></label><label>Acordei às (vazio = 9h depois)<input type="time" data-sleep="acordei" value="${s.acordei||''}"></label><button data-push>Empurrar a partir de agora</button>
-  <p>${p.info?`Acordar ${hm(p.info.wake)} · ${p.info.hours.toFixed(1)}h de sono · deitar até ${hm(p.info.end)}. ${p.info.low?'Dia leve: pausas maiores e o essencial primeiro.':''}`:'Informe o sono para reorganizar as tarefas flexíveis deste dia.'}</p></div>
-  ${p.late.length?`<div class="ag-card"><b>Não coube hoje (tudo bem):</b> ${p.late.map(chip).join('')}</div>`:''}
+  <div class="ag-card ag-row"><label>Dormi Ã s<input type="time" data-sleep="dormi" value="${s.dormi||''}"></label><label>Acordei Ã s (vazio = 9h depois)<input type="time" data-sleep="acordei" value="${s.acordei||''}"></label><button data-push>Empurrar a partir de agora</button>
+  <p>${p.info?`Acordar ${hm(p.info.wake)} Â· ${p.info.hours.toFixed(1)}h de sono Â· deitar atÃ© ${hm(p.info.end)}. ${p.info.low?'Dia leve: pausas maiores e o essencial primeiro.':''}`:'Informe o sono para reorganizar as tarefas flexÃ­veis deste dia.'}</p></div>
+  ${p.late.length?`<div class="ag-card"><b>NÃ£o coube hoje (tudo bem):</b> ${p.late.map(chip).join('')}</div>`:''}
   <form id="ag-quick" class="ag-row"><input name="q" placeholder="Despejar ideia ou tarefa nesse dia" required><button>Guardar</button><button type="button" data-new>+ Com detalhes</button></form>
-  <div class="ag-row"><button data-move="-1" aria-label="Anterior">‹</button><button data-today>Hoje</button><button data-move="1" aria-label="Próximo">›</button><b>${cur.toLocaleDateString('pt-BR',view==='mes'?{month:'long',year:'numeric'}:{day:'numeric',month:'long'})}</b>
-  ${['dia','semana','mes'].map(v=>`<button data-view="${v}" aria-pressed="${v===view}">${v==='mes'?'Mês':v[0].toUpperCase()+v.slice(1)}</button>`).join('')}<button data-calm>Modo calmo</button></div>
-  <progress max="${total||1}" value="${done}"></progress> <small>${done} de ${total} no dia · <span id="ag-sync">${sync}</span></small>
+  <div class="ag-row"><button data-move="-1" aria-label="Anterior">â€¹</button><button data-today>Hoje</button><button data-move="1" aria-label="PrÃ³ximo">â€º</button><b>${cur.toLocaleDateString('pt-BR',view==='mes'?{month:'long',year:'numeric'}:{day:'numeric',month:'long'})}</b>
+  ${['dia','semana','mes'].map(v=>`<button data-view="${v}" aria-pressed="${v===view}">${v==='mes'?'MÃªs':v[0].toUpperCase()+v.slice(1)}</button>`).join('')}<button data-calm>Modo calmo</button></div>
+  <progress max="${total||1}" value="${done}"></progress> <small>${done} de ${total} no dia Â· <span id="ag-sync">${sync}</span></small>
   <div class="ag-work">${side()}<div>${view==='mes'?month():grid(view==='dia'?[cur]:week)}</div></div>`;
   nowBox();
   root.querySelector('.ag-side').scrollTop=top;
@@ -298,11 +293,11 @@ setInterval(()=>{const k=iso(new Date());if(k!==lastDay){lastDay=k;cur=new Date(
 setInterval(()=>{if(timer&&Date.now()>=timer){timer=null;navigator.vibrate?.(300)}nowBox()},1000);
 render();
 
-/* ===== 3. Finanças ===== */
+
 {
 
 const root=document.querySelector('#tab-financas');
-let items=[], ref=null, unsub=null, status='Carregando…', ready=false;
+let items=[], ref=null, unsub=null, status='Carregandoâ€¦', ready=false;
 const today=new Date(), pad=n=>String(n).padStart(2,'0');
 let month=`${today.getFullYear()}-${pad(today.getMonth()+1)}`;
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
@@ -315,7 +310,7 @@ onAuthStateChanged(auth,u=>{
     ()=>{ready=false;status='Sem acesso no Firestore: confira a regra.';render()});
 });
 function save(){
-  setDoc(ref,{items}).catch(()=>{status='Não salvou. Confira a conexão e a regra.';render()});
+  setDoc(ref,{items}).catch(()=>{status='NÃ£o salvou. Confira a conexÃ£o e a regra.';render()});
   render();
 }
 function render(){
@@ -323,11 +318,11 @@ function render(){
   const sum=f=>list.filter(f).reduce((t,i)=>t+i.value,0);
   const inc=sum(i=>i.type==='entrada'), out=sum(i=>i.type==='saida');
   const cats={};list.filter(i=>i.type==='saida').forEach(i=>cats[i.cat]=(cats[i.cat]||0)+i.value);
-  root.innerHTML=`<p>${status}</p><label>Mês <input type="month" id="fin-month" value="${month}"></label>
-  <div class="ag-row"><p>Entradas: <b>${brl(inc)}</b> · Saídas: <b>${brl(out)}</b> · Saldo: <b>${brl(inc-out)}</b> · Falta pagar: <b>${brl(sum(i=>i.type==='saida'&&!i.paid?.[month]))}</b></p></div>
-  <form class="ag-row"><select name="type"><option value="saida">Saída</option><option value="entrada">Entrada</option></select><input name="desc" placeholder="Descrição" required><input name="value" type="number" step="0.01" min="0.01" placeholder="Valor (R$)" required><input name="cat" placeholder="Categoria"><input name="date" type="date" value="${month}-01" required><label><input type="checkbox" name="fixo"> Repete todo mês</label><button ${ready?'':'disabled'}>Adicionar</button></form>
+  root.innerHTML=`<p>${status}</p><label>MÃªs <input type="month" id="fin-month" value="${month}"></label>
+  <div class="ag-row"><p>Entradas: <b>${brl(inc)}</b> Â· SaÃ­das: <b>${brl(out)}</b> Â· Saldo: <b>${brl(inc-out)}</b> Â· Falta pagar: <b>${brl(sum(i=>i.type==='saida'&&!i.paid?.[month]))}</b></p></div>
+  <form class="ag-row"><select name="type"><option value="saida">SaÃ­da</option><option value="entrada">Entrada</option></select><input name="desc" placeholder="DescriÃ§Ã£o" required><input name="value" type="number" step="0.01" min="0.01" placeholder="Valor (R$)" required><input name="cat" placeholder="Categoria"><input name="date" type="date" value="${month}-01" required><label><input type="checkbox" name="fixo"> Repete todo mÃªs</label><button ${ready?'':'disabled'}>Adicionar</button></form>
   ${Object.entries(cats).map(([c,v])=>`<div>${esc(c)}: ${brl(v)}<br><progress max="${out}" value="${v}"></progress></div>`).join('')}
-  ${list.map(i=>`<div class="ag-row"><span>${i.date.slice(8)}/${month.slice(5)} ${esc(i.desc)} <b>${i.type==='saida'?'−':'+'}${brl(i.value)}</b></span><button data-pay="${i.id}">${i.paid?.[month]?'✓ Feito':'Pendente'}</button><button data-del="${i.id}">Excluir</button></div>`).join('')||'<p>Nada neste mês. Adicione a primeira conta ou entrada.</p>'}`;
+  ${list.map(i=>`<div class="ag-row"><span>${i.date.slice(8)}/${month.slice(5)} ${esc(i.desc)} <b>${i.type==='saida'?'âˆ’':'+'}${brl(i.value)}</b></span><button data-pay="${i.id}">${i.paid?.[month]?'âœ“ Feito':'Pendente'}</button><button data-del="${i.id}">Excluir</button></div>`).join('')||'<p>Nada neste mÃªs. Adicione a primeira conta ou entrada.</p>'}`;
 }
 root.addEventListener('change',e=>{if(e.target.id==='fin-month'&&e.target.value){month=e.target.value;render()}});
 root.addEventListener('submit',e=>{
@@ -342,10 +337,10 @@ root.addEventListener('click',e=>{
 });
 }
 
-/* ===== 4. Login e abas ===== */
+
 {
 const $=s=>document.querySelector(s), say=t=>$('#login-msg').textContent=t;
-const fail=()=>say('Não foi possível entrar. Confira os dados e tente de novo.');
+const fail=()=>say('NÃ£o foi possÃ­vel entrar. Confira os dados e tente de novo.');
 $('#login form').onsubmit=e=>{e.preventDefault();signInWithEmailAndPassword(auth,e.target.email.value,e.target.senha.value).catch(fail)};
 $('#google').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(fail);
 $('#sair').onclick=()=>signOut(auth);
@@ -353,6 +348,6 @@ $('[data-tab="site"]').addEventListener('click',()=>{const f=$('#tab-site iframe
 onAuthStateChanged(auth,u=>{
   const ok=ALLOWED.includes(u?.email?.toLowerCase());
   $('#app').classList.toggle('hidden',!ok);$('#login').classList.toggle('hidden',ok);
-  if(!ok){$('#tab-site iframe').removeAttribute('src');if(u?.email){say('Esse e-mail não tem acesso.');signOut(auth)}}
+  if(!ok){$('#tab-site iframe').removeAttribute('src');if(u?.email){say('Esse e-mail nÃ£o tem acesso.');signOut(auth)}}
 });
 }

@@ -1,4 +1,4 @@
-const SETTINGS_KEY = 'crosspost_settings_v1';
+﻿const SETTINGS_KEY = 'crosspost_settings_v1';
 const PREFS_KEY    = 'crosspost_prefs_v1';
 
 export const LIMITS = { bluesky: 300, x: 280, mastodon: 500 };
@@ -236,7 +236,7 @@ export async function refreshMastodonLimit() {
     const j = await res.json();
     const max = j?.configuration?.statuses?.max_characters;
     if (max) saveSettings({ ...loadSettings(), mastoMax: max });
-  } catch { /* keep default 500 */ }
+  } catch { }
 }
 
 async function mastoUploadMedia(base, token, blob) {

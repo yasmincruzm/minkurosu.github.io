@@ -413,6 +413,53 @@
             letter-spacing: -0.5px;
         }
 
+        .vc-cursor {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #aaa;
+            font-size: 0.85em;
+        }
+
+        .vc-activity {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .vc-cursor-dot {
+            width: 9px;
+            height: 9px;
+            border: 1px solid #777;
+            border-radius: 50%;
+            flex: 0 0 auto;
+        }
+
+        .vc-drawing {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding-top: 6px;
+            border-top: 1px solid #2a2724;
+            color: #aaa;
+            text-decoration: none;
+        }
+
+        .vc-drawing span {
+            flex: 0 0 72px;
+            font-size: 0.85em;
+        }
+
+        .vc-drawing img {
+            display: block;
+            width: 112px;
+            height: 84px;
+            max-width: calc(100% - 80px);
+            background: #fff;
+            border: 1px solid #3a3632;
+            object-fit: contain;
+        }
+
         .vc-divider {
             border-top: 1px solid #2a2724;
             margin: 4px 0;
@@ -580,7 +627,7 @@
             background-color: #3a2020;
         }
     
-        /* ---- post / sonhos ---- */
+        
         body { color: #d5d5d5; }
         input, textarea { color: #d5d5d5; }
 

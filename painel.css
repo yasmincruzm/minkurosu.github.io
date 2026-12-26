@@ -175,7 +175,7 @@ hr {
   display: none !important;
 }
 
-/* ---- Login Screen ---- */
+
 .login-shell {
   min-height: 100vh;
   display: flex;
@@ -289,7 +289,7 @@ hr {
   background: #202020;
 }
 
-/* ---- App Shell ---- */
+
 .app-shell {
   min-height: 100vh;
   display: flex;
@@ -390,7 +390,7 @@ hr {
   background: var(--text-primary);
 }
 
-/* Desktop navigation inside topbar/subbar */
+
 .desktop-tabs {
   display: none;
   max-width: 1120px;
@@ -423,7 +423,7 @@ hr {
   color: var(--text-primary);
 }
 
-/* Mobile bottom bar */
+
 .bottom-nav {
   position: fixed;
   left: 0;
@@ -465,7 +465,7 @@ hr {
   background: var(--bg-elevated);
 }
 
-/* Main workspace */
+
 .main-content {
   width: 100%;
   max-width: 1120px;
@@ -486,7 +486,7 @@ hr {
   display: flex;
 }
 
-/* Sync alert banner if Firestore rules block new collections */
+
 .cloud-banner {
   background: var(--bg-surface);
   border: 1px solid var(--border-strong);
@@ -501,7 +501,7 @@ hr {
   color: var(--text-secondary);
 }
 
-/* Cards & Sections */
+
 .panel-header {
   display: flex;
   flex-wrap: wrap;
@@ -590,7 +590,7 @@ hr {
   gap: 14px;
 }
 
-/* Chips / Filters */
+
 .chip-row {
   display: flex;
   flex-wrap: wrap;
@@ -613,7 +613,7 @@ hr {
   border-color: var(--accent);
 }
 
-/* Inline Quick Add Row */
+
 .inline-add {
   display: flex;
   flex-wrap: wrap;
@@ -629,7 +629,7 @@ hr {
   flex: 0 1 140px;
 }
 
-/* Checklist / Item Rows */
+
 .item-list {
   display: flex;
   flex-direction: column;
@@ -734,7 +734,7 @@ hr {
   flex-shrink: 0;
 }
 
-/* Monochrome Progress Bar */
+
 .progress-track {
   width: 100%;
   height: 7px;
@@ -751,7 +751,7 @@ hr {
   transition: width 0.25s ease;
 }
 
-/* Layers (Guia do Ano: Ano -> Mes -> Semana) */
+
 .layers-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -776,7 +776,7 @@ hr {
   font-family: var(--font-mono);
 }
 
-/* Finance */
+
 .month-nav {
   display: inline-flex;
   align-items: center;
@@ -844,7 +844,7 @@ hr {
   color: var(--text-primary);
 }
 
-/* Admin Section Monochrome Overrides */
+
 .admin-subgrid {
   display: grid;
   grid-template-columns: 1fr;
@@ -1144,7 +1144,7 @@ hr {
   margin: 0;
 }
 
-/* Modal Sheet */
+
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1194,7 +1194,7 @@ hr {
   margin: 0;
 }
 
-/* Responsive desktop upgrades */
+
 @media (min-width: 768px) {
   .desktop-tabs {
     display: flex;

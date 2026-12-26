@@ -105,7 +105,7 @@ const App = () => {
                                 <li key={post.id}>
                                     <h3>{post.title}</h3>
                                     <p>{post.content}</p>
-                                    {/* Exibe a data formatada, garantindo que timestamp seja um objeto Date */}
+                                    {}
                                     <small>Publicado em: {post.timestamp ? new Date(post.timestamp).toLocaleString() : 'Data desconhecida'}</small>
                                 </li>
                             ))}

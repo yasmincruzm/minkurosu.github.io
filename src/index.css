@@ -56,8 +56,8 @@ button:focus-visible {
 }
 
 .portal-to-personal {
-  position: fixed !important; /* !important deve vir depois do valor */
-  top: 10px; /* Se você quiser que top seja importante, seria 'top: 10px !important;' */
+  position: fixed !important; 
+  top: 10px; 
   left: 50%;
   transform: translateX(-50%);
 }

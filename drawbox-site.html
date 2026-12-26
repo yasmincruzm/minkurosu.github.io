@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>drawboard</title>
+  <link rel="stylesheet" href="drawbox.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #0a0a0a;
+      color: #eaeaea;
+      font-family: "Courier New", Consolas, monospace;
+    }
+  </style>
+</head>
+<body>
+  <main id="drawboard"></main>
+
+  <script type="module">
+    import { auth, db } from "./firebase-init.js";
+    import {
+      collection, deleteDoc, doc, getDocs, onSnapshot, orderBy,
+      query, serverTimestamp, setDoc
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { createDrawbox } from "./drawbox.js";
+
+    let visitorSessionId = null;
+    try {
+      visitorSessionId = window.parent.sessionStorage.getItem("mku_sid");
+    } catch {}
+
+    createDrawbox({
+      container: "#drawboard",
+      sessionId: visitorSessionId,
+      sessionStorageKey: "mku_sid",
+      db,
+      auth,
+      firebase: {
+        collection, deleteDoc, doc, getDocs, onSnapshot, onAuthStateChanged,
+        orderBy, query, serverTimestamp, setDoc
+      },
+      adminEmails: ["mincruzm@gmail.com", "yasmincruzm@hotmail.com"],
+      collectionName: "drawbox_layers",
+      canvasWidth: 2048,
+      canvasHeight: 2048,
+      initialZoom: 0.3,
+      defaultBackgroundUrl: "./imgs/minboardwebp.webp",
+      title: "drawboard"
+    });
+  </script>
+</body>
+</html>

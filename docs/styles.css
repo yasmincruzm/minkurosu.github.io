@@ -3,7 +3,7 @@
     src: url(fonts/MoreSugar-Regular.ttf) format('truetype');
   }
 
-  /* General Settings */
+  
   html {
     font-size: 16px;
   }
@@ -21,7 +21,7 @@
     font-size: 16px;
   }
 
-  /* Header */
+  
   header {
     background-color: #1B1917;
     padding: 5px;
@@ -37,7 +37,7 @@
     max-height: 5rem;
   }
 
-  /* Navbar */
+  
   .navbar {
     display: flex;
     justify-content: center;
@@ -75,7 +75,7 @@
     color: #1B1917;
   }
 
-  /* Main Container */
+  
   #container {
     background-color: #1B1917;
     padding: 1.25rem;
@@ -90,7 +90,7 @@
   }
 
 
-  /* Main Container */
+  
   #container {
     background-color: #1B1917;
     padding: 1.25rem;
@@ -104,7 +104,7 @@
     color: #534F4A;
   }
 
-  /* Logo */
+  
   #logopatinha {
     height: 5rem;
     transition: transform 0.3s ease-in-out;
@@ -225,7 +225,7 @@
   }
 
   .instafeed {
-    width: 100%; /* Ajusta a largura para 100% do contêiner pai */
-    max-width: 800px; /* Define uma largura máxima maior */
-    margin: 0 auto; /* Centraliza o feed */
+    width: 100%; 
+    max-width: 800px; 
+    margin: 0 auto; 
   }

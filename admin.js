@@ -638,7 +638,24 @@ function ipColor(ip) {
   return `hsl(${hue}, 30%, 35%)`;
 }
 
-function renderCard(d, exit, isMe) {
+function renderVisitorCursor(cursor) {
+  const cursorColor = /^#[0-9a-f]{6}$/i.test(cursor?.color || '') ? cursor.color : '#ffffff';
+  return cursor
+    ? `<div class="vc-cursor"><span class="vc-cursor-dot" style="background:${cursorColor}"></span><span>cursor: ${esc(cursor.authorName || 'anonymous')}</span></div>`
+    : '';
+}
+
+function renderVisitorDrawing(drawing) {
+  return drawing?.imageData
+    ? `<a class="vc-drawing" href="${esc(drawing.imageData)}" target="_blank" rel="noopener" title="open visitor drawing"><span>drawing</span><img src="${esc(drawing.imageData)}" alt="drawing by ${esc(drawing.authorName || 'visitor')}" loading="lazy"></a>`
+    : '';
+}
+
+function renderVisitorActivity(drawing, cursor) {
+  return `<div class="vc-cursor-slot">${renderVisitorCursor(cursor)}</div><div class="vc-drawing-slot">${renderVisitorDrawing(drawing)}</div>`;
+}
+
+function renderCard(d, exit, isMe, drawing, cursor) {
   const flag     = countryFlag(d.cc || '');
   const ts       = d.timestamp?.toDate();
   const ago      = timeAgo(ts);
@@ -674,9 +691,8 @@ function renderCard(d, exit, isMe) {
            <span class="vc-val">${pagesVisited.map(p => `<span class="vc-page-tag">${esc(p)}</span>`).join('')}</span>
        </div>`
     : `<div class="vc-row"><span class="vc-key">page</span><span class="vc-val">${esc(d.page || '—')}</span></div>`;
-
   return `
-  <div class="vc-card${isMe ? ' vc-card-me' : ''}" data-ip="${esc(d.ip)}">
+  <div class="vc-card${isMe ? ' vc-card-me' : ''}" data-ip="${esc(d.ip)}" data-session-id="${esc(d.sessionId || '')}">
       <div class="vc-header">
           <div class="vc-avatar" style="background:${avatarBg}">${esc(avatar)}</div>
           <div class="vc-header-info">
@@ -691,6 +707,7 @@ function renderCard(d, exit, isMe) {
           <div class="vc-row"><span class="vc-key">referrer</span><span class="vc-val">${esc(referrerDisplay)}</span></div>
           <div class="vc-row"><span class="vc-key">language</span><span class="vc-val">${esc(d.lang || '—')}</span></div>
           ${firstVisitLine}
+          <div class="vc-activity">${renderVisitorActivity(drawing, cursor)}</div>
           <div class="vc-divider"></div>
           <div class="vc-row"><span class="vc-key">scroll</span><span class="vc-val vc-mono">${esc(scrollStr || '—')}</span></div>
           ${activeTimeStr ? `<div class="vc-row"><span class="vc-key">active time</span><span class="vc-val">${esc(activeTimeStr)}</span></div>` : ''}
@@ -759,53 +776,124 @@ async function loadVisitorTracker(appInstance) {
   const qExit = query(collection(firestoreDb, 'visitors_exit'), orderBy('timestamp', 'desc'), limit(400));
 
   const exitMap = {};
+  let visitorsBySession = {};
+  const drawingsBySession = new Map();
+  const cursorsBySession = new Map();
+  let cursorRefreshTimer = null;
+
+  const findVisitorCard = sessionId => {
+    const card = [...container.querySelectorAll('.vc-card')]
+      .find(item => item.dataset.sessionId === sessionId);
+    return card || null;
+  };
+
+  const renderVisitorCursorForSession = sessionId => {
+    const card = findVisitorCard(sessionId);
+    if (!card) return;
+    const now = Date.now();
+    const storedCursor = cursorsBySession.get(sessionId);
+    const cursor = storedCursor && now - (storedCursor.updatedAtMs || 0) < 15000 ? storedCursor : null;
+    const slot = card.querySelector('.vc-cursor-slot');
+    if (slot) slot.innerHTML = renderVisitorCursor(cursor);
+  };
+
+  const renderVisitorDrawingForSession = sessionId => {
+    const card = findVisitorCard(sessionId);
+    if (!card) return;
+    const slot = card.querySelector('.vc-drawing-slot');
+    if (slot) slot.innerHTML = renderVisitorDrawing(drawingsBySession.get(sessionId));
+  };
+
+  const scheduleCursorRefresh = () => {
+    clearTimeout(cursorRefreshTimer);
+    const now = Date.now();
+    const nextExpiry = [...cursorsBySession.values()]
+      .map(cursor => (cursor.updatedAtMs || 0) + 15000)
+      .filter(time => time > now)
+      .sort((a, b) => a - b)[0];
+    if (!nextExpiry) return;
+    cursorRefreshTimer = setTimeout(() => {
+      for (const sessionId of cursorsBySession.keys()) renderVisitorCursorForSession(sessionId);
+      scheduleCursorRefresh();
+    }, nextExpiry - now + 25);
+  };
+
+  const renderVisitors = () => {
+    const entries = Object.values(visitorsBySession);
+    if (!entries.length) {
+      container.innerHTML = `<p class="tracker-empty">no visitors yet.</p>`;
+      return;
+    }
+
+    renderAnalytics(visitorsBySession);
+    entries.sort((a, b) => {
+      const ta = a.timestamp?.toDate?.()?.getTime() || (a.timestamp?.seconds ? a.timestamp.seconds * 1000 : Date.now());
+      const tb = b.timestamp?.toDate?.()?.getTime() || (b.timestamp?.seconds ? b.timestamp.seconds * 1000 : Date.now());
+      return tb - ta;
+    });
+
+    const now = Date.now();
+    container.innerHTML = entries.map(d => {
+      const exit = exitMap[(d.sessionId || '') + (d.page || '')] || {};
+      const isMe = (myIp && d.ip === myIp) || d.isAdmin === true;
+      const drawing = d.sessionId ? drawingsBySession.get(d.sessionId) : null;
+      const storedCursor = d.sessionId ? cursorsBySession.get(d.sessionId) : null;
+      const cursor = storedCursor && now - (storedCursor.updatedAtMs || 0) < 15000 ? storedCursor : null;
+      return renderCard(d, exit, isMe, drawing, cursor);
+    }).join('');
+
+    scheduleCursorRefresh();
+  };
+
   onSnapshot(qExit, snap => {
     snap.docs.forEach(docSnap => {
       const d = docSnap.data();
       const key = (d.sessionId || '') + (d.page || '');
       if (key && !exitMap[key]) exitMap[key] = d;
     });
+    renderVisitors();
   }, err => {
     console.warn('[tracker] visitors_exit error:', err.code, err.message);
   });
 
-  onSnapshot(q, snapshot => {
-    if (snapshot.empty) {
-      container.innerHTML = `<p class="tracker-empty">no visitors yet.</p>`;
-      return;
-    }
+  onSnapshot(collection(firestoreDb, 'drawbox_layers'), snap => {
+    snap.docChanges().forEach(change => {
+      const docSnap = change.doc;
+      const drawing = change.type === 'removed' ? null : docSnap.data();
+      const sessionId = drawing?.sessionId || docSnap.id;
+      if (!drawing?.imageData) drawingsBySession.delete(sessionId);
+      else drawingsBySession.set(sessionId, drawing);
+      renderVisitorDrawingForSession(sessionId);
+    });
+  }, err => console.warn('[tracker] drawboard layers error:', err.code, err.message));
 
-    const byIp = {};
+  onSnapshot(collection(firestoreDb, 'drawbox_layers_cursors'), snap => {
+    snap.docChanges().forEach(change => {
+      const docSnap = change.doc;
+      const cursor = change.type === 'removed' ? null : docSnap.data();
+      const sessionId = cursor?.sessionId || docSnap.id;
+      if (!cursor) cursorsBySession.delete(sessionId);
+      else cursorsBySession.set(sessionId, cursor);
+      renderVisitorCursorForSession(sessionId);
+    });
+    scheduleCursorRefresh();
+  }, err => console.warn('[tracker] drawboard cursors error:', err.code, err.message));
+
+  onSnapshot(q, snapshot => {
+    const bySession = {};
     snapshot.docs.forEach(docSnap => {
       const d = docSnap.data();
       const hasIp = d.ip && d.ip !== 'unknown';
       const key = d.sessionId ? `sid:${d.sessionId}` : (hasIp ? d.ip : `doc:${docSnap.id}`);
 
-      if (!byIp[key]) {
-        byIp[key] = { ...d, pagesVisited: d.page ? [d.page] : [] };
-      } else if (d.page && !byIp[key].pagesVisited.includes(d.page)) {
-        byIp[key].pagesVisited.push(d.page);
+      if (!bySession[key]) {
+        bySession[key] = { ...d, pagesVisited: d.page ? [d.page] : [] };
+      } else if (d.page && !bySession[key].pagesVisited.includes(d.page)) {
+        bySession[key].pagesVisited.push(d.page);
       }
     });
-
-    try {
-    renderAnalytics(byIp);
-
-    const sorted = Object.values(byIp).sort((a, b) => {
-      const ta = a.timestamp?.toDate?.()?.getTime() || (a.timestamp?.seconds ? a.timestamp.seconds * 1000 : Date.now());
-      const tb = b.timestamp?.toDate?.()?.getTime() || (b.timestamp?.seconds ? b.timestamp.seconds * 1000 : Date.now());
-      return tb - ta;
-    });
-
-    container.innerHTML = sorted.map(d => {
-      const exit = exitMap[(d.sessionId || '') + (d.page || '')] || {};
-      const isMe = (myIp && d.ip === myIp) || d.isAdmin === true;
-      return renderCard(d, exit, isMe);
-    }).join('');
-    } catch (e) {
-      console.error('[tracker] render error:', e);
-      container.innerHTML = `<p class="tracker-empty" style="color:#bf6a6a;">erro ao renderizar: ${esc(e.message)}</p>`;
-    }
+    visitorsBySession = bySession;
+    renderVisitors();
   }, err => {
     console.error('[tracker] visitors error:', err.code, err.message);
     container.innerHTML = `<p class="tracker-empty" style="color:#bf6a6a;">error loading visits: ${err.code || err.message}<br><small>check firestore rules in firebase console</small></p>`;

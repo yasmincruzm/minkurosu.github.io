@@ -1,4 +1,4 @@
-import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+﻿import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import {
   getAuth, signInWithEmailAndPassword, signInWithPopup, signInWithRedirect,
   getRedirectResult, GoogleAuthProvider, onAuthStateChanged, signOut,
@@ -49,8 +49,6 @@ export function msg(el, text, type = 'info') {
 export const esc = v => String(v ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-
-/* ---- Crosspost helpers ---- */
 const SETTINGS_KEY = 'crosspost_settings_v1';
 const LIMITS = { bluesky: 300, x: 280, mastodon: 500 };
 const ALLOWED_USER = 'minkurosu';
@@ -141,7 +139,7 @@ let bskySession = null;
 
 async function bskyLogin(force = false) {
   const s = loadSettings();
-  if (!s.bskyHandle || !s.bskyPassword) throw new Error('credenciais bluesky não configuradas');
+  if (!s.bskyHandle || !s.bskyPassword) throw new Error('credenciais bluesky nÃ£o configuradas');
   if (bskySession && !force) return bskySession;
 
   const res = await fetch(`${BSKY}/com.atproto.server.createSession`, {
@@ -339,10 +337,10 @@ function normalizeMastoInstance(raw) {
 
 function mastoBase() {
   const s = loadSettings();
-  if (!s.mastoInstance || !s.mastoToken) throw new Error('credenciais mastodon não configuradas');
+  if (!s.mastoInstance || !s.mastoToken) throw new Error('credenciais mastodon nÃ£o configuradas');
   const host = normalizeMastoInstance(s.mastoInstance);
   if (!/^[a-z0-9]([a-z0-9.-]*[a-z0-9])?(:\d+)?$/.test(host)) {
-    throw new Error('instância mastodon inválida');
+    throw new Error('instÃ¢ncia mastodon invÃ¡lida');
   }
   const scheme = /^http:\/\//i.test(s.mastoInstance.trim()) ? 'http' : 'https';
   return { base: `${scheme}://${host}`, token: s.mastoToken.trim() };
@@ -391,7 +389,7 @@ async function assertMastodonIsMine(base, token) {
     headers: { Authorization: `Bearer ${token}` },
   });
   if (res.status === 401 || res.status === 403) {
-    throw new Error('adicione a permissão read:accounts ao token');
+    throw new Error('adicione a permissÃ£o read:accounts ao token');
   }
   if (!res.ok) throw new Error(`mastodon: ${await readError(res)}`);
   const me = await res.json();
@@ -527,7 +525,7 @@ function renderContent(text) {
   return `<p style="white-space:pre-wrap;word-wrap:break-word;">${linkify(text)}</p>${buildEmbeds(text)}`;
 }
 
-/* ---- Visitor Analytics & Mailbox (monochrome) ---- */
+
 let myIp = null;
 async function getMyIp() {
   try {
@@ -549,19 +547,19 @@ function fmtTime(seconds) {
 }
 
 function timeAgo(date) {
-  if (!date) return '—';
+  if (!date) return 'â€”';
   const diff = Math.floor((Date.now() - date.getTime()) / 1000);
-  if (diff < 60) return `${diff}s atrás`;
-  if (diff < 3600) return `${Math.floor(diff / 60)}min atrás`;
-  if (diff < 86400) return `${Math.floor(diff / 3600)}h atrás`;
+  if (diff < 60) return `${diff}s atrÃ¡s`;
+  if (diff < 3600) return `${Math.floor(diff / 60)}min atrÃ¡s`;
+  if (diff < 86400) return `${Math.floor(diff / 3600)}h atrÃ¡s`;
   return date.toLocaleDateString('pt-BR');
 }
 
 function scrollBar(pct) {
-  if (pct == null) return '—';
+  if (pct == null) return 'â€”';
   pct = Math.max(0, Math.min(100, Number(pct) || 0));
   const filled = Math.round(pct / 10);
-  return '█'.repeat(filled) + '░'.repeat(10 - filled) + ` ${pct}%`;
+  return 'â–ˆ'.repeat(filled) + 'â–‘'.repeat(10 - filled) + ` ${pct}%`;
 }
 
 function ipAvatar(ip) {
@@ -584,7 +582,7 @@ function renderCard(d, exit, isMe) {
 
   const referrerDisplay = !d.referrer || d.referrer === 'direct'
     ? 'direto'
-    : d.referrer.length > 36 ? d.referrer.slice(0, 36) + '…' : d.referrer;
+    : d.referrer.length > 36 ? d.referrer.slice(0, 36) + 'â€¦' : d.referrer;
 
   const activeTimeStr = exit?.activeTime != null ? fmtTime(exit.activeTime) : null;
   const clickStr = exit?.clickCount != null ? `${exit.clickCount} cliques` : null;
@@ -592,8 +590,8 @@ function renderCard(d, exit, isMe) {
 
   const pagesVisited = (d.pagesVisited && d.pagesVisited.length ? d.pagesVisited : [d.page]).filter(Boolean);
   const pagesHtml = pagesVisited.length > 1
-    ? `<div class="vc-row"><span class="vc-key">páginas (${pagesVisited.length})</span><span class="vc-val">${pagesVisited.map(p => `<span class="vc-page-tag">${esc(p)}</span>`).join('')}</span></div>`
-    : `<div class="vc-row"><span class="vc-key">página</span><span class="vc-val">${esc(d.page || '—')}</span></div>`;
+    ? `<div class="vc-row"><span class="vc-key">pÃ¡ginas (${pagesVisited.length})</span><span class="vc-val">${pagesVisited.map(p => `<span class="vc-page-tag">${esc(p)}</span>`).join('')}</span></div>`
+    : `<div class="vc-row"><span class="vc-key">pÃ¡gina</span><span class="vc-val">${esc(d.page || 'â€”')}</span></div>`;
 
   return `
   <div class="vc-card${isMe ? ' vc-card-me' : ''}">
@@ -606,11 +604,11 @@ function renderCard(d, exit, isMe) {
       ${visitLabel}
     </div>
     <div class="vc-body">
-      <div class="vc-row"><span class="vc-key">device</span><span class="vc-val">${esc(d.device || '—')} · ${esc(d.browser || '—')} · ${esc(d.os || '—')}</span></div>
+      <div class="vc-row"><span class="vc-key">device</span><span class="vc-val">${esc(d.device || 'â€”')} Â· ${esc(d.browser || 'â€”')} Â· ${esc(d.os || 'â€”')}</span></div>
       ${pagesHtml}
       <div class="vc-row"><span class="vc-key">origem</span><span class="vc-val">${esc(referrerDisplay)}</span></div>
       <div class="vc-divider"></div>
-      <div class="vc-row"><span class="vc-key">scroll</span><span class="vc-val mono">${esc(scrollStr || '—')}</span></div>
+      <div class="vc-row"><span class="vc-key">scroll</span><span class="vc-val mono">${esc(scrollStr || 'â€”')}</span></div>
       ${activeTimeStr ? `<div class="vc-row"><span class="vc-key">tempo</span><span class="vc-val">${esc(activeTimeStr)}</span></div>` : ''}
       ${clickStr ? `<div class="vc-row"><span class="vc-key">cliques</span><span class="vc-val">${esc(clickStr)}</span></div>` : ''}
     </div>
@@ -651,13 +649,13 @@ function renderAnalytics(byIp) {
 
   section.innerHTML = `
   <div class="an-stats">
-    <div class="an-stat"><span class="an-n">${total}</span><span class="an-l">únicos</span></div>
+    <div class="an-stat"><span class="an-n">${total}</span><span class="an-l">Ãºnicos</span></div>
     <div class="an-stat"><span class="an-n">${newV}</span><span class="an-l">novos</span></div>
     <div class="an-stat"><span class="an-n">${returnV}</span><span class="an-l">recorrentes</span></div>
   </div>
   <div class="an-grid">
-    ${tbl('páginas', top(pages))}
-    ${tbl('países', top(countries))}
+    ${tbl('pÃ¡ginas', top(pages))}
+    ${tbl('paÃ­ses', top(countries))}
     ${tbl('dispositivos', top(devices))}
     ${tbl('navegadores', top(browsers))}
     ${tbl('origens', top(refs))}
@@ -744,13 +742,13 @@ function loadMailbox() {
       const ts = d.timestamp?.toDate();
       const ago = ts
         ? ts.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
-        : '—';
+        : 'â€”';
 
       return `
       <div class="mb-card" data-id="${esc(id)}">
         <div class="mb-msg">${esc(d.message || '')}</div>
         <div class="mb-meta">
-          <span class="mono">${esc(d.ip || 'desconhecido')} · ${ago}</span>
+          <span class="mono">${esc(d.ip || 'desconhecido')} Â· ${ago}</span>
           <button type="button" class="btn-sm mb-delete" data-id="${esc(id)}">excluir</button>
         </div>
       </div>`;
@@ -834,7 +832,7 @@ function selectedNetworks(prefix) {
 
 function checkCrosspost(networks, text) {
   const problems = validateLengths(text, networks);
-  if (problems.length) return `texto muito longo (${problems.join(' · ')}).`;
+  if (problems.length) return `texto muito longo (${problems.join(' Â· ')}).`;
   const missing = networks.filter(n => !isConfigured(n));
   if (missing.length) return `configure as contas de crosspost ou desmarque: ${missing.join(', ')}`;
   return '';
@@ -884,7 +882,7 @@ function updatePreview() {
     previewObjectUrl = URL.createObjectURL(file);
     html += `<img src="${previewObjectUrl}" alt="" style="${imgStyle}">`;
   }
-  box.innerHTML = html || '<p class="tracker-empty">a prévia com os embeds aparece aqui</p>';
+  box.innerHTML = html || '<p class="tracker-empty">a prÃ©via com os embeds aparece aqui</p>';
 }
 
 function resetPostForm() {
@@ -897,7 +895,7 @@ function resetPostForm() {
   updatePreview();
 }
 
-/* ---- Auth + Tab Init ---- */
+
 setPersistence(auth, browserLocalPersistence).catch(() => {});
 
 getRedirectResult(auth)
@@ -1017,7 +1015,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  /* ---- Crosspost credentials ---- */
+  
   const bskyPass = document.getElementById('bsky-app-password');
   const bskyCredMsg = document.getElementById('bsky-cred-message');
   const mastoInstance = document.getElementById('masto-instance');
@@ -1032,7 +1030,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('save-bsky-btn')?.addEventListener('click', () => {
     try {
       saveSettings({ ...loadSettings(), bskyHandle: 'minkurosu.bsky.social', bskyPassword: (bskyPass?.value || '').trim() });
-      msg(bskyCredMsg, '✓ salvo neste navegador.', 'success');
+      msg(bskyCredMsg, 'âœ“ salvo neste navegador.', 'success');
     } catch (err) {
       msg(bskyCredMsg, `erro: ${err.message}`, 'error');
     }
@@ -1043,14 +1041,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const host = normalizeMastoInstance(mastoInstance?.value);
       if (mastoInstance) mastoInstance.value = host;
       saveSettings({ ...loadSettings(), mastoInstance: host, mastoToken: (mastoToken?.value || '').trim() });
-      msg(mastoCredMsg, '✓ salvo neste navegador.', 'success');
+      msg(mastoCredMsg, 'âœ“ salvo neste navegador.', 'success');
       refreshMastodonLimit();
     } catch (err) {
       msg(mastoCredMsg, `erro: ${err.message}`, 'error');
     }
   });
 
-  /* ---- Post & Dream publishing ---- */
+  
   const postContent = document.getElementById('post-content');
   const postImageUrl = document.getElementById('post-image-url');
   const postImageFile = document.getElementById('post-image-file');
@@ -1113,7 +1111,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const results = await runCrosspost({
           networks, text: content, file, imageUrl: fileUrl || enteredUrl, xWin, refs: [postRef]
         });
-        const summary = Object.entries(results).map(([n, r]) => r.ok ? `✓ ${n}` : `✗ ${n}: ${r.error}`).join(' · ');
+        const summary = Object.entries(results).map(([n, r]) => r.ok ? `âœ“ ${n}` : `âœ— ${n}: ${r.error}`).join(' Â· ');
         const failed = Object.values(results).some(r => !r.ok);
         msg(postMsg, summary ? `post publicado! ${summary}` : 'post publicado!', failed ? 'error' : 'success');
       } else {

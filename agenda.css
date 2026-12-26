@@ -1,4 +1,4 @@
-/* Página, login e abas */
+
 body{margin:0;padding:10px;background:#10121a;color:#eef0f7;font:16px Verdana,sans-serif}
 .hidden,.tab-panel:not(.active){display:none!important}
 nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
@@ -7,7 +7,7 @@ nav button.active{background:#c9d4ff;color:#171a24}
 #login{max-width:320px;margin:10vh auto;display:grid;gap:8px}#login form{display:grid;gap:8px}
 #tab-site iframe{width:100%;height:85vh;border:0;border-radius:12px;background:#fff}
 
-/* Agenda e finanças */
+
 #tab-agenda,#ag-dialog{--bg:#171a24;--s:#222736;--t:#eef0f7;--l:#353c50;color:var(--t);background:var(--bg);font:16px/1.45 Verdana,sans-serif}
 #tab-agenda{padding:12px;border-radius:16px;min-width:0}
 #tab-agenda:not(.active){display:none}

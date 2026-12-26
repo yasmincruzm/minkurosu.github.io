@@ -1,10 +1,10 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Drawbox - MS Paint</title>
-  <link rel="stylesheet" href="drawbox.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>drawboard</title>
+  <link rel="stylesheet" href="drawbox.css">
   <style>
     body {
       margin: 0;
@@ -16,20 +16,17 @@
   </style>
 </head>
 <body>
-  <div id="drawboxContainer"></div>
+  <main id="drawboard"></main>
 
   <script type="module">
-    import { auth, db } from "./firebase-init.js";
     import { createDrawbox } from "./drawbox.js";
 
     createDrawbox({
-      container: "#drawboxContainer",
-      db,
-      auth,
-      collectionName: "drawbox_layers",
-      canvasWidth: 640,
-      canvasHeight: 420,
-      title: "drawbox.exe - Paint"
+      container: "#drawboard",
+      canvasWidth: 1200,
+      canvasHeight: 900,
+      initialZoom: 0.6,
+      title: "drawboard"
     });
   </script>
 </body>

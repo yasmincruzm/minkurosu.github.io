@@ -1,26 +1,34 @@
-/* ==========================================================================
-   Minimalist Monochrome Dark-Mode Retro Paint - Portable CSS
-   ========================================================================== */
+
+
+
 
 .drawboxRoot {
-  --dbBg: #121212;
-  --dbSurface: #1a1a1a;
-  --dbSurfaceHover: #262626;
-  --dbBorder: #333333;
-  --dbBorderStrong: #e5e5e5;
+  text-transform: lowercase;
+  --dbBg: #1f1f1f;
+  --dbSurface: #292929;
+  --dbSurfaceHover: #333333;
+  --dbBevelLight: #4a4a4a;
+  --dbBevelDark: #0b0b0b;
+  --dbBorder: #3a3a3a;
+  --dbBorderStrong: #dcdcdc;
   --dbText: #eaeaea;
-  --dbMuted: #888888;
-  --dbAccent: #ffffff;
-  --dbFont: "Courier New", "Consolas", monospace;
+  --dbMuted: #9a9a9a;
+  --dbFont: "MS Sans Serif", "Courier New", monospace;
 
   font-family: var(--dbFont);
   font-size: 12px;
   color: var(--dbText);
   background: var(--dbBg);
-  border: 1px solid var(--dbBorderStrong);
+  border-top: 2px solid var(--dbBevelLight);
+  border-left: 2px solid var(--dbBevelLight);
+  border-right: 2px solid var(--dbBevelDark);
+  border-bottom: 2px solid var(--dbBevelDark);
+  box-shadow: inset 1px 1px 0 #555555, inset -1px -1px 0 #000000, 4px 4px 0 #000000;
+  border-radius: 0;
   user-select: none;
   box-sizing: border-box;
-  max-width: 960px;
+  width: 100%;
+  max-width: 100%;
   margin: 0 auto;
   position: relative;
 }
@@ -31,19 +39,24 @@
   box-sizing: border-box;
 }
 
-/* Title Bar */
+
 .drawboxTitleBar {
-  background: #0a0a0a;
+  background: repeating-linear-gradient(
+    90deg,
+    #0e0e0e 0px,
+    #0e0e0e 2px,
+    #181818 2px,
+    #181818 4px
+  );
   color: var(--dbText);
-  padding: 6px 10px;
+  padding: 5px 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   font-weight: bold;
-  font-size: 12px;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
-  border-bottom: 1px solid var(--dbBorder);
+  font-size: 11px;
+  letter-spacing: 0.8px;
+  border-bottom: 2px solid var(--dbBevelDark);
 }
 
 .drawboxTitleActions {
@@ -55,33 +68,38 @@
   font-weight: normal;
 }
 
-/* Minimalist Monochrome Buttons */
+
 .drawboxBtn {
-  background: var(--dbSurface);
+  background: var(--dbBg);
   color: var(--dbText);
   font-family: var(--dbFont);
   font-size: 11px;
-  padding: 4px 10px;
-  border: 1px solid var(--dbBorder);
+  padding: 3px 6px;
+  border-top: 2px solid var(--dbBevelLight);
+  border-left: 2px solid var(--dbBevelLight);
+  border-right: 2px solid var(--dbBevelDark);
+  border-bottom: 2px solid var(--dbBevelDark);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 4px;
+  min-width: 26px;
   min-height: 26px;
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
 }
 
 .drawboxBtn:hover {
   background: var(--dbSurfaceHover);
-  border-color: var(--dbText);
 }
 
 .drawboxBtn:active,
 .drawboxBtn.isActive {
-  background: var(--dbText);
-  color: var(--dbBg);
-  border-color: var(--dbText);
+  border-top: 2px solid var(--dbBevelDark);
+  border-left: 2px solid var(--dbBevelDark);
+  border-right: 2px solid var(--dbBevelLight);
+  border-bottom: 2px solid var(--dbBevelLight);
+  background: #141414;
+  padding: 4px 5px 2px 7px;
 }
 
 .drawboxBtn:disabled {
@@ -100,7 +118,7 @@
   color: #000000;
 }
 
-/* Menu / Action Bar */
+
 .drawboxMenuBar {
   display: flex;
   flex-wrap: wrap;
@@ -134,7 +152,7 @@
   border-color: var(--dbText);
 }
 
-/* Main Workspace */
+
 .drawboxWorkspace {
   display: flex;
   gap: 8px;
@@ -142,7 +160,7 @@
   background: var(--dbBg);
 }
 
-/* Left Tool Box */
+
 .drawboxToolBox {
   width: 66px;
   flex-shrink: 0;
@@ -161,66 +179,92 @@
   width: 31px;
   height: 30px;
   padding: 0;
-  font-size: 13px;
-  filter: grayscale(100%) contrast(1.1);
 }
 
 .drawboxToolBtn.isActive {
-  filter: grayscale(100%) invert(100%);
+  padding: 1px 0 0 1px;
 }
 
-/* Brush Size Selector */
+.drawboxIcon {
+  width: 16px;
+  height: 16px;
+  display: block;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+
 .drawboxSizeBox {
   border: 1px solid var(--dbBorder);
   background: var(--dbSurface);
-  padding: 5px 4px;
+  padding: 8px 4px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
   align-items: center;
 }
 
-.drawboxSizeBtn {
-  width: 100%;
-  height: 18px;
-  background: transparent;
-  border: 1px solid transparent;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.drawboxSizeSlider {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  -webkit-appearance: none;
+  appearance: none;
+  background: #0d0d0d;
+  border: 1px solid var(--dbBevelDark);
+  width: 8px;
+  height: 110px;
   cursor: pointer;
-  padding: 0;
+  margin: 4px 0;
 }
 
-.drawboxSizeBtn:hover {
-  border-color: var(--dbBorder);
-}
-
-.drawboxSizeBtn.isActive {
-  background: var(--dbText);
-}
-
-.drawboxSizeDot {
-  background: var(--dbText);
-  border-radius: 50%;
-  display: block;
-}
-
-.drawboxSizeBtn.isActive .drawboxSizeDot {
+.drawboxSizeSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 10px;
   background: var(--dbBg);
+  border-top: 2px solid var(--dbBevelLight);
+  border-left: 2px solid var(--dbBevelLight);
+  border-right: 2px solid var(--dbBevelDark);
+  border-bottom: 2px solid var(--dbBevelDark);
+  border-radius: 0;
+  cursor: pointer;
 }
 
-/* Canvas Area */
+.drawboxSizeSlider::-moz-range-thumb {
+  width: 18px;
+  height: 10px;
+  background: var(--dbBg);
+  border-top: 2px solid var(--dbBevelLight);
+  border-left: 2px solid var(--dbBevelLight);
+  border-right: 2px solid var(--dbBevelDark);
+  border-bottom: 2px solid var(--dbBevelDark);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.drawboxSizeValue {
+  font-size: 10px;
+  color: var(--dbText);
+  text-align: center;
+}
+
+
 .drawboxCanvasWrap {
   flex: 1;
   min-width: 0;
+  max-height: 65vh;
   background: #0a0a0a;
   border: 1px solid var(--dbBorder);
   padding: 10px;
   overflow: auto;
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: flex-start;
+  overscroll-behavior: contain;
 }
 
 .drawboxCanvasStack {
@@ -233,6 +277,8 @@
 
 .drawboxCanvasLayer {
   display: block;
+  width: 100%;
+  height: 100%;
   touch-action: none;
   image-rendering: pixelated;
 }
@@ -242,9 +288,47 @@
   inset: 0;
   touch-action: none;
   cursor: crosshair;
+  width: 100%;
+  height: 100%;
 }
 
-/* Bottom Color Palette */
+.drawboxCursorsOverlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.drawboxRemoteCursor {
+  position: absolute;
+  transform: translate(-2px, -2px);
+  display: flex;
+  align-items: flex-start;
+  gap: 3px;
+  pointer-events: none;
+  transition: left 0.08s linear, top 0.08s linear;
+}
+
+.drawboxRemoteCursorDot {
+  width: 10px;
+  height: 10px;
+  border: 1px solid #000000;
+  outline: 1px solid #ffffff;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.drawboxRemoteCursorName {
+  background: rgba(0, 0, 0, 0.85);
+  color: #ffffff;
+  font-size: 10px;
+  padding: 1px 4px;
+  border: 1px solid #444444;
+  white-space: nowrap;
+}
+
+
 .drawboxPaletteBar {
   display: flex;
   flex-wrap: wrap;
@@ -283,6 +367,12 @@
   align-items: center;
 }
 
+.drawboxSwatchGrid {
+  display: grid;
+  grid-template-columns: repeat(14, 18px);
+  gap: 2px;
+}
+
 .drawboxRowLabel {
   font-size: 10px;
   margin-right: 4px;
@@ -304,7 +394,7 @@
   outline-offset: 1px;
 }
 
-/* On-Screen Square Color Picker (Dark Mode, Simple Black/Crisp Border) */
+
 .drawboxColorPickerModal {
   position: fixed;
   z-index: 9999;
@@ -313,8 +403,7 @@
   border: 2px solid #000000;
   outline: 1px solid #ffffff;
   padding: 8px;
-  width: 236px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
+  width: 262px;
   display: none;
   flex-direction: column;
   gap: 8px;
@@ -336,10 +425,16 @@
   padding-bottom: 5px;
 }
 
+.drawboxPickerBody {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
 .drawboxPickerSquareWrap {
   position: relative;
-  width: 216px;
-  height: 180px;
+  width: 210px;
+  height: 170px;
   border: 1px solid #000000;
   cursor: crosshair;
   touch-action: none;
@@ -354,39 +449,38 @@
 
 .drawboxPickerCursor {
   position: absolute;
-  width: 10px;
-  height: 10px;
-  border: 2px solid #ffffff;
-  box-shadow: 0 0 0 1px #000000;
-  border-radius: 50%;
+  width: 9px;
+  height: 9px;
+  border: 1px solid #000000;
+  outline: 1px solid #ffffff;
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
 
-.drawboxPickerHueWrap {
+.drawboxPickerLumWrap {
   position: relative;
-  width: 216px;
-  height: 18px;
+  width: 20px;
+  height: 170px;
   border: 1px solid #000000;
-  cursor: ew-resize;
+  cursor: ns-resize;
   touch-action: none;
 }
 
-.drawboxPickerHueCanvas {
+.drawboxPickerLumCanvas {
   display: block;
   width: 100%;
   height: 100%;
   touch-action: none;
 }
 
-.drawboxPickerHueCursor {
+.drawboxPickerLumCursor {
   position: absolute;
-  top: -2px;
-  width: 6px;
-  height: 20px;
+  left: -3px;
+  width: 24px;
+  height: 4px;
   border: 1px solid #000000;
   background: #ffffff;
-  transform: translateX(-50%);
+  transform: translateY(-50%);
   pointer-events: none;
 }
 
@@ -415,26 +509,32 @@
   color: #ffffff;
 }
 
-/* Status Bar */
+
 .drawboxStatusBar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 5px 10px;
-  border-top: 1px solid var(--dbBorder);
-  background: #0e0e0e;
+  padding: 4px 6px;
+  border-top: 2px solid var(--dbBevelLight);
+  background: var(--dbBg);
   font-size: 11px;
-  color: var(--dbMuted);
-  gap: 8px;
+  color: var(--dbText);
+  gap: 6px;
   flex-wrap: wrap;
 }
 
 .drawboxStatusCell {
   flex: 1;
   min-width: 120px;
+  padding: 2px 6px;
+  background: #141414;
+  border-top: 1px solid var(--dbBevelDark);
+  border-left: 1px solid var(--dbBevelDark);
+  border-right: 1px solid var(--dbBevelLight);
+  border-bottom: 1px solid var(--dbBevelLight);
 }
 
-/* Admin Layer Panel (Only visible when logged in) */
+
 .drawboxAdminPanel {
   display: none;
   border-top: 1px solid var(--dbBorderStrong);
@@ -497,7 +597,7 @@
   text-overflow: ellipsis;
 }
 
-/* Mobile Responsive */
+
 @media (max-width: 680px) {
   .drawboxWorkspace {
     flex-direction: column;
