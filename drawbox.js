@@ -174,6 +174,8 @@ export class DrawboxWidget {
     this.redoStack = [];
     this.hasSavedOnce = false;
     this.autoSaveTimer = null;
+    this.savePromise = null;
+    this.saveQueued = false;
     this.isDrawing = false;
     this.isAdmin = false;
     this.startPoint = null;
@@ -266,6 +268,7 @@ export class DrawboxWidget {
 
         <div class="drawboxStatusBar">
           <div class="drawboxStatusCell" data-role="coordsText">0, 0 px</div>
+          <div class="drawboxStatusCell" data-role="statusText" aria-live="polite">ready</div>
         </div>
 
         <div class="drawboxAdminPanel" data-role="adminPanel">
@@ -691,13 +694,12 @@ export class DrawboxWidget {
   }
 
   scheduleAutoSave() {
-    if (!this.db) return;
     this.hasSavedOnce = true;
     clearTimeout(this.autoSaveTimer);
     this.autoSaveTimer = setTimeout(() => {
       this.autoSaveTimer = null;
       this.saveMyLayer(true);
-    }, 700);
+    }, 400);
   }
 
   clearMyLayer() {
@@ -1237,32 +1239,44 @@ export class DrawboxWidget {
     clearTimeout(this.autoSaveTimer);
     this.autoSaveTimer = null;
     if (!this.db) {
-      if (!silent) this.setStatus("firebase is not configured");
+      this.setStatus("autosave unavailable: firebase is not configured");
       return;
     }
-    if (!silent) this.setStatus("saving your layer...");
-    try {
-      const payload = this.getTrimmedLayerPayload();
-      const authorName = (this.authorInput.value || "").trim() || "anonymous";
-      const ref = this.firebase.doc(this.db, this.collectionName, this.sessionId);
-      await this.firebase.setDoc(ref, {
-        sessionId: this.sessionId,
-        authorName,
-        x: payload.x,
-        y: payload.y,
-        w: payload.w,
-        h: payload.h,
-        canvasWidth: this.canvasWidth,
-        canvasHeight: this.canvasHeight,
-        imageData: payload.imageData,
-        updatedAt: this.firebase.serverTimestamp(),
-        createdAt: Date.now()
-      }, { merge: true });
-      if (!silent) this.setStatus("layer saved");
-    } catch (err) {
-      console.error(err);
-      if (!silent) this.setStatus("error saving layer");
-    }
+    this.saveQueued = true;
+    if (this.savePromise) return this.savePromise;
+
+    this.savePromise = Promise.resolve().then(async () => {
+      try {
+        while (this.saveQueued) {
+          this.saveQueued = false;
+          this.setStatus("saving your layer...");
+          const payload = this.getTrimmedLayerPayload();
+          const authorName = (this.authorInput.value || "").trim() || "anonymous";
+          const ref = this.firebase.doc(this.db, this.collectionName, this.sessionId);
+          await this.firebase.setDoc(ref, {
+            sessionId: this.sessionId,
+            authorName,
+            x: payload.x,
+            y: payload.y,
+            w: payload.w,
+            h: payload.h,
+            canvasWidth: this.canvasWidth,
+            canvasHeight: this.canvasHeight,
+            imageData: payload.imageData,
+            updatedAt: this.firebase.serverTimestamp(),
+            createdAt: Date.now()
+          }, { merge: true });
+          this.setStatus("layer saved automatically");
+        }
+      } catch (err) {
+        console.error("[drawbox] layer save failed", err);
+        this.saveQueued = false;
+        this.setStatus(`save failed: ${err.code || "check connection and firestore rules"}`);
+      } finally {
+        this.savePromise = null;
+      }
+    });
+    return this.savePromise;
   }
 
   subscribeRealtime() {
@@ -1276,6 +1290,9 @@ export class DrawboxWidget {
       await this.compositeLayers();
       if (this.isAdmin) this.renderAdminList();
       this.setStatus(`${this.layers.length} layer(s) live`);
+    }, (err) => {
+      console.error("[drawbox] layer sync failed", err);
+      this.setStatus(`sync failed: ${err.code || "check firestore rules"}`);
     });
 
     const cfgRef = this.firebase.doc(this.db, `${this.collectionName}_config`, "settings");
