@@ -29,6 +29,9 @@ const ICONS = {
   save: `<svg class="drawboxIcon" viewBox="0 0 16 16"><path d="M3 2h8l2 2v10H3V2z"/><rect x="5" y="2" width="5" height="4"/><rect x="5" y="9" width="6" height="5"/></svg>`,
   export: `<svg class="drawboxIcon" viewBox="0 0 16 16"><path d="M8 2v8"/><path d="M5 7l3 3 3-3"/><path d="M3 12v2h10v-2"/></svg>`,
   open: `<svg class="drawboxIcon" viewBox="0 0 16 16"><path d="M9 2h5v5M14 2L7 9"/><path d="M12 9v4H3V4h4"/></svg>`,
+  eye: `<svg class="drawboxIcon" viewBox="0 0 16 16"><path d="M1.5 8s2.3-4 6.5-4 6.5 4 6.5 4-2.3 4-6.5 4S1.5 8 1.5 8z"/><circle cx="8" cy="8" r="1.8"/></svg>`,
+  eyeOff: `<svg class="drawboxIcon" viewBox="0 0 16 16"><path d="M2 2l12 12M6.2 4.3A7 7 0 0 1 8 4c4.2 0 6.5 4 6.5 4a10 10 0 0 1-2 2.4M4.1 5.1A10 10 0 0 0 1.5 8s2.3 4 6.5 4c.8 0 1.6-.2 2.3-.5"/></svg>`,
+  search: `<svg class="drawboxIcon" viewBox="0 0 16 16"><circle cx="6.8" cy="6.8" r="4.5"/><path d="M10.2 10.2L14 14"/></svg>`,
   mirror: `<svg class="drawboxIcon" viewBox="0 0 16 16"><line x1="8" y1="2" x2="8" y2="14" stroke-dasharray="2 2"/><path d="M3 5l3 3-3 3V5z"/><path d="M13 5l-3 3 3 3V5z"/></svg>`,
   pan: `<svg class="drawboxIcon" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12M8 2L6 4M8 2l2 2M14 8l-2-2m2 2-2 2M8 14l-2-2m2 2 2-2M2 8l2-2M2 8l2 2"/></svg>`,
   layers: `<svg class="drawboxIcon" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="3"/><rect x="2" y="7" width="12" height="3"/><rect x="2" y="12" width="12" height="2"/></svg>`,
@@ -180,6 +183,7 @@ export class DrawboxWidget {
     this.hasRemoteLayer = false;
     this.isDrawing = false;
     this.isAdmin = false;
+    this.adminDetailId = null;
     this.startPoint = null;
     this.lastPoint = null;
 
@@ -198,7 +202,7 @@ export class DrawboxWidget {
         <div class="drawboxTitleBar">
           <span>${this.title}</span>
           <div class="drawboxTitleActions">
-            <button type="button" class="drawboxBtn" data-action="toggleAdminPanel" data-role="adminToggle" title="hide layer panel" aria-label="toggle layer panel" aria-expanded="true" hidden>${ICONS.layers}</button>
+            <button type="button" class="drawboxBtn" data-action="toggleAdminPanel" data-role="adminToggle" title="view drawing layers" aria-label="view drawing layers" aria-expanded="false" hidden>${ICONS.layers}</button>
             <button type="button" class="drawboxBtn drawboxExpandBtn" data-action="toggleFullscreen" title="toggle fullscreen" aria-label="toggle fullscreen">⛶</button>
           </div>
         </div>
@@ -276,7 +280,7 @@ export class DrawboxWidget {
 
         <div class="drawboxAdminPanel" data-role="adminPanel">
           <div class="drawboxAdminHeader">
-            <span>🛡️ admin panel (layers by session)</span>
+            <span>drawing layers</span>
             <button type="button" class="drawboxBtn" data-action="refreshLayers">${ICONS.refresh}</button>
           </div>
           <div class="drawboxAdminList" data-role="adminList"></div>
@@ -399,13 +403,11 @@ export class DrawboxWidget {
       this.closeColorPicker();
     });
 
-    // Canvas Pointer Events (Mouse + Touch)
     this.myCanvas.addEventListener("pointerdown", (e) => this.handlePointerDown(e));
     window.addEventListener("pointermove", (e) => this.handlePointerMove(e));
     window.addEventListener("pointerup", (e) => this.handlePointerUp(e));
     window.addEventListener("pointercancel", (e) => this.handlePointerUp(e));
 
-    // ctrl + wheel zooms around the pointer; regular wheel uses the wrapper's native scroll.
     this.canvasWrap.addEventListener("wheel", (e) => {
       if (!e.ctrlKey && !e.metaKey) return;
       e.preventDefault();
@@ -433,7 +435,6 @@ export class DrawboxWidget {
       this.selectBrushSize(Number(this.brushSizeSlider.value));
     });
 
-    // Color Picker Events (Mouse + Touch)
     const squareWrap = this.container.querySelector('[data-role="pickerSquareWrap"]');
     const lumWrap = this.container.querySelector('[data-role="pickerLumWrap"]');
 
@@ -473,7 +474,6 @@ export class DrawboxWidget {
     lumWrap.addEventListener("pointermove", (e) => { if (draggingLum) updateLum(e); });
     lumWrap.addEventListener("pointerup", () => { draggingLum = false; });
 
-    // Keyboard Shortcuts: Ctrl+Z (Undo), Ctrl+Y / Ctrl+Shift+Z (Redo), Ctrl+S (Save), Delete (Cut selection)
     window.addEventListener("keydown", (e) => {
       if ((e.key === "Delete" || e.key === "Backspace") && this.selection && document.activeElement !== this.authorInput) {
         e.preventDefault();
@@ -525,10 +525,11 @@ export class DrawboxWidget {
       const allowed = Boolean(email && this.adminEmails?.includes(email));
       this.isAdmin = allowed;
       this.adminPanel.classList.toggle("isVisible", allowed);
-      this.adminPanel.classList.remove("isCollapsed");
+      this.adminPanel.classList.toggle("isCollapsed", allowed);
       this.adminToggleBtn.hidden = !allowed;
-      this.adminToggleBtn.setAttribute("aria-expanded", String(allowed));
-      this.adminToggleBtn.title = allowed ? "hide layer panel" : "show layer panel";
+      this.adminToggleBtn.setAttribute("aria-expanded", "false");
+      this.adminToggleBtn.title = "view drawing layers";
+      this.adminToggleBtn.setAttribute("aria-label", "view drawing layers");
       if (allowed) {
         this.renderAdminList();
       }
@@ -1007,7 +1008,8 @@ export class DrawboxWidget {
     const isOpen = !this.adminPanel.classList.contains("isCollapsed");
     this.adminPanel.classList.toggle("isCollapsed", isOpen);
     this.adminToggleBtn.setAttribute("aria-expanded", String(!isOpen));
-    this.adminToggleBtn.title = isOpen ? "show layer panel" : "hide layer panel";
+    this.adminToggleBtn.title = isOpen ? "view drawing layers" : "hide drawing layers";
+    this.adminToggleBtn.setAttribute("aria-label", this.adminToggleBtn.title);
   }
 
   toggleMirror() {
@@ -1473,39 +1475,73 @@ export class DrawboxWidget {
   renderAdminList() {
     if (!this.isAdmin) return;
     const drawableLayers = this.layers.filter(layer => typeof layer.imageData === "string" && layer.imageData.length > 0);
+    if (!drawableLayers.some(layer => layer.id === this.adminDetailId)) this.adminDetailId = null;
     if (drawableLayers.length === 0) {
-      this.adminList.innerHTML = '<div style="font-size:11px;">no saved layers yet</div>';
+      this.adminList.innerHTML = '<div class="drawboxAdminEmpty">no saved layers yet</div>';
       return;
     }
     this.adminList.innerHTML = drawableLayers.map(layer => `
       <div class="drawboxAdminCard">
-        <img class="drawboxAdminThumb" src="${layer.imageData || ""}" alt="layer" />
-        <div class="drawboxAdminMeta">
-          <strong title="${layer.authorName || "anonymous"}">${layer.authorName || "anonymous"}</strong>
-          <span>id: ${layer.sessionId}</span>
-          ${layer.imageData ? `<a class="drawboxBtn" href="${layer.imageData}" target="_blank" rel="noopener noreferrer" title="open this layer in a new tab" aria-label="open this layer in a new tab">${ICONS.open}</a>` : ""}
-          <button type="button" class="drawboxBtn" data-toggle-hide="${layer.id}" title="${layer.hidden ? "show" : "hide"}">
-            ${layer.hidden ? "🙈" : "👁️"}
+        <img class="drawboxAdminThumb" src="${layer.imageData}" alt="${this.escapeHtml(layer.authorName || "anonymous")}'s layer" />
+        <div class="drawboxAdminSummary">
+          <strong title="${this.escapeHtml(layer.authorName || "anonymous")}">${this.escapeHtml(layer.authorName || "anonymous")}</strong>
+          <span>drawing layer</span>
+        </div>
+        <div class="drawboxAdminActions">
+          <button type="button" class="drawboxBtn" data-toggle-hide="${this.escapeHtml(layer.id)}" title="${layer.hidden ? "show layer" : "hide layer"}" aria-label="${layer.hidden ? "show layer" : "hide layer"}">
+            ${layer.hidden ? ICONS.eyeOff : ICONS.eye}
           </button>
-          <button type="button" class="drawboxBtn drawboxBtnDanger" data-delete-session="${layer.id}">
-            🗑️ delete layer
-          </button>
-          <button type="button" class="drawboxBtn drawboxBtnDanger" data-ban-session="${layer.id}">
-            🚫 ban session
+          <button type="button" class="drawboxBtn" data-show-details="${this.escapeHtml(layer.id)}" title="view person's details" aria-label="view person's details" aria-expanded="${this.adminDetailId === layer.id}">
+            ${ICONS.search}
           </button>
         </div>
+        ${this.adminDetailId === layer.id ? this.renderAdminDetails(layer) : ""}
       </div>
     `).join("");
 
     this.adminList.querySelectorAll("[data-toggle-hide]").forEach(btn => {
       btn.addEventListener("click", () => this.toggleHideLayer(btn.dataset.toggleHide));
     });
-    this.adminList.querySelectorAll("[data-delete-session]").forEach(btn => {
-      btn.addEventListener("click", () => this.deleteSessionLayer(btn.dataset.deleteSession));
+    this.adminList.querySelectorAll("[data-show-details]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        this.adminDetailId = this.adminDetailId === btn.dataset.showDetails ? null : btn.dataset.showDetails;
+        this.renderAdminList();
+      });
     });
-    this.adminList.querySelectorAll("[data-ban-session]").forEach(btn => {
-      btn.addEventListener("click", () => this.banSession(btn.dataset.banSession));
+    this.adminList.querySelectorAll("[data-delete-layer]").forEach(btn => {
+      btn.addEventListener("click", () => this.deleteSessionLayer(btn.dataset.deleteLayer));
     });
+    this.adminList.querySelectorAll("[data-ban-layer]").forEach(btn => {
+      btn.addEventListener("click", () => this.banSession(btn.dataset.banLayer));
+    });
+  }
+
+  renderAdminDetails(layer) {
+    const savedAt = Number(layer.createdAt);
+    const savedLabel = Number.isFinite(savedAt) && savedAt > 0
+      ? new Date(savedAt).toLocaleString()
+      : "not available";
+
+    return `
+      <div class="drawboxAdminDetails">
+        <div><span>nickname</span><strong>${this.escapeHtml(layer.authorName || "anonymous")}</strong></div>
+        <div><span>session id</span><strong>${this.escapeHtml(layer.sessionId || layer.id)}</strong></div>
+        <div><span>saved</span><strong>${this.escapeHtml(savedLabel)}</strong></div>
+        <a class="drawboxBtn" href="${layer.imageData}" target="_blank" rel="noopener noreferrer">open layer ${ICONS.open}</a>
+        <button type="button" class="drawboxBtn drawboxBtnDanger" data-delete-layer="${this.escapeHtml(layer.id)}">delete layer</button>
+        <button type="button" class="drawboxBtn drawboxBtnDanger" data-ban-layer="${this.escapeHtml(layer.id)}">ban session</button>
+      </div>
+    `;
+  }
+
+  escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
   }
 
   async toggleHideLayer(sessionId) {

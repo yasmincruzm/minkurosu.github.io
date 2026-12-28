@@ -593,9 +593,9 @@
 }
 
 .drawboxAdminList {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   max-height: 260px;
   overflow-y: auto;
 }
@@ -604,7 +604,8 @@
   background: var(--dbSurface);
   border: 1px solid var(--dbBorder);
   padding: 6px;
-  display: flex;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
   gap: 8px;
   align-items: center;
 }
@@ -618,7 +619,7 @@
   flex-shrink: 0;
 }
 
-.drawboxAdminMeta {
+.drawboxAdminSummary {
   flex: 1;
   min-width: 0;
   font-size: 10px;
@@ -627,10 +628,50 @@
   gap: 4px;
 }
 
-.drawboxAdminMeta strong {
+.drawboxAdminSummary strong {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.drawboxAdminSummary span,
+.drawboxAdminDetails span {
+  color: var(--dbMuted);
+  font-size: 10px;
+}
+
+.drawboxAdminActions {
+  display: flex;
+  gap: 5px;
+}
+
+.drawboxAdminDetails {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--dbBorder);
+}
+
+.drawboxAdminDetails > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 120px;
+  overflow-wrap: anywhere;
+}
+
+.drawboxAdminDetails > a,
+.drawboxAdminDetails > button {
+  min-height: 28px;
+}
+
+.drawboxAdminEmpty {
+  padding: 8px;
+  color: var(--dbMuted);
+  font-size: 11px;
 }
 
 
