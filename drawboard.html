@@ -5,11 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
     .drawboardPage {
-      width: 100%;
+      width: calc(100vw - 16px);
+      max-width: none !important;
+      margin-left: calc(50% - 50vw + 8px);
+      padding: 12px;
+      box-sizing: border-box;
     }
 
     .drawboardPage h2 {
-      margin: 0 0 12px;
+      margin: 0 0 8px;
       text-align: center;
       text-transform: lowercase;
     }
@@ -17,11 +21,15 @@
     .drawboardPage .drawboxHomeFrame {
       display: block;
       width: 100%;
-      height: 760px;
-      max-height: 760px;
-      min-height: 0;
+      height: calc(100vh - 72px);
+      min-height: 520px;
       border: 0;
       background: #0a0a0a;
+    }
+
+    @media (max-width: 600px) {
+      .drawboardPage { padding: 8px; }
+      .drawboardPage .drawboxHomeFrame { height: calc(100vh - 56px); min-height: 420px; }
     }
   </style>
 </head>
